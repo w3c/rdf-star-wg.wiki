@@ -14,13 +14,14 @@ Include the following scripts:
 
 Do not defer loading of respecc-w3c, as `fixup.js` needs access to some of the things it loads.
 
+Common files are contained in the [rdf-common]() repository and should be added as a submodule under the /spec directory.
+It can be set to automatically update on PR, as suggested in [Stack Overflow](https://stackoverflow.com/questions/4611512/is-there-a-way-to-make-git-pull-automatically-update-submodules/49427199#49427199).
+
 Generally, `common/local-biblio.js` should contain common bibliographic references. if they are widely used, they can be added permanently to [specRef](https://github.com/tobie/specref).
 
 Entries are in local-biblio for the 1.2 specs, but shouldn't be necessary after FPWD, when they'll automatically be added to specRef.
 
 `common/fixup.js` includes an `end-all` event to correct entries such as `<a data-cite="RDF12-CONCEPTS#triple">...</a>` such that, when used in a document with the same short-name, it will un-anchor it and add `(this document)`. Used for localizing `common/related.html`.
-
-***TODO***: We should create a common module, or common directory under the rdf-star-wg repo, as a submodule and set to automatically update on PR, as suggested by PA from [Stack Overflow](https://stackoverflow.com/questions/4611512/is-there-a-way-to-make-git-pull-automatically-update-submodules/49427199#49427199).
 
 ### respecConfig
 
