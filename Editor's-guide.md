@@ -28,7 +28,6 @@ Entries are in local-biblio for the 1.2 specs, but shouldn't be necessary after 
 * Add `localBiblio: localBibliograph`, which is defined in `common/local-biblio.js`.
 * Remember that `edDraftURI` should end in `/spec/`, so that referencing the editors draft doesn't take you to the repository, but to the rendered draft.
 * `previosPublishDate`, `previousMaturity`, and `prefRecShortname` should be set up for the 1.1 recommendations.
-* `editors` should include the `w3cid` field for each editor.
 * Use [`formerEditors`](https://github.com/w3c/respec/wiki/formerEditors) to recognize previous editors.
 
 We might consider creating a common CSS file to help maintain consistency between the different specs.
@@ -69,6 +68,35 @@ Consider using `data-transform="updateExample"` with `<!-- .. -->` comments to a
     _:subject2 <http://an.example/predicate2> "object2" <http://example.org/graph5> .
     -->
   </pre>
+```
+
+## Contributors
+
+### Configuration fields
+Direct contributors to the specification can be classified as [`editors`](https://github.com/w3c/respec/wiki/editors), [`formerEditors`](https://github.com/w3c/respec/wiki/formerEditors), or [`authors`](https://github.com/w3c/respec/wiki/authors).
+
+Entries can use fields from a [`Person`](https://github.com/w3c/respec/wiki/person) entry.
+
+All editors **MUST** have a w3cid field, other uses may include it as well.
+
+The use of `url` field for personal URLs discouraged.
+
+Consider using the `note` field to describe a particular type of contribution (e.g., "Chair", "Contributor", etc.)
+
+### Acknowledgements
+
+Respec has special treatment for an element with `id` `gh-contributors`, which is automatically loaded and formatted with the names of people committing to the repository (excluding editors). For example:
+
+```html
+<section id="section-Acknowledgments" class="informative appendix">
+  <h2>Acknowledgments</h2>
+
+  <p>The following people have contributed to this specification:
+    <span id="gh-contributors"></span>
+  </p>
+
+  <p>In addition to the <a href="https://www.w3.org/groups/wg/rdf-star/participants">members of the RDF-star Working Group</a>.</p>
+</section>
 ```
 
 ## Other
