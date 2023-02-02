@@ -14,8 +14,8 @@ Include the following scripts:
 
 Do not defer loading of respecc-w3c, as `fixup.js` needs access to some of the things it loads.
 
-Common files are contained in the [rdf-common]() repository and should be added as a submodule under the /spec directory.
-It can be set to automatically update on PR, as suggested in [Stack Overflow](https://stackoverflow.com/questions/4611512/is-there-a-way-to-make-git-pull-automatically-update-submodules/49427199#49427199).
+Common files are contained in the [rdf-common]() repository and should be copied to /spec/common directory.
+There is a step in a GitHub Action that can check to verify that these files are consistent.
 
 Generally, `common/local-biblio.js` should contain common bibliographic references. if they are widely used, they can be added permanently to [specRef](https://github.com/tobie/specref).
 
