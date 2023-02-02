@@ -1,6 +1,6 @@
 # Guide for editors of RDF-star specs
 
-* We use [ReSpec](https://github.com/w3c/respec) as the format for all documents, and locate them in the /spec directory of each repository, along with related files (images, grammars, etc.)
+* We use [ReSpec](https://github.com/w3c/respec) as the format for all documents, and locate them in the /spec directory of each repository, along with related files (images, grammars, etc.) The [ReSpec Editor's Guide](https://github.com/w3c/respec/wiki/ReSpec-Editor's-Guide) and [wiki](https://github.com/w3c/respec/wiki) contain useful information about working with ReSpec documents.
 
 ## Common configuration options
 
