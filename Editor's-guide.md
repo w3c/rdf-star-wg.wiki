@@ -2,6 +2,10 @@
 
 * We use [ReSpec](https://github.com/w3c/respec) as the format for all documents, and locate them in the /spec directory of each repository, along with related files (images, grammars, etc.) The [ReSpec Editor's Guide](https://github.com/w3c/respec/wiki/ReSpec-Editor's-Guide) and [wiki](https://github.com/w3c/respec/wiki) contain useful information about working with ReSpec documents.
 
+## Local editing
+
+Because the specs include files, running locally requires using a local web server. One simply way to do this is to run `python -m http.server` in the repository, or something in the directory tree including the repository clone. Then, the spec page can be opened through `localhost` on whatever port it runs on. For example, `http://localhost:8000/spec/`.
+
 ## Common configuration options
 
 Include the following scripts:
