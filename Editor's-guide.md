@@ -109,3 +109,17 @@ Respec has special treatment for an element with `id` `gh-contributors`, which i
 * Include an [issue summary](https://github.com/w3c/respec/wiki/issue-summary) to show issues from the repo.
 * Use [`data-number`](https://github.com/w3c/respec/wiki/data-number) to reference a specific issue.
 * Consider hiding details in `<details>`.
+* Significant changes should be recorded in the change log at the bottom.
+* Use the ReSpec features for linking to documents and definitions. (class=“sectionRef” useful for internal links).
+* Validate HTML before checking in.
+
+## Working with GitHub
+
+* Please perform a timely review of PRs for which you share responsibility.
+  * The "suggestion" commenting mechanism can help.
+* Make effective use of pull requests, and be sure to ask co-editors, and anyone else interested for reviews.
+* Consider using squash commits if there are too many little changes along they way; otherwise, consider using Rebase to keep the longs clean.
+* Remove branches after merging.
+* Make issues and refer to them either/both wihin the doc, or in the PR comments. `“Fixes #nnn”` or `“Relates to #nnn”` links the PR to the issue.
+* You can run ReSpec locally (with ?specStatus=WD) to pre-flight the GH Action.
+* Don’t make changes in spec/common directly, but we should coordinate on changes to the rdf-common repo. If they’re out of sync, the GH Action build may fail.
