@@ -16,14 +16,14 @@ Include the following scripts:
   <script src="./common/fixup.js" class="remove"></script>
 ```
 
-Do not defer loading of respecc-w3c, as `fixup.js` needs access to some of the things it loads.
+Do not defer loading of `respec-w3c`, as `fixup.js` needs access to some of the things it loads.
 
 Common files are contained in the [rdf-common]() repository and should be copied to /spec/common directory.
 There is a step in a GitHub Action that can check to verify that these files are consistent.
 
-Generally, `common/local-biblio.js` should contain common bibliographic references. if they are widely used, they can be added permanently to [specRef](https://github.com/tobie/specref).
+Generally, `common/local-biblio.js` should contain common bibliographic references. If they are widely used, they can be added permanently to [specRef](https://github.com/tobie/specref).
 
-Entries are in local-biblio for the 1.2 specs, but shouldn't be necessary after FPWD, when they'll automatically be added to specRef.
+Entries are in `local-biblio.js` for the 1.2 specs, but shouldn't be necessary after FPWD, when they'll automatically be added to specRef.
 
 `common/fixup.js` includes an `end-all` event to correct entries such as `<a data-cite="RDF12-CONCEPTS#triple">...</a>` such that, when used in a document with the same short-name, it will un-anchor it and add `(this document)`. Used for localizing `common/related.html`.
 
@@ -31,7 +31,7 @@ Entries are in local-biblio for the 1.2 specs, but shouldn't be necessary after 
 
 * Add `localBiblio: localBibliograph`, which is defined in `common/local-biblio.js`.
 * Remember that `edDraftURI` should end in `/spec/`, so that referencing the editors draft doesn't take you to the repository, but to the rendered draft.
-* `previosPublishDate`, `previousMaturity`, and `prefRecShortname` should be set up for the 1.1 recommendations.
+* `previousPublishDate`, `previousMaturity`, and `prefRecShortname` should be set up for the 1.1 recommendations.
 * Use [`formerEditors`](https://github.com/w3c/respec/wiki/formerEditors) to recognize previous editors.
 
 We might consider creating a common CSS file to help maintain consistency between the different specs.
@@ -42,7 +42,7 @@ The `sotd` section (which automatically gets a heading) should have something th
 
 ## Definitions
 
-* Define terms using `<dfn>`, which can take some modifiers. Note that `data-lt` can be used to define aliases for that term, but also affects which is actually exported from the spec. (see the "index" section). Use `class="export"` or `class="noexport"` to control its visibility.
+* Define terms using `<dfn>`, which can take some modifiers. Note that `data-lt` can be used to define aliases for that term, but also affects which is actually exported from the spec (see the "index" section). Use `class="export"` or `class="noexport"` to control its visibility.
 * If changing a previous definition (e.g., because it was errantly exported as plural, or duplicately defined), add a span element with an `id` attribute so that any dangling references go someplace. For example: `<dfn data-lt="inconsistent">Inconsistency</dfn><span id="dfn-inconsistency"><!-- obsolete term --></span>`.
 
 ## Citing other documents and definitions.
@@ -61,7 +61,7 @@ Use either `<pre class="example">` or `<aside class="example">` for example bloc
   
 Blocks within an example do not need to be left justified, as ReSpec does this automatically now.
 
-Consider using `data-transform="updateExample"` with `<!-- .. -->` comments to avoid entity escapes. This also allows for adding comments (`####`) and highlighting (`****`) for those examples with some CSS styling. See `common/fixup.js`. Automatic example highllighting may mess this up, in which case `class="nohiglight"` may be necessary.
+Consider using `data-transform="updateExample"` with `<!-- .. -->` comments to avoid entity escapes. This also allows for adding comments (`####`) and highlighting (`****`) for those examples with some CSS styling. See `common/fixup.js`. Automatic example highlighting may mess this up, in which case `class="nohighlight"` may be necessary.
 
 ```
   <pre class="example nquads" data-transform="updateExample">
@@ -83,13 +83,13 @@ Entries can use fields from a [`Person`](https://github.com/w3c/respec/wiki/pers
 
 All editors **MUST** have a w3cid field, other uses may include it as well.
 
-The use of `url` field for personal URLs discouraged.
+The use of `url` field for personal URLs is discouraged.
 
 Consider using the `note` field to describe a particular type of contribution (e.g., "Chair", "Contributor", etc.)
 
 ### Acknowledgements
 
-Respec has special treatment for an element with `id` `gh-contributors`, which is automatically loaded and formatted with the names of people committing to the repository (excluding editors). For example:
+ReSpec has special treatment for an element with `id` `gh-contributors`, which is automatically loaded and formatted with the names of people committing to the repository (excluding editors). For example:
 
 ```html
 <section id="section-Acknowledgments" class="informative appendix">
@@ -117,9 +117,9 @@ Respec has special treatment for an element with `id` `gh-contributors`, which i
 
 * Please perform a timely review of PRs for which you share responsibility.
   * The "suggestion" commenting mechanism can help.
-* Make effective use of pull requests, and be sure to ask co-editors, and anyone else interested for reviews.
+* Make effective use of pull requests. Be sure to ask co-editors, and anyone else interested for reviews.
 * Consider using squash commits if there are too many little changes along they way; otherwise, consider using Rebase to keep the longs clean.
 * Remove branches after merging.
-* Make issues and refer to them either/both wihin the doc, or in the PR comments. `“Fixes #nnn”` or `“Relates to #nnn”` links the PR to the issue.
+* Make issues and refer to them either/both within the doc, or in the PR comments. `“Fixes #nnn”` or `“Relates to #nnn”` links the PR to the issue.
 * You can run ReSpec locally (with ?specStatus=WD) to pre-flight the GH Action.
 * Don’t make changes in spec/common directly, but we should coordinate on changes to the rdf-common repo. If they’re out of sync, the GH Action build may fail.
