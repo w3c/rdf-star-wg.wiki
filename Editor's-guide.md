@@ -2,6 +2,30 @@
 
 * We use [ReSpec](https://github.com/w3c/respec) as the format for all documents, and locate them in the /spec directory of each repository, along with related files (images, grammars, etc.) The [ReSpec Editor's Guide](https://github.com/w3c/respec/wiki/ReSpec-Editor's-Guide) and [wiki](https://github.com/w3c/respec/wiki) contain useful information about working with ReSpec documents.
 
+## Contributing to the Repository
+
+Generally, contributors with write access to the repository should create Pull Requests from branches on the main repository, rather than from forks of that repository. That makes it easier for other contributors to add changes directly into that branch.
+
+Working Group members that do not have write access can either request to be added to the rdf-star-editors group to gain access, or can work from forks of the repository. In this case, be sure to work off of a branch other than "main".
+
+Contributions from outside the working group are best left as comments, due to patent policy considerations. However, small editorial changes may be considered at the descretion of the working group chairs and staff.
+
+### Pull Requests
+
+See [GitHubs page on pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) for more information.
+
+The [commenting system](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/commenting-on-a-pull-request) provides other ways to contribute to a PR, notably the `suggestion` mechanism.
+
+After review, unless general review from the working group is deemed necessary, PRs can be merged. Subject, to [Echidna](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwidifOd1ob9AhVwHTQIHUjTDOsQFnoECBEQAQ&url=https%3A%2F%2Fwww.w3.org%2F2021%2F03%2F18-echidna%2F&usg=AOvVaw3zXwNUGzf1jT4aK9ih05rO) configuration, this may result in the automatic publication of a new Working Draft. [Merging](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges) can be done with either Merge Commits, Rebase, or Squash. Squash and Rebase leave cleaner commit trails in the "main" branch.
+
+### Reviews
+
+For substantive changes consider asking specific individuals for [review](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/reviewing-proposed-changes-in-a-pull-request) (generally, co-editors). To be able to request a review of someone in particular, they need to have some form of access to the repository which can be facilitated by the staff contact. Otherwise, `@` mention them in a comment.
+
+Note that if a reviewer requests changes, they may be asked to re-review and approve before the PR can be merged (this is driven by repository settings).
+
+At some point adding [CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) to the repository can be used to automate review requests for editors of the spec.
+
 ## Local editing
 
 Because the specs include files, running locally requires using a local web server. One simply way to do this is to run `python -m http.server` in the repository, or something in the directory tree including the repository clone. Then, the spec page can be opened through `localhost` on whatever port it runs on. For example, `http://localhost:8000/spec/`.
