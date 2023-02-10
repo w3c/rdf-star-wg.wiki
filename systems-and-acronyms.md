@@ -2,13 +2,19 @@ People in the working group have differing technical and non-technical backgroun
 
 # Acronyms
 
+CG = community group
+
 LGTM = let's get this moving
 
 TF = task force
 
 WG = working group
 
+[More common acronyms](https://www.webopedia.com/reference/text-abbreviations/)
+
 # Systems
+
+OWL = Web Ontology Language
 
 RDF = Resource Description Framework, probably referring to RDF 1.1
 
@@ -17,5 +23,9 @@ RDF 1.0 = the original recommendations for RDF, see [Concepts and Abstract Synta
 RDF 1.1 = the current version of RDF, see [Concepts and Abstract Syntax](https://www.w3.org/TR/rdf11-concepts/)and [Semantics](https://www.w3.org/TR/rdf11-mt/)
 
 RDFn = a proposal for extending RDF graphs from sets of triples to bags of triples, no definition available
+
+ShEx = [Shape Expressions](http://shex.io)
+
+SHACL = [Shapes Constraint Language](https://www.w3.org/TR/shacl/)
 
 SPARQL = query language for RDF, see [Overview](https://www.w3.org/TR/sparql11-overview/)
