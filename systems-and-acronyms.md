@@ -29,3 +29,5 @@ ShEx = [Shape Expressions](http://shex.io)
 SHACL = [Shapes Constraint Language](https://www.w3.org/TR/shacl/)
 
 SPARQL = query language for RDF, see [Overview](https://www.w3.org/TR/sparql11-overview/)
+
+GSP = SPARQL [Graph Store Protocol](https://www.w3.org/TR/sparql11-http-rdf-update/)
