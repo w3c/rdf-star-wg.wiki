@@ -1,0 +1,21 @@
+People in the working group have differing technical and non-technical backgrounds.   If you use an acronym or mention some system or formalism be prepared to explain or point to somewhere that defines what you are talking about.   To help working group members I am starting this page as a place to put pointers to introductions to and definitions of systems and expansions of acronyms.
+
+# Acronyms
+
+LGTM = let's get this moving
+
+TF = task force
+
+WG = working group
+
+# Systems
+
+RDF = Resource Description Framework, probably referring to RDF 1.1
+
+RDF 1.0 = the original recommendations for RDF, see [Concepts and Abstract Syntax](https://www.w3.org/TR/rdf-concepts/)and [Semantics](https://www.w3.org/TR/rdf-mt/)
+
+RDF 1.1 = the current version of RDF, see [Concepts and Abstract Syntax](https://www.w3.org/TR/rdf11-concepts/)and [Semantics](https://www.w3.org/TR/rdf11-mt/)
+
+RDFn = a proposal for extending RDF graphs from sets of triples to bags of triples, no definition available
+
+SPARQL = query language for RDF, see [Overview](https://www.w3.org/TR/sparql11-overview/)
