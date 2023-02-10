@@ -4,7 +4,7 @@ People in the working group have differing technical and non-technical backgroun
 
 CG = community group
 
-LGTM = let's get this moving
+LGTM = looks good to me ; let's get this moving
 
 TF = task force
 
