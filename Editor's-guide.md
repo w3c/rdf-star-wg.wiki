@@ -2,6 +2,10 @@
 
 * We use [ReSpec](https://github.com/w3c/respec) as the format for all documents, and locate them in the /spec directory of each repository, along with related files (images, grammars, etc.) The [ReSpec Editor's Guide](https://github.com/w3c/respec/wiki/ReSpec-Editor's-Guide) and [wiki](https://github.com/w3c/respec/wiki) contain useful information about working with ReSpec documents.
 
+## Publication Rules and W3C Process
+
+The tools used here are intended to implement the requirements for conforming to [Publication Rules](https://www.w3.org/2003/05/27-pubrules) and conform to the requirements set forth in the [W3C Process document](https://www.w3.org/2021/Process-20211102/).
+
 ## Contributing to the Repository
 
 Generally, contributors with write access to the repository should create Pull Requests from branches on the main repository, rather than from forks of that repository. That makes it easier for other contributors to add changes directly into that branch.
@@ -16,7 +20,7 @@ See [GitHubs page on pull requests](https://docs.github.com/en/pull-requests/col
 
 The [commenting system](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/commenting-on-a-pull-request) provides other ways to contribute to a PR, notably the `suggestion` mechanism.
 
-After review, unless general review from the working group is deemed necessary, PRs can be merged. Subject, to [Echidna](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwidifOd1ob9AhVwHTQIHUjTDOsQFnoECBEQAQ&url=https%3A%2F%2Fwww.w3.org%2F2021%2F03%2F18-echidna%2F&usg=AOvVaw3zXwNUGzf1jT4aK9ih05rO) configuration, this may result in the automatic publication of a new Working Draft. [Merging](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges) can be done with either Merge Commits, Rebase, or Squash. Squash and Rebase leave cleaner commit trails in the "main" branch.
+After review, unless general review from the working group is deemed necessary, PRs can be merged. Subject, to [Echidna](https://github.com/w3c/echidna) configuration, this may result in the automatic publication of a new Working Draft. [Merging](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges) can be done with either Merge Commits, Rebase, or Squash. Squash and Rebase leave cleaner commit trails in the "main" branch.
 
 ### Reviews
 
@@ -126,6 +130,14 @@ ReSpec has special treatment for an element with `id` `gh-contributors`, which i
   <p>In addition to the <a href="https://www.w3.org/groups/wg/rdf-star/participants">members of the RDF-star Working Group</a>.</p>
 </section>
 ```
+
+## Manually preparing documents for publication
+
+Normal updates to Working Drafts are typically handled by [Echidna](https://github.com/w3c/echidna), but specific milestones need to be generated manually.
+
+Generally, the FPWD docs will be prepared with a planned publication date and saved in the repository (for example see the [snapshot for rdf-canon](https://github.com/w3c/rdf-canon/tree/main/publication-snapshots/FPWD)). This can be done by adding `?specStatus=FPWD&pubDate=YYYY-MM-DD` to the URL in the browser address bar and using the control in the upper right to save the document as HTML. The resulting file can be saved as `Overview.html` (because of tradition?), along with files used directly by the finished document in a repository folder, for example `publication-snapshots/FPWD/Overview.html`. Once uploaded in a branch the the repository, pass it through the [pubrules checker](https://www.w3.org/pubrules/) and [link checker](https://validator.w3.org/checklink). This sometimes finds minor problems that will need to be corrected. Generally, you can get a URL for a formatted version of the spec after it’s been uploaded using the raw file viewer for the Overview.html in GitHack.
+
+Most of the technical Pubrules requirements are handled by ReSpec automatically based on specStatus.
 
 ## Other
 
