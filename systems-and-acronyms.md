@@ -14,7 +14,7 @@ WG = working group
 
 # Systems
 
-OWL = Web Ontology Language
+OWL (/aʊl/) = Web Ontology Language
 
 RDF = Resource Description Framework, probably referring to RDF 1.1
 
@@ -26,8 +26,8 @@ RDFn = [a proposal for extending RDF to support named triples](https://blogs.ora
 
 ShEx = [Shape Expressions](http://shex.io)
 
-SHACL = [Shapes Constraint Language](https://www.w3.org/TR/shacl/)
+SHACL (/ˈʃækəl/) = [Shapes Constraint Language](https://www.w3.org/TR/shacl/)
 
-SPARQL = query language for RDF, see [Overview](https://www.w3.org/TR/sparql11-overview/)
+SPARQL (/ˈspɑːkəl/) = query language for RDF, see [Overview](https://www.w3.org/TR/sparql11-overview/)
 
 GSP = SPARQL [Graph Store Protocol](https://www.w3.org/TR/sparql11-http-rdf-update/)
