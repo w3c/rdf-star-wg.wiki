@@ -1,3 +1,5 @@
+This list is manually curated, the auto-updated, always recent version can be found here. https://www.w3.org/services/meeting-minutes?channel=rdf-star&num=200. It includes previous meetings from the RDF-Star taskforce as well.
+
 # 2023
 
 ## March
@@ -31,12 +33,8 @@
 ## November
 
 * https://www.w3.org/2022/11/17-rdf-star-minutes.html
-* https://www.w3.org/2022/11/10-rdf-star-minutes.html
-
-## October
-
-* 2022-10-19: RDF-star WG kick-off meeting, no minutes
+* RDF Star WG Kick-Off Meeting https://www.w3.org/2022/11/10-rdf-star-minutes.html
 
 ## September
 
-* 2022-09-16: Informal meetup at TPAC 2022, no minutes
+* 2022-09-16: Informal meetup at TPAC 2022 https://www.w3.org/2022/09/15-rdf-star-minutes.html
