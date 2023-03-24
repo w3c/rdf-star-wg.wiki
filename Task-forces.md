@@ -5,6 +5,7 @@
 * Gregg Kellogg
 * Olaf Hartig 
 * Peter Patel-Schneider
+* Andy Seaborne
 
 
 ## [Use Cases](https://www.w3.org/groups/tf/rdf-star-ucr/)
@@ -17,3 +18,4 @@
 
 * Enrico Franconi
 * Peter Patel-Schneider
+* Andy Seaborne
