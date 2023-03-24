@@ -21,3 +21,4 @@
 * Peter Patel-Schneider
 * Andy Seaborne
 * Gregg Kellogg
+* Antoine Zimmermann
