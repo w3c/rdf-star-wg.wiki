@@ -4,13 +4,16 @@
 
 * Gregg Kellogg
 * Olaf Hartig 
+* Peter Patel-Schneider
 
 
 ## [Use Cases](https://www.w3.org/groups/tf/rdf-star-ucr/)
 
 * Peter Patel-Schneider
-
+* Ora Lassila
+* Vladimir Alexiev
 
 ## [Semantics](https://www.w3.org/groups/tf/rdf-star-semantics/)
 
 * Enrico Franconi
+* Peter Patel-Schneider
