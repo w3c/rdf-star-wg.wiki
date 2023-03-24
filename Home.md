@@ -5,3 +5,4 @@ Welcome to the RDF-star working group wiki!
 * [[systems and acronyms]]
 * [[Text Direction considerations]]
 * [[Scribes]]
+* [[Task forces]]
