@@ -1,6 +1,6 @@
 # Task forces of the RDF-star WG
 
-## [Editors](https://www.w3.org/groups/tf/rdf-star-chairs/)
+## [Editors](https://www.w3.org/groups/tf/rdf-star-editors/)
 
 * Gregg Kellogg
 * Olaf Hartig 
