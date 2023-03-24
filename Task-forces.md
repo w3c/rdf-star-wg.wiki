@@ -20,3 +20,4 @@
 * Enrico Franconi
 * Peter Patel-Schneider
 * Andy Seaborne
+* Gregg Kellogg
