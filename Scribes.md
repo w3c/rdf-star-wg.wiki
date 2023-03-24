@@ -19,7 +19,7 @@ Gshwend, Adrian 3
 Kellogg, Gregg 4  
 Seaborne, Andy 5  
 Champin, Pierre-Antoine 8  
-Alexiev, Vladimir
+Alexiev, Vladimir  
 Arndt, Dörthe  
 
 ## Exempt
