@@ -3,6 +3,7 @@
 ## [Editors](https://www.w3.org/groups/tf/rdf-star-chairs/)
 
 * Gregg Kellogg
+* Olaf Hartig 
 
 
 ## [Use Cases](https://www.w3.org/groups/tf/rdf-star-ucr/)
