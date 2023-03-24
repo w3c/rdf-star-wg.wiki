@@ -6,6 +6,7 @@
 * Olaf Hartig 
 * Peter Patel-Schneider
 * Andy Seaborne
+* Dominik Tomaszuk
 
 
 ## [Use Cases](https://www.w3.org/groups/tf/rdf-star-ucr/)
