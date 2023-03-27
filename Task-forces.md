@@ -8,6 +8,7 @@
 * Andy Seaborne
 * Dominik Tomaszuk
 * Ruben Taelman
+* Pierre-Antoine Champin
 
 
 ## [Use Cases](https://www.w3.org/groups/tf/rdf-star-ucr/)
@@ -23,3 +24,4 @@
 * Andy Seaborne
 * Gregg Kellogg
 * Antoine Zimmermann
+* Pierre-Antoine Champin
