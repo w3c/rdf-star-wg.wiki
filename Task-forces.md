@@ -7,6 +7,7 @@
 * Peter Patel-Schneider
 * Andy Seaborne
 * Dominik Tomaszuk
+* Ruben Taelman
 
 
 ## [Use Cases](https://www.w3.org/groups/tf/rdf-star-ucr/)
