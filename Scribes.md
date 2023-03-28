@@ -4,7 +4,7 @@ Scribing in WG calls happens as per the list below: We always pick the first per
 
 ## Next up
 ~~Chaves-Fraga, David~~  
-Das, Souripriya  
+~~Das, Souripriya~~  
 Taelman, Ruben  
 Thibodeau, Ted  
 Williams, Gregory  
