@@ -6,7 +6,7 @@ This semantics is semi-transparent, in that the syntactic form of subjects, pred
 
 There is a proposal from Enrico Franconi in https://lists.w3.org/Archives/Public/public-rdf-star-wg/2023Feb/0084.html
 In this proposal there is an extra mapping from 3-tuples of resources to resources.  Quoted triples are mapped to resources by first mapping their subject, predicate, and object to resources then using this extra mapping.   
-Because the mapping first goes to the referrent of the subject, predicate, and object it is fully transparent.
+Because the mapping goes through the referrent of the subject, predicate, and object the semantics is fully transparent.
 
 There is a proposal from Antoine Zimmermann in https://www.emse.fr/~zimmermann/W3C/RDF-star-semantics/
 In this proposal, quoted triples exist in interpretations as resources that are related to their subject, property, and object by special properties that are the denotation of rdf:subject, rdf:predicate, and rdf:object.  There is no requirement that there be only one resource with the same values for rdf:subject, rdf:predicate, and rdf:object.  Quoted triples are directly mapped into these resources.
