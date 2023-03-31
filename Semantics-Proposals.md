@@ -8,6 +8,8 @@ There is a proposal from Enrico Franconi in https://lists.w3.org/Archives/Public
 In this proposal there is an extra mapping from 3-tuples of resources to resources.  Quoted triples are mapped to resources by first mapping their subject, predicate, and object to resources then using this extra mapping.   
 Because the mapping goes through the referrent of the subject, predicate, and object the semantics is fully transparent.
 
+There is a proposal from Pierre-Antoine Champin at https://github.com/w3c/rdf-semantics/pull/14
+
 There is a proposal from Antoine Zimmermann in https://www.emse.fr/~zimmermann/W3C/RDF-star-semantics/
 In this proposal, quoted triples exist in interpretations as resources that are related to their subject, property, and object by special properties that are the denotation of rdf:subject, rdf:predicate, and rdf:object.  There is no requirement that there be only one resource with the same values for rdf:subject, rdf:predicate, and rdf:object.  Quoted triples are directly mapped into these resources.
 This semantics is non-transparent because of the direct mapping from quoted triples to resources.
