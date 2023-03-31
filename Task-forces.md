@@ -25,3 +25,4 @@
 * Gregg Kellogg
 * Antoine Zimmermann
 * Pierre-Antoine Champin
+* Dörthe Arndt
