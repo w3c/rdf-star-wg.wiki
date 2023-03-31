@@ -5,10 +5,11 @@ In this semantics, quoted triples exist in interpretations as resources that are
 This semantics is semi-transparent, in that the syntactic form of subjects, predicates, and objects are significant except for blank nodes.  The treatment maps through blank nodes to achieve transparency and uses the syntactic properties to defeat transparency except for blank nodes.
 
 There is a proposal from Enrico Franconi in https://lists.w3.org/Archives/Public/public-rdf-star-wg/2023Feb/0084.html
-In this proposal there is an extra mapping from 3-tuples of resources to resources.  Quoted triples are mapped to resources by first mapping their subject, predicate, and object to resources then using this extra mapping.   Because the mapping first goes to the referrent of the subject, predicate, and object it is fully transparent.
+In this proposal there is an extra mapping from 3-tuples of resources to resources.  Quoted triples are mapped to resources by first mapping their subject, predicate, and object to resources then using this extra mapping.   
+Because the mapping first goes to the referrent of the subject, predicate, and object it is fully transparent.
 
 There is a proposal from Antoine Zimmermann in https://www.emse.fr/~zimmermann/W3C/RDF-star-semantics/
-In this proposal, quoted triples exist in interpretations as resources that are related to their subject, property, and object by special properties that are the denotation of rdf:subject, rdf:predicate, and rdf:object.  There is no requirement that there be only one resource with the same values for rdf:subject, rdf:predicate, and rdf:object.  Quoted triples are injectively mapped into these unstructured resources.
-This semantics is non-transparent because the mapping is directly from the syntax of a quoted triple.
+In this proposal, quoted triples exist in interpretations as resources that are related to their subject, property, and object by special properties that are the denotation of rdf:subject, rdf:predicate, and rdf:object.  There is no requirement that there be only one resource with the same values for rdf:subject, rdf:predicate, and rdf:object.  Quoted triples are directly mapped into these resources.
+This semantics is non-transparent because of the direct mapping from quoted triples to resources.
 
 There is a proposal from several members of the working group that has been discussed privately.  This proposal has not been written down.
