@@ -8,7 +8,7 @@ There is a proposal from Enrico Franconi in https://lists.w3.org/Archives/Public
 In this semantics, quoted triples exist in interpretations as resources related to via unstar-sem:subject, unstar-sem:predicate, and unstar-sem:object to their subject, predicate, and object.  Quoted triples in a graph are injectively mapped into these unstructured resources.
 This semantics is fully transparent, using blank nodes as above and no syntactic properties.
 
-There is a proposal from Antoine Zimmerman in https://www.emse.fr/~zimmermann/W3C/RDF-star-semantics/
+There is a proposal from Antoine Zimmermann in https://www.emse.fr/~zimmermann/W3C/RDF-star-semantics/
 In this proposal, quoted triples exist in interpretations as resources that are related to their subject, property, and object by special properties that are the denotation of rdf:subject, rdf:predicate, and rdf:object.  There is no requirement that there be only one resource with the same values for rdf:subject, rdf:predicate, and rdf:object.  Quoted triples are injectively mapped into these unstructured resources.
 This semantics is non-transparent because the mapping is directly from the syntax of a quoted triple.
 
