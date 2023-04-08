@@ -1,9 +1,9 @@
-## SYNTAX:
+### SYNTAX:
 * A _RDF-star term_ (denoted by `r`) is an _IRI_, a _literal_, a _blank node_ or a _quoted RDF-star triple_ as 3-tuple composed by a _RDF-star term_, an _IRI_, and a _RDF-star term_.
 * A _RDF-star triple_ (denoted by `t`) is a 3-tuple composed by a _RDF-star term_, an _IRI_, and a _RDF-star term_.
 * A _RDF-star graph_ (denoted by `g`) is a set of _RDF-star triples_.
 
-## SEMANTICS:
+### SEMANTICS:
 A RDF-star "EF" interpretation is a structure consisting of `(IR, IP, IS, IL, IT, IEXT)` such that:
 * `(IR, IP, IS, IL, IEXT)` is a RDF 1.1 simple interpretation.
 * `IT` is a (injective?) mapping from `IRxIPxIR` to `IR`.
