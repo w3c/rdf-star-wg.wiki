@@ -41,6 +41,7 @@ Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-
 * `[I+A](g) = TRUE`     iff  ` ∀ t ∈ g . [I+A](t) = TRUE`
 
 <br/>
+
 An interpretation `I` is called a _model_ for `g` if there exists `A` such that `[I+A](g) = TRUE`.
 
 Entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
