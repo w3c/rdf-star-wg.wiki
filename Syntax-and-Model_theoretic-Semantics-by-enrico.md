@@ -8,7 +8,7 @@ A RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, IS
 * `(IR, IP, IS, IL, IEXT)` is a RDF 1.1 simple interpretation.
 * `IT` is a (injective?) mapping from `IRxIPxIR` to `IR`.
 
-`A` is a mapping fro _blank nodes_ to `IR`<br/>
+`A` is a mapping from _blank nodes_ to `IR`<br/>
 `L` is the mapping from _RTD-star terms_ or _RDF-star triples_ to _literals_ with _xsd:string_ as datatype and the canonical _N-Triples_ representation of the _RTD-star term_ or the _RDF-star triple_ as its lexical form.
 
 Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-star triples_, as follows.
