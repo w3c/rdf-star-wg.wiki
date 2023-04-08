@@ -1,0 +1,45 @@
+## SYNTAX:
+* A _RDF-star term_ (denoted by `r`) is an _IRI_, a _literal_, a _blank node_ or a _quoted RDF-star triple_ as 3-tuple composed by a _RDF-star term_, an _IRI_, and a _RDF-star term_.
+* A _RDF-star triple_ (denoted by `t`) is a 3-tuple composed by a _RDF-star term_, an _IRI_, and a _RDF-star term_.
+* A _RDF-star graph_ (denoted by `g`) is a set of _RDF-star triples_.
+
+## SEMANTICS:
+A RDF-star "EF" interpretation is a structure consisting of `(IR, IP, IS, IL, IT, IEXT)` such that:
+* `(IR, IP, IS, IL, IEXT)` is a RDF 1.1 simple interpretation.
+* `IT` is a (injective?) mapping from `IRxIPxIR` to `IR`.
+
+`A` is a mapping fro _blank nodes_ to `IR`<br/>
+`L` is a mapping from _RTD-star terms_ or _RDF-star triples_ to _literals_ with _xsd:string_ as datatype and the canonical _N-Triples_ representation of the _RTD-star term_ or the _RDF-star triple_ as its lexical form.
+
+[I+A] is a function defined over _RDF-star terms_ and _RDF-star triples_, as follows.
+
+* `[I+A](r) = IL(r)`    if `r` is a _literal_
+* `[I+A](r) = IS(r)`    if `r` is a _IRI_
+* `[I+A](r) = A(r)`     if `r` is a _blank node_
+* `[I+A](r) = IT(<[I+A](r.1),[I+A](r.2),[I+A](r.3)>)`    if `r` is a _quoted RDF-star triple_ 
+<br/>
+
+* `[I+A](t) = TRUE` if<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;`<IS(t.2),IS(rdf-star:TEP)> ∈ IEXT(IS(rdf:type))` and<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;`<[I+A](t.1),[I+A](t.3)> ∈ IEXT(IS(t.2))`
+* `[I+A](t) = TRUE` if<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;`<IS(t.2),IS(rdf-star:TEP)> ∉ IEXT(IS(rdf:type))` and<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;if `t.1` is a _quoted RDF-star triple_ 
+     and `t.3` is a _quoted RDF-star triple_:<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<L(t.1),L(t.3)> ∈ IEXT(IS(t.2))`<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;else if `t.1` is a _quoted RDF-star triple_ and
+     `t.3` is not a _quoted RDF-star triple_:<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<L(t.1),[I+A](t.3)> ∈ IEXT(IS(t.2))`<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;else if `t.1` is not a _quoted RDF-star triple_ and
+                                  `t.3` is a _quoted RDF-star triple_:<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<[I+A](t.1),L(t.3)> ∈ IEXT(IS(t.2))`<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;else:
+                          `<[I+A](t.1),[I+A](t.3)> ∈ IEXT(IS(t.2))`
+* `[I+A](t) = FALSE`    otherwise
+<br/>
+
+* `[I+A](g) = TRUE`     iff  ` ∀ t ∈ g . [I+A](t) = TRUE`
+
+An interpretation `I` is called a _model_ for `g` if there exists `A` such that `[I+A](g) = TRUE`.
+
+Entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
