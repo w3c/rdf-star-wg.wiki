@@ -26,13 +26,13 @@ Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-
   &nbsp;&nbsp;&nbsp;&nbsp;`<IS(t.2),IS(rdf-star:TEP)> ∉ IEXT(IS(rdf:type))` and<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;if `t.1` is a _quoted RDF-star triple_ 
      and `t.3` is a _quoted RDF-star triple_:<br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<L(t.1),L(t.3)> ∈ IEXT(IS(t.2))`<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<[I+A](L(t.1)),[I+A](L(t.3))> ∈ IEXT(IS(t.2))`<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;else if `t.1` is a _quoted RDF-star triple_ and
      `t.3` is not a _quoted RDF-star triple_:<br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<L(t.1),[I+A](t.3)> ∈ IEXT(IS(t.2))`<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<[I+A](L(t.1)),[I+A](t.3)> ∈ IEXT(IS(t.2))`<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;else if `t.1` is not a _quoted RDF-star triple_ and
                                   `t.3` is a _quoted RDF-star triple_:<br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<[I+A](t.1),L(t.3)> ∈ IEXT(IS(t.2))`<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<[I+A](t.1),[I+A](L(t.3))> ∈ IEXT(IS(t.2))`<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;else:
                           `<[I+A](t.1),[I+A](t.3)> ∈ IEXT(IS(t.2))`
 * `[I+A](t) = FALSE`    otherwise
