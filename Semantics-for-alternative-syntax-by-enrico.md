@@ -4,19 +4,20 @@
 * A _RDF-star graph_ (denoted by `g`) is a set of _RDF-star triples_.
 
 ### SEMANTICS:
-A RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, IS, IL, IT, IEXT)` such that:
+A RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, IS, IL, IT, ITL, IEXT)` such that:
 * `(IR, IP, IS, IL, IEXT)` is a RDF 1.1 simple interpretation.
 * `IT` is a (injective?) mapping from `IRxIPxIR` to `IR`.
+* `ITL` is a (injective?) mapping from `strings` to `IR`.
 
 `A` is a mapping from _blank nodes_ to `IR`.<br/>
-`L` is the mapping from _RTD-star terms_ or _RDF-star triples_ to _literals_ with _xsd:string_ as datatype and the canonical _N-Triples_ representation of the _RTD-star term_ or the _RDF-star triple_ as its lexical form.
+`L` is a mapping from _RTD-star terms_ or _RDF-star triples_ to their canonical _N-Triples_ representation as _string_.
 
 Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-star triples_ as follows.
 
 * `[I+A](r) = IL(r)`    if `r` is a _literal_
 * `[I+A](r) = IS(r)`    if `r` is a _IRI_
 * `[I+A](r) = A(r)`     if `r` is a _blank node_
-* `[I+A](r) = IL(L(r))`    if `r` is a _syn-quoted RDF-star triple_ 
+* `[I+A](r) = ITL(L(r))`    if `r` is a _syn-quoted RDF-star triple_ 
 * `[I+A](r) = IT(<[I+A](r.1),[I+A](r.2),[I+A](r.3)>)`          if `r` is a _sem-quoted RDF-star triple_ 
 <br/>
 
