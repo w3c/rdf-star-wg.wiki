@@ -4,12 +4,13 @@
 * A _RDF-star graph_ (denoted by `g`) is a set of _RDF-star triples_.
 
 ### SEMANTICS:
-A RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, IS, IL, IT, IEXT)` such that:
+A RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, IS, IL, IT, ITL, IEXT)` such that:
 * `(IR, IP, IS, IL, IEXT)` is a RDF 1.1 simple interpretation.
 * `IT` is a (injective?) mapping from `IRxIPxIR` to `IR`.
+* `ITL` is a (injective?) mapping from `strings` to `IR`.
 
 `A` is a mapping from _blank nodes_ to `IR`.<br/>
-`L` is the mapping from _RTD-star terms_ or _RDF-star triples_ to _literals_ with _xsd:string_ as datatype and the canonical _N-Triples_ representation of the _RTD-star term_ or the _RDF-star triple_ as its lexical form.
+`L` is a mapping from _RTD-star terms_ or _RDF-star triples_ to their canonical _N-Triples_ representation as _string_.
 
 Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-star triples_ as follows.
 
@@ -26,13 +27,13 @@ Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-
   &nbsp;&nbsp;&nbsp;&nbsp;`<IS(t.2),IS(rdf-star:TEP)> ∉ IEXT(IS(rdf:type))` and<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;if `t.1` is a _quoted RDF-star triple_ 
      and `t.3` is a _quoted RDF-star triple_:<br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<[I+A](L(t.1)),[I+A](L(t.3))> ∈ IEXT(IS(t.2))`<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<ITL(L(t.1)),ITL(L(t.3))> ∈ IEXT(IS(t.2))`<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;else if `t.1` is a _quoted RDF-star triple_ and
      `t.3` is not a _quoted RDF-star triple_:<br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<[I+A](L(t.1)),[I+A](t.3)> ∈ IEXT(IS(t.2))`<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<ITL(L(t.1)),[I+A](t.3)> ∈ IEXT(IS(t.2))`<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;else if `t.1` is not a _quoted RDF-star triple_ and
                                   `t.3` is a _quoted RDF-star triple_:<br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<[I+A](t.1),[I+A](L(t.3))> ∈ IEXT(IS(t.2))`<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<[I+A](t.1),ITL(L(t.3))> ∈ IEXT(IS(t.2))`<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;else:
                           `<[I+A](t.1),[I+A](t.3)> ∈ IEXT(IS(t.2))`
 * `[I+A](t) = FALSE`    otherwise
