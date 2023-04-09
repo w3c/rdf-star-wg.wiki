@@ -1,3 +1,5 @@
+This document defines the exact formal syntax and model-theoretic semantics of the RDF-star Final Community Group Report.
+
 ### SYNTAX:
 * A _RDF-star term_ (denoted by `r`) is an _IRI_, a _literal_, a _blank node_ or a _quoted RDF-star triple_ as 3-tuple composed by a _RDF-star term_, an _IRI_, and a _RDF-star term_.
 * A _RDF-star triple_ (denoted by `t`) is a 3-tuple composed by a _RDF-star term_, an _IRI_, and a _RDF-star term_.
