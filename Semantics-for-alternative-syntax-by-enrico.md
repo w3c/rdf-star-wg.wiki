@@ -16,7 +16,7 @@ Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-
 * `[I+A](r) = IL(r)`    if `r` is a _literal_
 * `[I+A](r) = IS(r)`    if `r` is a _IRI_
 * `[I+A](r) = A(r)`     if `r` is a _blank node_
-* `[I+A](r) = IT(<[I+A](L(r.1)),[I+A](r.2),[I+A](L(r.3))>)`    if `r` is a _syn-quoted RDF-star triple_ 
+* `[I+A](r) = IL(L(r))`    if `r` is a _syn-quoted RDF-star triple_ 
 * `[I+A](r) = IT(<[I+A](r.1),[I+A](r.2),[I+A](r.3)>)`          if `r` is a _sem-quoted RDF-star triple_ 
 <br/>
 
