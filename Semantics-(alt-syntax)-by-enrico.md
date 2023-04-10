@@ -34,3 +34,6 @@ Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-
 An interpretation `I` is called a _model_ for `g` if there exists `A` such that `[I+A](g) = TRUE`.
 
 Entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
+
+### Notation
+Given a _n_-tuple `a`, we denote the _i_-th component of the tuple (for _i_=1...n) as `a.i`.
