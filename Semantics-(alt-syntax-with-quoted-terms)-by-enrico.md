@@ -1,4 +1,4 @@
-This document defines the formal syntax and model-theoretic semantics of the RDF-star variant where terms -- namely IRIs, bnodes, literals, quoted triples -- can be quoted are of two types: syntactic quoted triples (fully opaque) and semantic quoted triples (fully transparent).
+This document defines the formal syntax and model-theoretic semantics of the RDF-star variant where terms (i.e., IRIs, bnodes, literals, triples as terms) are fully transparent, unless they are quoted and therefore fully opaque.
 
 ### SYNTAX:
 * A _RDF-star term_ (denoted by `r`) is an _IRI_, a _literal_, a _blank node_, a _RDF-star triple term_ as 3-tuple composed by a _RDF-star term_, an _IRI_, and a _RDF-star term_, and a _quoted RDF-star term_.
