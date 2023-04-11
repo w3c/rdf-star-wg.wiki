@@ -11,7 +11,7 @@ A RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, IS
 * `IT` is a (injective?) mapping from `IRxIPxIR` to `IR`.
 * `ITL` is a (injective?) mapping from `strings` to `IR`.
 
-`L` is a mapping from _RTD-star terms_ or _RDF-star triples_ to their canonical _N-Triples_ representation as _string_; when applied to a concrete syntax of _RTD-star terms_ or _RDF-star triples_ the mapping `L` preserves the blank node labels used in the concrete syntax.<br/>
+`L` is a mapping from _RTD-star terms_ or _RDF-star triples_ to their canonical _N-Triples_ representation as _string_; when applied to a concrete syntax of _RTD-star terms_ or _RDF-star triples_ the mapping `L` preserves the blank node labels used in the concrete syntax whenever such labels exist.<br/>
 `A` is a mapping from _blank nodes_ to `IR`.
 
 Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-star triples_ as follows.
