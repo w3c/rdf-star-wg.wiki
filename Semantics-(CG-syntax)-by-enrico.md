@@ -71,6 +71,6 @@ rdf:type rdf:type rdf-star:TransparencyEnablingProperty .
 
 **Modal predication**
 
-<< :john :teaches :cs101 >> rdf:type rdf-star:statement ; :believed_by :employee22 .
+<< :john :teaches :cs101 >> rdf:type rdf-star:statement ; :believed_by :employee22 .<br/>
 :believed-by rdf:type rdf-star:TransparencyEnablingProperty .<br/>
 rdf:type rdf:type rdf-star:TransparencyEnablingProperty .
