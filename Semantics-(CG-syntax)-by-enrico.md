@@ -1,14 +1,14 @@
 This document defines the formal syntax and model-theoretic semantics of the RDF-star Final Community Group Report, but with the assumption that the default predication over quoted triples is purely syntactic (i.e., fully opaque), and the TEP predication is purely semantic (i.e., fully transparent).
 
 ### SYNTAX:
-* A _RDF-star term_ (denoted by `r`) is an _IRI_, a _literal_, a _blank node_ or a _quoted RDF-star triple_ as 3-tuple composed by a _RDF-star term_, an _IRI_, and a _RDF-star term_.
+* A _RDF-star term_ (denoted by `r`) is an _IRI_, a _literal_, a _blank node_ or a _quoted RDF-star triple term_ as 3-tuple composed by a _RDF-star term_, an _IRI_, and a _RDF-star term_.
 * A _RDF-star triple_ (denoted by `t`) is a 3-tuple composed by a _RDF-star term_, an _IRI_, and a _RDF-star term_.
 * A _RDF-star graph_ (denoted by `g`) is a set of _RDF-star triples_.
 
 _graph ::= triple * <br/>_
 _triple ::= < term iri term ><br/>_
-_term ::= iri | literal | bnode | triple-term <br/>_
-_triple-term ::= << term iri term >><br/>_
+_term ::= iri | literal | bnode | quoted-triple-term<br/>_
+_quoted-triple-term::= << term iri term >><br/>_
 
 ### SEMANTICS:
 A RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, IS, IL, IT, ITL, L, IEXT)` such that:
