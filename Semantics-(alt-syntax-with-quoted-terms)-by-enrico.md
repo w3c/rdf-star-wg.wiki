@@ -42,10 +42,10 @@ An interpretation `I` is called a _model_ for `g` if there exists `A` such that 
 
 Entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
 
-### Notation
+### NOTATION
 Given a _n_-tuple `a`, we denote the _i_-th component of the tuple (for _i_=1...n) as `a.i`.
 
-### Example
+### EXAMPLE
 **Syntactic predication**
 
 '<< :john :teaches :cs101 >>' rdf:type rdf-star:syntactic-triple ; :recorded "2021-07-07"^^xsd:date .
