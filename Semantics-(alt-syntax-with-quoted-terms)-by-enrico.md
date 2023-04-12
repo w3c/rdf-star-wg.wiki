@@ -12,12 +12,12 @@ _triple-term ::= ( term iri term )<br/>_
 _quoted-term ::= ' term '_
 
 ### SEMANTICS:
-A RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, IS, IL, IT, ITL, IEXT)` such that:
+A RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, IS, IL, IT, ITL, L, IEXT)` such that:
 * `(IR, IP, IS, IL, IEXT)` is a RDF 1.1 simple interpretation.
 * `IT` is a (injective?) mapping from `IRxIPxIR` to `IR`.
 * `ITL` is a (injective?) mapping from `strings` to `IR`.
+* `L` is a mapping from _RTD-star terms_ or _RTD-star triples_ in a concrete syntax to their N-Triples representation as _string_; the mapping preserves the blank node labels used in the concrete syntax, but if some blank nodes labels are missing in the concrete syntax then in their place fresh labels are consistently used in the N-Triples representation; the N-Triples representation follows the canonical form grammar of N-Triples.
 
-`L` is a mapping from _RTD-star terms_ or _RDF-star triples_ to their canonical _N-Triples_ representation as _string_; when applied to a concrete syntax of _RTD-star terms_ or _RDF-star triples_ the mapping `L` preserves the blank node labels used in the concrete syntax whenever such labels exist.<br/>
 `A` is a mapping from _blank nodes_ to `IR`.
 
 Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-star triples_ as follows.
