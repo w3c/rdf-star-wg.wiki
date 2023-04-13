@@ -9,7 +9,7 @@ _graph ::= triple * <br/>_
 _triple ::= < term iri term ><br/>_
 _term ::= iri | literal | bnode | triple-term | quoted-term <br/>_
 _triple-term ::= << term iri term >><br/>_
-_quoted-term ::= ' term '_
+_quoted-term ::= % term %_
 
 ### SEMANTICS:
 A RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, IS, IL, IT, ITL, L, IEXT)` such that:
@@ -48,13 +48,13 @@ Given a _n_-tuple `a`, we denote the _i_-th component of the tuple (for _i_=1...
 ### EXAMPLE
 **Syntactic predication**
 
-'<< :john :teaches :cs101 >>' rdf:type rdf-star:syntactic-triple ; :recorded "2021-07-07"^^xsd:date .
+%<< :john :teaches :cs101 >>% rdf:type rdf-star:syntactic-triple ; :recorded "2021-07-07"^^xsd:date .
 
-'<< _:a :teaches :cs101 >>' rdf:type rdf-star:syntactic-triple ; :recorded "2021-07-07"^^xsd:date .
+%<< _:a :teaches :cs101 >>% rdf:type rdf-star:syntactic-triple ; :recorded "2021-07-07"^^xsd:date .
 
-'<< _:b :teaches :cs101 >>' rdf:type rdf-star:syntactic-triple ; :recorded "2021-07-07"^^xsd:date .
+%<< _:b :teaches :cs101 >>% rdf:type rdf-star:syntactic-triple ; :recorded "2021-07-07"^^xsd:date .
 
-<< _:anybody :teaches ':cs101' >> rdf:type rdf-star:syntactic-triple ; :recorded "2021-07-07"^^xsd:date .
+<< _:anybody :teaches %:cs101% >> rdf:type rdf-star:syntactic-triple ; :recorded "2021-07-07"^^xsd:date .
 
 **Semantic predication**
 
