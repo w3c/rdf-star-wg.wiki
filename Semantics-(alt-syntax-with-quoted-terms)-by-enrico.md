@@ -17,9 +17,9 @@ A RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, IS
 
 * `IT` is a (injective?) mapping from `IRxIPxIR` to `IR`.
 * `ITL` is a (injective?) mapping from `strings` to `IR`.
-* `L` is a mapping from _RDF-star terms_ or _RDF-star triples_ in a concrete syntax to their N-Triples representation as _string_ 
-  * \[strong flavour\]: the mapping preserves the blank node labels used in the concrete syntax, but if some blank nodes labels are missing in the concrete syntax then in their place fresh labels are consistently used in the N-Triples representation; the N-Triples representation follows the canonical form grammar of N-Triples.
-  * \[weak flavour\]: the mapping does not consider the blank node labels used in the concrete syntax; fresh blank nodes labels are consistently used in the N-Triples representation; the N-Triples representation follows the canonical form grammar of N-Triples.
+* `L` is a mapping from _RDF-star terms_ or _RDF-star triples_ in a concrete syntax to their N-Triples representation as _string_ conforming to the canonical form grammar of N-Triples,
+  * \[strong flavour\]: the mapping preserves the blank node labels used in the concrete syntax, but if some blank nodes labels are missing in the concrete syntax then in their place fresh labels are consistently used in the N-Triples representation.
+  * \[weak flavour\]: the mapping does not consider the blank node labels used in the concrete syntax; fresh blank nodes labels are consistently used in the N-Triples representation.
 
 `A` is a mapping from _blank nodes_ to `IR`.
 
