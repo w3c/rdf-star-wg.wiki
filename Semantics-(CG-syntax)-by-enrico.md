@@ -62,20 +62,23 @@ Given a _n_-tuple `a`, we denote the _i_-th component of the tuple (for _i_=1...
 ### EXAMPLE
 **Syntactic predication**
 ```
-<< :john :teaches :cs101 >> rdf:type rdf-star:syntactic-triple ; :recorded "2021-07-07"^^xsd:date .
+<< :john :teaches :cs101 >>  rdf:type   rdf-star:syntactic-triple ;
+                             :recorded  "2021-07-07"^^xsd:date .
 ```
 
 **Semantic predication**
 ```
-:john :teaches :cs101 .
-<< :john :teaches :cs101 >> rdf:type :teaching ; dct:Location dbr:Stanford_University .
-dct:Location rdf:type rdf-star:TransparencyEnablingProperty .
-rdf:type rdf:type rdf-star:TransparencyEnablingProperty .
+:john                        :teaches      :cs101 .
+<< :john :teaches :cs101 >>  rdf:type      :teaching ; 
+                             dct:Location  dbr:Stanford_University .
+dct:Location                 rdf:type      rdf-star:TransparencyEnablingProperty .
+rdf:type                     rdf:type      rdf-star:TransparencyEnablingProperty .
 ```
 
 **Modal predication**
 ```
-<< :john :teaches :cs101 >> rdf:type rdf-star:statement ; :believed_by :employee22 .
-:believed-by rdf:type rdf-star:TransparencyEnablingProperty .
-rdf:type rdf:type rdf-star:TransparencyEnablingProperty .
+<< :john :teaches :cs101 >>  rdf:type      rdf-star:statement ; 
+                             :believed_by  :employee22 .
+:believed-by                 rdf:type      rdf-star:TransparencyEnablingProperty .
+rdf:type                     rdf:type      rdf-star:TransparencyEnablingProperty .
 ```
