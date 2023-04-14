@@ -6,9 +6,10 @@ This document defines the formal syntax and model-theoretic semantics of the RDF
 * A _RDF-star graph_ (denoted by `g`) is a set of _RDF-star triples_.
 
 _graph ::= triple * <br/>_
-_triple ::= < term iri term ><br/>_
-_term ::= iri | literal | bnode | quoted-triple-term<br/>_
-_quoted-triple-term::= << term iri term >><br/>_
+_triple ::= < no-literal-term iri term ><br/>_
+_no-literal-term ::= iri | bnode | quoted-triple-term<br/>_
+_term ::= no-literal-term | literal<br/>_
+_quoted-triple-term::= << no-literal-term iri term >><br/>_
 
 ### SEMANTICS:
 A RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, IS, IL, IT, ITL, L, IEXT)` such that:
