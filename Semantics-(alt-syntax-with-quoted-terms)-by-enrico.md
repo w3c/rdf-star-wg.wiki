@@ -51,14 +51,14 @@ Given a _n_-tuple `a`, we denote the _i_-th component of the tuple (for _i_=1...
 ### EXAMPLE
 **Syntactic predication**
 ```
-%<< :john :teaches :cs101 >>%  rdf:type   rdf-star:syntactic-triple ; 
-                               :recorded  "2021-07-07"^^xsd:date .
-%<< _:a :teaches :cs101 >>%    rdf:type   rdf-star:syntactic-triple ; 
-                               :recorded  "2021-07-07"^^xsd:date .
-%<< _:b :teaches :cs101 >>%    rdf:type   rdf-star:syntactic-triple ; 
-                               :recorded  "2021-07-07"^^xsd:date .
-<< %_:c% :teaches :cs101 >>    rdf:type   rdf-star:syntactic-triple ; 
-                               :recorded  "2021-07-07"^^xsd:date .
+% << :john :teaches :cs101 >> %  rdf:type   rdf-star:syntactic-triple ; 
+                                 :recorded  "2021-07-07"^^xsd:date .
+% << _:a :teaches :cs101 >> %    rdf:type   rdf-star:syntactic-triple ; 
+                                 :recorded  "2021-07-07"^^xsd:date .
+% << _:b :teaches :cs101 >> %    rdf:type   rdf-star:syntactic-triple ; 
+                                 :recorded  "2021-07-07"^^xsd:date .
+<< % _:c % :teaches :cs101 >>    rdf:type   rdf-star:syntactic-triple ; 
+                                 :recorded  "2021-07-07"^^xsd:date .
 ```
 **Semantic predication**
 ```
