@@ -5,11 +5,11 @@ This document defines the formal syntax and model-theoretic semantics of the RDF
 * A _RDF-star triple_ (denoted by `t`) is a 3-tuple composed by a _RDF-star term_, an _IRI_, and a _RDF-star term_.
 * A _RDF-star graph_ (denoted by `g`) is a set of _RDF-star triples_.
 
-_graph ::= triple * <br/>_
-_triple ::= (no-literal-term | quoted-term) , iri , (term | quoted-term) "."<br/>_
+_graph ::= *(triple) <br/>_
+_triple ::= (no-literal-term | quoted-term) iri (term | quoted-term) "."<br/>_
 _no-literal-term ::= iri | bnode | triple-term<br/>_
 _term ::= no-literal-term | literal<br/>_
-_triple-term ::= "<<" (no-literal-term | quoted-term) , iri , (term | quoted-term) ">>"<br/>_
+_triple-term ::= "<<" (no-literal-term | quoted-term) iri (term | quoted-term) ">>"<br/>_
 _quoted-term ::= "%" term "%"_
 
 ### SEMANTICS:
