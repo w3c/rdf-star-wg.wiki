@@ -10,7 +10,7 @@ _triple ::= < no-literal-term iri term ><br/>_
 _no-literal-term ::= iri | bnode | triple-term | quoted-term <br/>_
 _term ::= no-literal-term | literal<br/>_
 _triple-term ::= << no-literal-term iri term >><br/>_
-_quoted-term ::= % no-literal-term %_
+_quoted-term ::= % term %_
 
 ### SEMANTICS:
 A RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, IS, IL, IT, ITL, L, IEXT)` such that:
