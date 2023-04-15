@@ -55,7 +55,7 @@ Given a _n_-tuple `a`, we denote the _i_-th component of the tuple (for _i_=1...
 ```
 **Semantic predication**
 ```
-:john :teaches :cs101 .<br/>
+:john :teaches :cs101 .
 <<< :john :teaches :cs101 >>> rdf:type :teaching ; 
                               dct:Location dbr:Stanford_University .
 ```
