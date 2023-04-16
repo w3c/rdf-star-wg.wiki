@@ -1,16 +1,17 @@
 This document defines the formal syntax and model-theoretic semantics of the RDF-star variant where terms (i.e., IRIs, bnodes, literals, triples as terms) are fully transparent, unless they are quoted and therefore fully opaque.
 
 ### SYNTAX:
-* A _RDF-star term_ (denoted by `r`) is an _IRI_, a _literal_, a _blank node_, a _RDF-star triple term_ as 3-tuple composed by a _RDF-star term_, an _IRI_, and a _RDF-star term_, and a _quoted RDF-star term_.
-* A _RDF-star triple_ (denoted by `t`) is a 3-tuple composed by a _RDF-star term_, an _IRI_, and a _RDF-star term_.
+* A _RDF-star term_ (denoted by `r`) is an _IRI_, a _literal_, a _blank node_, and a _RDF-star triple term_ as 3-tuple composed by a _RDF-star term_ (but no _literal_) or a _quoted RDF-star term_, an _IRI_, and a _RDF-star term_ or a _quoted RDF-star term_.
+* A _quoted RDF-star term_  (denoted by `q`) is the quoting of a _RDF-star term_.
+* A _RDF-star triple_ (denoted by `t`) is a 3-tuple composed by a _RDF-star term_ (but no _literal_) or a _quoted RDF-star term_, an _IRI_, and a _RDF-star term_ or a _quoted RDF-star term_.
 * A _RDF-star graph_ (denoted by `g`) is a set of _RDF-star triples_.
 
 _graph ::= *(triple) <br/>_
 _triple ::= (no-literal-term | quoted-term) iri (term | quoted-term) "."<br/>_
 _no-literal-term ::= iri | bnode | triple-term<br/>_
 _term ::= no-literal-term | literal<br/>_
-_triple-term ::= "<<" (no-literal-term | quoted-term) iri (term | quoted-term) ">>"<br/>_
-_quoted-term ::= "%" term "%"_
+_quoted-term ::= "%" term "%"_<br/>
+_triple-term ::= "<<" (no-literal-term | quoted-term) iri (term | quoted-term) ">>"_
 
 ### SEMANTICS:
 A RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, IS, IL, IT, ITL, L, IEXT)` such that:
@@ -30,7 +31,9 @@ Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-
 * `[I+A](r) = IS(r)`    if `r` is a _IRI_
 * `[I+A](r) = A(r)`     if `r` is a _blank node_
 * `[I+A](r) = IT(<[I+A](r.1),[I+A](r.2),[I+A](r.3)>)`          if `r` is a _RDF-star triple term_ 
-* `[I+A](r) = ITL(L(r))`    if `r` is a _quoted RDF-star term_ 
+<br/>
+
+* `[I+A](q) = ITL(L(q))`
 <br/>
 
 * `[I+A](t) = TRUE` if `<[I+A](t.1),[I+A](t.3)> ∈ IEXT(IS(t.2))`
