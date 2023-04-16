@@ -74,3 +74,9 @@ Given a _n_-tuple `a`, we denote the _i_-th component of the tuple (for _i_=1...
 << :john :teaches :cs101 >> rdf:type      rdf-star:statement ; 
                             :believed_by  :employee22 .
 ```
+**Modal + Syntactic predication**
+```
+_:teacher                           owl:same-as   :john .
+<< % _:teacher % :teaches :cs101 >> rdf:type      rdf-star:statement ; 
+                                    :believed_by  :employee22 .
+```
