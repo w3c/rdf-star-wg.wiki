@@ -1,8 +1,8 @@
 This document defines the formal syntax and model-theoretic semantics of the RDF-star variant where quoted triples are of two types: syntactic quoted triples (fully opaque) and semantic quoted triples (fully transparent).
 
 ### SYNTAX:
-* A _RDF-star term_ (denoted by `r`) is an _IRI_, a _literal_, a _blank node_, a _syn-quoted RDF-star triple_ as 3-tuple composed by a _RDF-star term_, an _IRI_, and a _RDF-star term_, and a _sem-quoted RDF-star triple_ as 3-tuple composed by a _RDF-star term_, an _IRI_, and a _RDF-star term_.
-* A _RDF-star triple_ (denoted by `t`) is a 3-tuple composed by a _RDF-star term_, an _IRI_, and a _RDF-star term_.
+* A _RDF-star term_ (denoted by `r`) is an _IRI_, a _literal_, a _blank node_, a _syn-quoted RDF-star triple_ as 3-tuple composed by a _RDF-star term_ (but no _literal_), an _IRI_, and a _RDF-star term_, and a _sem-quoted RDF-star triple_ as 3-tuple composed by a _RDF-star term_, an _IRI_, and a _RDF-star term_.
+* A _RDF-star triple_ (denoted by `t`) is a 3-tuple composed by a _RDF-star term_ (but no _literal_), an _IRI_, and a _RDF-star term_.
 * A _RDF-star graph_ (denoted by `g`) is a set of _RDF-star triples_.
 
 _graph ::= *(triple) <br/>_
