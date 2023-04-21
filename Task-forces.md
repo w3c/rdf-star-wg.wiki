@@ -9,13 +9,14 @@
 * Dominik Tomaszuk
 * Ruben Taelman
 * Pierre-Antoine Champin
-
+* Ted Thibodeau
 
 ## [Use Cases](https://www.w3.org/groups/tf/rdf-star-ucr/)
 
 * Peter Patel-Schneider
 * Ora Lassila
 * Vladimir Alexiev
+* Ted Thibodeau
 
 ## [Semantics](https://www.w3.org/groups/tf/rdf-star-semantics/)
 
@@ -26,3 +27,4 @@
 * Antoine Zimmermann
 * Pierre-Antoine Champin
 * Dörthe Arndt
+* Ted Thibodeau
