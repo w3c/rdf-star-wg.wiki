@@ -49,20 +49,23 @@ LANGTAG ::= '@' [a-zA-Z]+ ('-' [a-zA-Z0-9]+)* ('--' [a-zA-Z0-9]+)?`
 ```
 No whitespace is allows before or after the `--`.
 
-Alt: to highlight direction (but impacts tokeniers and parser error messages - it recognized `--` anywhere e.g. `--1` will be seen "unexpected direction"):
+Alt: to highlight direction in the grammar, 
 ```
 LANGTAG ::= '@' [a-zA-Z]+ ('-' [a-zA-Z0-9]+)* DIRECTION?`
 DIRECTION ::= ('--' [a-zA-Z0-9]+)
 ```
 
-The only valid strings for the direction in RDF 1.2 are "ltr" and "rtl". 
+but this then has tokenizers recognizing out-of-place `--` which may impact parser error messages. 
+
+The only valid strings for the direction in RDF 1.2 are "ltr" and "rtl" (lowercase).
 This is not in the grammar, it is related to the value of a literal.
 
 #### Why "--"?
 
+Often, the proposed syntax was involved [`^`](https://w3c.github.io/i18n-discuss/notes/i18n-action-612.html).
 "^" is already used in SPARQL and might appear after a language tag.
- "--" avoids such problems and does not allocate a character.
 
+"--" avoids such problems does not involved one of the unused characters which might be helpful in the future.
 
 ## Equality
 
