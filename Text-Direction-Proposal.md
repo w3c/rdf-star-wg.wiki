@@ -42,12 +42,12 @@ It would also be possible to extend `rdf:langString` to have an optional directi
 
 ## Syntax
 
-### Turtle etc, SPARQL syntax
+### Turtle, etc., SPARQL syntax
 
 ```
 LANGTAG ::= '@' [a-zA-Z]+ ('-' [a-zA-Z0-9]+)* ('--' [a-zA-Z0-9]+)?`
 ```
-No whitespace is allows before or after the `--`.
+No whitespace is allowed before or after the `--`.
 
 Alt: to highlight direction in the grammar, 
 ```
@@ -58,14 +58,14 @@ DIRECTION ::= ('--' [a-zA-Z0-9]+)
 but this then has tokenizers recognizing out-of-place `--` which may impact parser error messages. 
 
 The only valid strings for the direction in RDF 1.2 are "ltr" and "rtl" (lowercase).
-This is not in the grammar, it is related to the value of a literal.
+This is not in the grammar; it is related to the value of a literal.
 
 #### Why "--"?
 
-Often, the proposed syntax was involved [`^`](https://w3c.github.io/i18n-discuss/notes/i18n-action-612.html).
+Often, the proposed syntax involved [`^`](https://w3c.github.io/i18n-discuss/notes/i18n-action-612.html).
 "^" is already used in SPARQL and might appear after a language tag.
 
-"--" avoids such problems does not involved one of the unused characters which might be helpful in the future.
+"--" avoids such problems, and does not involve any of the unused characters which might be helpful in the future.
 
 ## Equality
 
@@ -76,14 +76,14 @@ Literal term equality: Two RDF terms are equal if they have the same language ta
 (Outline)
 
 The attribute `dir=` applies to all contained elements (c.f. the behaviour of `xml:base`).
-It affects any `xml:lang=` in teh use of the contained content.
+It affects any `xml:lang=` in the use of the contained content.
 
 ## SPARQL
 
 Section "17.4.3 Functions on Strings" - [Argument Compatibility Rules](https://w3c.github.io/sparql-query/spec/index.html#func-arg-compatibility). Add:
 
-* The arguments have datatype  `rdf:dirTextString` with identical language and text direction.
-* The first argument has datatype `rdf:dirTextString` and the second argument has datatype `xsd:string`.
+* The arguments have datatype `rdf:dirTextString` with identical language and text direction.
+* The first argument has datatype `rdf:dirTextString`, and the second argument has datatype `xsd:string`.
 
 ### Functions
 
@@ -113,7 +113,7 @@ New function:
 isLANG(?x) -> ( DATATYPE(?x) = rdf:i18nString || DATATYPE(?x) = rdf:langString )
 ```
 
-`LANGMATCH` - does apply to rdf:dirLangString, only works on the language tag, not direction; it ignores the direction.
+`LANGMATCH` - does apply to `rdf:dirLangString`; only works on the language tag, not direction; it ignores the direction.
 
 (comparison of language tagged strings)
 
@@ -122,6 +122,6 @@ isLANG(?x) -> ( DATATYPE(?x) = rdf:i18nString || DATATYPE(?x) = rdf:langString )
 This proposal is minimal - there are possible additions, and these should be considered when the basic form for RDF and SPARQL is settled.
 
 1. Does not cover "xsd:string with direction"  
-  `"abc"@--ltr`
+   `"abc"@--ltr`
 
-2. Does not define whether `rdf:langString` and `rdf:dirLangString` are related e.g. subclass (simple entailment does not have "subclass") or derived datatype (by restriction or by extension -- the decimal hierarchy is by restriction).
+2. Does not define whether `rdf:langString` and `rdf:dirLangString` are related, e.g., subclass (simple entailment does not have "subclass") or derived datatype (by restriction or by extension -- the decimal hierarchy is by restriction).
