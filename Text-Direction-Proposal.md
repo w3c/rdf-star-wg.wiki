@@ -14,13 +14,13 @@ W3C
 * [RDF Literals and Base Directions](https://w3c.github.io/rdf-dir-literal/).
 
 Unicode Characters 
-* ['LEFT-TO-RIGHT MARK' (U+200E)](https://www.fileformat.info/info/unicode/char/200e/index.htm)
-* ['RIGHT-TO-LEFT MARK' (U+200F)](https://www.fileformat.info/info/unicode/char/200f/index.htm)
+* [`'LEFT-TO-RIGHT MARK' (U+200E)`](https://www.fileformat.info/info/unicode/char/200e/index.htm)
+* [`'RIGHT-TO-LEFT MARK' (U+200F)`](https://www.fileformat.info/info/unicode/char/200f/index.htm)
 
 ### Script
 
 Language tags can also include a script component which also indicates the text direction.
-Explicit initial text direction, as propsesd here, SHOULD override the script subtag.
+Explicit initial text direction, as proposed here, SHOULD override the script subtag.
 This enables RDF processors to operate without needing to have access to the language tag registry
 to interpret the script subtag if present.
 
@@ -57,15 +57,15 @@ DIRECTION ::= ('--' [a-zA-Z0-9]+)
 
 but this then has tokenizers recognizing out-of-place `--` which may impact parser error messages. 
 
-The only valid strings for the direction in RDF 1.2 are "ltr" and "rtl" (lowercase).
+The only valid strings for the direction in RDF 1.2 are "`ltr`" and "`rtl`" (lowercase).
 This is not in the grammar; it is related to the value of a literal.
 
-#### Why "--"?
+#### Why "`--`"?
 
 Often, the proposed syntax involved [`^`](https://w3c.github.io/i18n-discuss/notes/i18n-action-612.html).
-"^" is already used in SPARQL and might appear after a language tag.
+"`^`" is already used in SPARQL and might appear after a language tag.
 
-"--" avoids such problems, and does not involve any of the unused characters which might be helpful in the future.
+"`--`" avoids such problems, and does not involve any of the unused characters which might be helpful in the future.
 
 ## Equality
 
@@ -87,17 +87,17 @@ Section "17.4.3 Functions on Strings" - [Argument Compatibility Rules](https://w
 
 ### Functions
 
-| Function | "abc"@ar | "abc"@ar--rtl | notes |
+| Function | `"abc"@ar` | `"abc"@ar--rtl` | notes |
 |-----| ----| ----- | -----  |
-| `LANG` | "ar" | "ar" | behaves like old text |
-| `LANGDIR` | "" | "rtl" | New function |
+| `LANG` | `"ar"` | `"ar"` | behaves like old text |
+| `LANGDIR` | `""` | `"rtl"` | New function |
 | `DATATYPE` | `rdf:langString` | `rdf:dirLangString` | |
 
 `STRLANG` takes an optional third argument. `STRLANG("text", "ar", "rtl")`.
 
 `LANG` does not return the direction component.  This helps existing code.
 
-New function:
+#### New function `LANGDIR()`:
 
 ```
 LANGDIR("abc"@ar--rtl) -> "rtl"
@@ -107,7 +107,7 @@ LANGDIR(1) -> ""
 LANGDIR(`<uri>`) -> error
 ```
 
-New function:
+#### New function `isLANG()`:
 
 ```
 isLANG(?x) -> ( DATATYPE(?x) = rdf:i18nString || DATATYPE(?x) = rdf:langString )
@@ -119,9 +119,9 @@ isLANG(?x) -> ( DATATYPE(?x) = rdf:i18nString || DATATYPE(?x) = rdf:langString )
 
 ## Notes
 
-This proposal is minimal - there are possible additions, and these should be considered when the basic form for RDF and SPARQL is settled.
+This proposal is minimal — there are possible additions, and these should be considered when the basic form for RDF and SPARQL is settled.
 
-1. Does not cover "xsd:string with direction"  
+1. Does not cover "`xsd:string` with direction"  
    `"abc"@--ltr`
 
-2. Does not define whether `rdf:langString` and `rdf:dirLangString` are related, e.g., subclass (simple entailment does not have "subclass") or derived datatype (by restriction or by extension -- the decimal hierarchy is by restriction).
+2. Does not define whether `rdf:langString` and `rdf:dirLangString` are related, e.g., `subclass` (simple entailment does not have "subclass") or derived datatype (by restriction or by extension -- the decimal hierarchy is by restriction).
