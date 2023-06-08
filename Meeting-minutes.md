@@ -4,6 +4,7 @@ This list is manually curated, the auto-updated, always recent version can be fo
 
 ## June
 
+* https://www.w3.org/2023/06/08-rdf-star-minutes.html
 * https://www.w3.org/2023/06/01-rdf-star-minutes.html
 
 ## May
