@@ -23,3 +23,5 @@ LITERALS:
   - opaque
     - fully opaque: distinct IL-i for each occurrence
     - locally opaque: distinct IL-j associated to each special world
+
+A review of the semantics of RDF: [semantics of RDF.pdf](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf)
