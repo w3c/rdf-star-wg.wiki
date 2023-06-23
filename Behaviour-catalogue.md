@@ -3,8 +3,8 @@ Interpretation of quoted triples:
 TRIPLE:
   - true in the asserted world (same Iext)
   - true in a different world
-		- distinct world for each occurrence (Iext-i)
-		- special worlds (Iext-j) - e.g., syntactic (Iext-syntax)
+    - distinct world for each occurrence (Iext-i)
+    - special worlds (Iext-j) - e.g., syntactic (Iext-syntax)
 
 IRI:
   - transparent (same Is)
