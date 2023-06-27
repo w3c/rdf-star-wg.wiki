@@ -1,8 +1,15 @@
 Welcome to the RDF-star working group wiki!
 
 * [[Editor's guide]]
+* [[Meeting minutes]]
 * [[RDF terminology]]
-* [[systems and acronyms]]
-* [[Text Direction considerations]]
 * [[Scribes]]
+* [[Semantics (alt syntax with quoted terms) by enrico]]
+* [[Semantics (alt syntax) by enrico]]
+* [[Semantics (CG syntax) by enrico]]
+* [[Semantics Proposals]]
+* [[Semantics: Behaviour catalogue]]
+* [[systems and acronyms]]
 * [[Task forces]]
+* [[Text Direction considerations]]
+* [[Text Direction Proposal]]
