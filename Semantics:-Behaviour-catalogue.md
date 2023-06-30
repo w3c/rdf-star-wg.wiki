@@ -7,7 +7,7 @@ _term ::= no-literal-term | literal<br/>_
 _quoted-triple-term::= "<<" no-literal-term iri term ">>"<br/>_
 
 Terms are denoted by `r`, triples by `t`, and graphs by `g`.<br/>
-Given a quoted triple term `t`, we denote the subject, predicate, object of the triple as `t.s`, `t.p`, `t.o` respectively.
+Given a triple or quoted triple term `a`, we denote the subject, predicate, object of the triple as `a.s`, `a.p`, `a.o` respectively.
 
 ## SEMANTICS:
 
@@ -28,7 +28,7 @@ Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-
   <br/>
 
 * `[I+A](t) = TRUE` if and only if<br/>
-   &nbsp;&nbsp;&nbsp;&nbsp;`<[I+A](t.1),[I+A](t.3)> ∈ IEXT(IS(t.2))`
+   &nbsp;&nbsp;&nbsp;&nbsp;`<[I+A](t.s),[I+A](t.o)> ∈ IEXT(IS(t.p))`
   <br/>
 
 * `[I+A](g) = TRUE`     iff  ` ∀ t ∈ g . [I+A](t) = TRUE`
