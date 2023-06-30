@@ -40,7 +40,7 @@ Entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
 
 Given a _n_-tuple `a`, we denote the _i_-th component of the tuple (for _i_=1...n) as `a.i`.
 
-### INTERPRETATION OF QUOTED TRIPLES:
+### DIFFERENT INTERPRETATION OF QUOTED TRIPLES:
 
 ### Triple:
   - true in the asserted world (same Iext)
