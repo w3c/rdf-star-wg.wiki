@@ -38,7 +38,7 @@ Entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
 
 ### NOTATION
 
-Given a _n_-tuple `a`, we denote the _i_-th component of the tuple (for _i_=1...n) as `a.i`.<br/>
+Given a quoted triple term `t`, we denote the subject, predicate, object of the triple as `t.s`, `t.p`, `t.o` respectively.<br/>
 A review of the standard semantics of RDF 1.0: [semantics of RDF.pdf](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf).
 
 
