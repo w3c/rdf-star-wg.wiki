@@ -6,6 +6,8 @@ _no-literal-term ::= iri | bnode | quoted-triple-term<br/>_
 _term ::= no-literal-term | literal<br/>_
 _quoted-triple-term::= "<<" no-literal-term iri term ">>"<br/>_
 
+Terms are denoted by `r`, triples by `t`, and graphs by `g`.
+
 ### SEMANTICS:
 
 A RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, IS, IL, IEXT, IT, ISi, ILi, IEXTi)` such that:
