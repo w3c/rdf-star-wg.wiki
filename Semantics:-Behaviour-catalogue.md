@@ -7,7 +7,7 @@ _term ::= no-literal-term | literal<br/>_
 _quoted-triple-term::= "<<" no-literal-term iri term ">>"<br/>_
 
 Terms are denoted by `r`, triples by `t`, and graphs by `g`.<br/>
-Given a triple or quoted triple term `a`, we denote the subject, predicate, object of the triple as `a.s`, `a.p`, `a.o` respectively.
+Given a triple or quoted triple term `a`, we denote the subject, predicate, object of `a` as `a.s`, `a.p`, `a.o` respectively.
 
 ## SEMANTICS:
 
