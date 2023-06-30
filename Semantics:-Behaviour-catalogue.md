@@ -8,7 +8,7 @@ _quoted-triple-term::= "<<" no-literal-term iri term ">>"<br/>_
 
 Terms are denoted by `r`, triples by `t`, and graphs by `g`.
 
-### SEMANTICS:
+## SEMANTICS:
 
 A RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, IS, IL, IEXT, IT, ISi, ILi, IEXTi)` such that:
 
@@ -38,13 +38,13 @@ An interpretation `I` is called a _model_ for `g` if there exists `A` such that 
 
 Entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
 
-### NOTATION
+## NOTATION
 
 Given a quoted triple term `t`, we denote the subject, predicate, object of the triple as `t.s`, `t.p`, `t.o` respectively.<br/>
 A review of the standard semantics of RDF 1.0: [semantics of RDF.pdf](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf).
 
 
-### DIFFERENT INTERPRETATION OF QUOTED TRIPLES:
+## DIFFERENT INTERPRETATION OF QUOTED TRIPLES:
 
 ### Triple:
   - true in the asserted world (same `IEXT`)
