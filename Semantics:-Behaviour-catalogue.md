@@ -6,7 +6,8 @@ _no-literal-term ::= iri | bnode | quoted-triple-term<br/>_
 _term ::= no-literal-term | literal<br/>_
 _quoted-triple-term::= "<<" no-literal-term iri term ">>"<br/>_
 
-Terms are denoted by `r`, triples by `t`, and graphs by `g`.
+Terms are denoted by `r`, triples by `t`, and graphs by `g`.<br/>
+Given a quoted triple term `t`, we denote the subject, predicate, object of the triple as `t.s`, `t.p`, `t.o` respectively.
 
 ## SEMANTICS:
 
@@ -38,9 +39,6 @@ An interpretation `I` is called a _model_ for `g` if there exists `A` such that 
 
 Entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
 
-## NOTATION
-
-Given a quoted triple term `t`, we denote the subject, predicate, object of the triple as `t.s`, `t.p`, `t.o` respectively.<br/>
 A review of the standard semantics of RDF 1.0: [semantics of RDF.pdf](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf).
 
 
