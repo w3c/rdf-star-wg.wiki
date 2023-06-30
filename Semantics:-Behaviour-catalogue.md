@@ -43,27 +43,27 @@ Given a _n_-tuple `a`, we denote the _i_-th component of the tuple (for _i_=1...
 ### DIFFERENT INTERPRETATION OF QUOTED TRIPLES:
 
 ### Triple:
-  - true in the asserted world (same Iext)
+  - true in the asserted world (same `IEXT`)
   - true in a different world
-    - distinct world for each occurrence (Iext-i)
-    - special worlds (Iext-j) - e.g., syntactic (Iext-syntax)
+    - distinct world for each occurrence (`IEXTi`)
+    - special worlds (`IEXTj`) - e.g., syntactic (`IEXT-syntax`)
 
 ### IRI:
-  - transparent (same Is)
+  - transparent (same `IS`)
   - opaque
-    - fully opaque: distinct Is-i for each occurrence
-    - locally opaque: distinct Is-j associated to each special world
+    - fully opaque: distinct `ISi` for each occurrence
+    - locally opaque: distinct `ISj` associated to each special world
 
 ### Bnodes:
-  - transparent (same A)
+  - transparent (same `A`)
   - opaque
-    - fully opaque: distinct A-i for each occurrence
-    - locally opaque: distinct A-j associated to each special world
+    - fully opaque: distinct `Ai` for each occurrence
+    - locally opaque: distinct `Aj` associated to each special world
 
 ### Literals:
-  - transparent (same IL)
+  - transparent (same `IL`)
   - opaque
-    - fully opaque: distinct IL-i for each occurrence
-    - locally opaque: distinct IL-j associated to each special world
+    - fully opaque: distinct `ILi` for each occurrence
+    - locally opaque: distinct `ILj` associated to each special world
 
 A review of the semantics of RDF: [semantics of RDF.pdf](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf)
