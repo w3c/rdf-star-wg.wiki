@@ -23,11 +23,13 @@ Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-
 * `[I+A](r) = A(r)`     if `r` is a _blank node_
 * `[I+A](r) = IT(<[I+A](r.1),[I+A](r.2),[I+A](r.3)>)`    if `r` is a _quoted RDF-star triple_ 
   <br/>
+
 * `[I+A](t) = TRUE` if<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;`<IS(t.2),IS(rdf-star:TEP)> ∈ IEXT(IS(rdf:type))` and<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;`<[I+A](t.1),[I+A](t.3)> ∈ IEXT(IS(t.2))`
 * `[I+A](t) = FALSE`    otherwise
   <br/>
+
 * `[I+A](g) = TRUE`     iff  ` ∀ t ∈ g . [I+A](t) = TRUE`
 
 <br/>
