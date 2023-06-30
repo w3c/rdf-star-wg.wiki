@@ -40,6 +40,9 @@ Entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
 
 Given a _n_-tuple `a`, we denote the _i_-th component of the tuple (for _i_=1...n) as `a.i`.
 
+A review of the standard semantics of RDF: [semantics of RDF.pdf](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf)
+
+
 ### DIFFERENT INTERPRETATION OF QUOTED TRIPLES:
 
 ### Triple:
@@ -65,5 +68,3 @@ Given a _n_-tuple `a`, we denote the _i_-th component of the tuple (for _i_=1...
   - opaque
     - fully opaque: distinct `ILi` for each occurrence
     - locally opaque: distinct `ILj` associated to each special world
-
-A review of the standard semantics of RDF: [semantics of RDF.pdf](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf)
