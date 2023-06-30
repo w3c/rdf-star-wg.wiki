@@ -25,8 +25,7 @@ Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-
   <br/>
 
 * `[I+A](t) = TRUE` if and only if<br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;`<IS(t.2),IS(rdf-star:TEP)> ∈ IEXT(IS(rdf:type))` and<br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;`<[I+A](t.1),[I+A](t.3)> ∈ IEXT(IS(t.2))`
+   &nbsp;&nbsp;&nbsp;&nbsp;`<[I+A](t.1),[I+A](t.3)> ∈ IEXT(IS(t.2))`
   <br/>
 
 * `[I+A](g) = TRUE`     iff  ` ∀ t ∈ g . [I+A](t) = TRUE`
