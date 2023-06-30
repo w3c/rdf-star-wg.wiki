@@ -1,4 +1,4 @@
-### SYNTAX:
+## SYNTAX:
 
 _graph ::= *(triple) <br/>_
 _triple ::= no-literal-term iri term "."<br/>_
