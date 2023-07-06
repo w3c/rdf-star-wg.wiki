@@ -54,7 +54,7 @@ Alt: to highlight direction in the grammar,
 LANGTAG ::= '@' [a-zA-Z]+ ('-' [a-zA-Z0-9]+)* DIRECTION?`
 DIRECTION ::= ('--' [a-zA-Z]+)
 ```
-(update: original proposal was `('--' [a-zA-Z0-9]+)` which has a conflict in SPARQL.)
+(update: the original proposal was `('--' [a-zA-Z0-9]+)` which has a conflict in SPARQL.)
 
 but this then has tokenizers recognizing out-of-place `--` which may impact parser error messages. 
 
