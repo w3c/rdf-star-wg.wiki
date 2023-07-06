@@ -111,7 +111,7 @@ LANGDIR(`<uri>`) -> error
 #### New function `isLANG()`:
 
 ```
-isLANG(?x) -> ( DATATYPE(?x) = rdf:i18nString || DATATYPE(?x) = rdf:langString )
+isLANG(?x) -> isLiteral() && ( DATATYPE(?x) = rdf:i18nString || DATATYPE(?x) = rdf:langString )
 ```
 
 `LANGMATCH` - does apply to `rdf:dirLangString`; only works on the language tag, not direction; it ignores the direction.
