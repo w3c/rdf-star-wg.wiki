@@ -52,8 +52,9 @@ No whitespace is allowed before or after the `--`.
 Alt: to highlight direction in the grammar, 
 ```
 LANGTAG ::= '@' [a-zA-Z]+ ('-' [a-zA-Z0-9]+)* DIRECTION?`
-DIRECTION ::= ('--' [a-zA-Z0-9]+)
+DIRECTION ::= ('--' [a-zA-Z]+)
 ```
+(original propsoal was `('--' [a-zA-Z0-9]+)` which has a conflict in SPARQL.)
 
 but this then has tokenizers recognizing out-of-place `--` which may impact parser error messages. 
 
