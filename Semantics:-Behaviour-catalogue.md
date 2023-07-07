@@ -52,7 +52,7 @@ Entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
     - distinct world for each occurrence (`IEXTi`)
       - distinct worlds for the same quoted triple terms appearing in distinct triples
       - same world for the same quoted triple terms appearing in distinct triples
-    - special worlds (`IEXTj`) - e.g., syntactic (`IEXT-syntax`)
+    - special worlds (`IEXTj`) - e.g., syntactic (`IEXT-syntax`); or same modality
 
 ### IRI:
   - transparent (same `IS`)
