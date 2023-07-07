@@ -1,17 +1,17 @@
 ## SYNTAX:
 
-_graph ::= *(triple) <br/>_
-_triple ::= no-literal-term iri term "."<br/>_
-_no-literal-term ::= iri | bnode | quoted-triple-term<br/>_
-_term ::= no-literal-term | literal<br/>_
-_quoted-triple-term::= "<<" no-literal-term iri term ">>"<br/>_
+_`graph              ::= *(triple)`_ <br>
+_`triple             ::= no-literal-term iri term "."`_ <br>
+_`no-literal-term    ::= iri | bnode | quoted-triple-term`_ <br>
+_`term               ::= no-literal-term | literal`_ <br>
+_`quoted-triple-term ::= "<<" no-literal-term iri term ">>"`_
 
 Terms are denoted by `r`, triples by `t`, and graphs by `g`.<br/>
 Given a triple or quoted triple term `a`, we denote the subject, predicate, object of `a` as `a.s`, `a.p`, `a.o` respectively.
 
 ## SEMANTICS:
 
-A RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, IS, IL, IEXT, IT, ISi, ILi, IEXTi)` such that:
+An RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, IS, IL, IEXT, IT, ISi, ILi, IEXTi)` such that:
 
 * `(IR, IP, IS, IL, IEXT)` is a RDF 1.1 simple interpretation.
 * `IT` is a mapping from `IRxIPxIR` to `IR`.
@@ -27,15 +27,13 @@ Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-
 * `[I+A](r) = IS(r)`    if `r` is a _IRI_
 * `[I+A](r) = A(r)`     if `r` is a _blank node_
 * `[I+A](r) = IT(<[I+A](r.s),[I+A](r.p),[I+A](r.o)>)`    if `r` is a _quoted triple term_ 
-  <br/>
 
 * `[I+A](t) = TRUE` if and only if<br/>
    &nbsp;&nbsp;&nbsp;&nbsp;`<[I+A](t.s),[I+A](t.o)> ∈ IEXT(IS(t.p))`
-  <br/>
 
 * `[I+A](g) = TRUE`     iff  ` ∀ t ∈ g . [I+A](t) = TRUE`
 
-<br/>
+
 
 An interpretation `I` is called a _model_ for `g` if there exists `A` such that `[I+A](g) = TRUE`.
 
@@ -52,7 +50,7 @@ Entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
     - distinct world for each occurrence (`IEXTi`)
       - distinct worlds for the same quoted triple terms appearing in distinct triples
       - same world for the same quoted triple terms appearing in distinct triples
-    - special worlds (`IEXTj`) - e.g., syntactic (`IEXT-syntax`), or same modality
+    - special worlds (`IEXTj`) — e.g., syntactic (`IEXT-syntax`), or same modality
 
 ### IRI:
   - transparent (same `IS`)
