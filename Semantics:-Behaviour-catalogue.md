@@ -55,17 +55,20 @@ Entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
 ### IRI:
   - transparent (same `IS`)
   - opaque
+    - hard opaque: distinct disjoint `ISi` for each occurrence
     - fully opaque: distinct `ISi` for each occurrence
     - locally opaque: distinct `ISj` associated to each special world
 
 ### Bnodes:
   - transparent (same `A`)
   - opaque
+    - fully opaque: distinct disjoint `Ai` for each occurrence
     - fully opaque: distinct `Ai` for each occurrence
     - locally opaque: distinct `Aj` associated to each special world
 
 ### Literals:
   - transparent (same `IL`)
   - opaque
+    - fully opaque: distinct disjoint `ILi` for each occurrence
     - fully opaque: distinct `ILi` for each occurrence
     - locally opaque: distinct `ILj` associated to each special world
