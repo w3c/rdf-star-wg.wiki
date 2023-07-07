@@ -50,6 +50,8 @@ Entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
   - true in the asserted world (same `IEXT`)
   - true in a different world
     - distinct world for each occurrence (`IEXTi`)
+      - distinct worlds for the same quoted triple terms appearing in distinct triples
+      - same world for the same quoted triple terms appearing in distinct triples
     - special worlds (`IEXTj`) - e.g., syntactic (`IEXT-syntax`)
 
 ### IRI:
