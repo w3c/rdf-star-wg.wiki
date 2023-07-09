@@ -15,7 +15,7 @@ An RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, I
 
 * `(IR, IP, IS, IL, IEXT)` is a RDF 1.1 simple interpretation.
 * `IT` is a mapping from `IRxIPxIR` to `IR`, <br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;such that ∀<x,y,z> ∈ dom(`IT`). <x,z> ∈ `IEXT`(y)
+  &nbsp;&nbsp;&nbsp;&nbsp;such that ∀ <x,y,z> ∈ dom(`IT`). <x,z> ∈ `IEXT`(y)
 * `ISi`, `ILi`, `IEXTi` are  families of `IS`, `IL`, `IEXT` mappings.
 
 `A` is a mapping from _blank nodes_ to `IR`; `Ai` is a family of `A` mappings.
