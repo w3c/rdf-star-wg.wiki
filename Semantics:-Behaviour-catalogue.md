@@ -20,7 +20,7 @@ An RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, I
 
 `A` is a mapping from _blank nodes_ to `IR`; `Ai` is a family of `A` mappings.
 
-### Basic semantics
+### Basic semantics (true in the asserted world and transparent)
 
 Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-star triples_ as follows.
 
