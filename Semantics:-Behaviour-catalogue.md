@@ -14,7 +14,8 @@ Given a triple or quoted triple term `a`, we denote the subject, predicate, obje
 An RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, IS, IL, IEXT, IT, ISi, ILi, IEXTi)` such that:
 
 * `(IR, IP, IS, IL, IEXT)` is a RDF 1.1 simple interpretation.
-* `ISi`, `ILi`, `IEXTi` are  families of `IS`, `IL`, `IEXT` mappings.
+* `ISi`, `ILi`, `IEXTi` are  families of `IS`, `IL`, `IEXT` mappings; <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;each `i` corresponds to an non asserted world.
 * `IT` is a mapping from `IRxIPxIR` to `IR`, <br/>
   &nbsp;&nbsp;&nbsp;&nbsp;such that: ∀ <x,y,z> ∈ dom(`IT`). <x,z> ∈ `IEXT`(y).
 
