@@ -22,7 +22,7 @@ An RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, I
 `A` is a mapping from _blank nodes_ to `IR`; `Ai` is a family of `A` mappings; <br/>
   &nbsp;&nbsp;&nbsp;&nbsp;each `i` corresponds to a non-asserted world.
 
-### Basic semantics (quoted triples true in the asserted world and transparent):
+### Basic semantics (quoted triples true in the asserted world and fully transparent):
 
 Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-star triples_ as follows.
 
@@ -42,7 +42,7 @@ Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-
 
 An interpretation `I` is called a _model_ for `g` if there exists `A` such that `[I+A](g) = TRUE`.
 
-Entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
+Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
 
 (A review of the standard semantics of RDF 1.0: [semantics of RDF.pdf](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf)).
 
