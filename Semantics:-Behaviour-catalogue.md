@@ -19,7 +19,8 @@ An RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, I
 * `ISi`, `ILi`, `IEXTi`, `ITi` are  families of `IS`, `IL`, `IEXT`, `IT` mappings; <br/>
   &nbsp;&nbsp;&nbsp;&nbsp;each `i` corresponds to a non-asserted world.
 
-`A` is a mapping from _blank nodes_ to `IR`; `Ai` is a family of `A` mappings.
+`A` is a mapping from _blank nodes_ to `IR`; `Ai` is a family of `A` mappings; <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;each `i` corresponds to a non-asserted world.
 
 ### Basic semantics (true in the asserted world and transparent)
 
