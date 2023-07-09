@@ -15,7 +15,7 @@ An RDF-star "enrico" interpretation `I` is a structure consisting of `(IR, IP, I
 
 * `(IR, IP, IS, IL, IEXT)` is a RDF 1.1 simple interpretation.
 * `ISi`, `ILi`, `IEXTi` are  families of `IS`, `IL`, `IEXT` mappings; <br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;each `i` corresponds to an non asserted world.
+  &nbsp;&nbsp;&nbsp;&nbsp;each `i` corresponds to a non-asserted world.
 * `IT` is a mapping from `IRxIPxIR` to `IR`, <br/>
   &nbsp;&nbsp;&nbsp;&nbsp;such that: ∀ <x,y,z> ∈ dom(`IT`). <x,z> ∈ `IEXT`(y).
 
