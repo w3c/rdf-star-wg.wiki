@@ -74,3 +74,9 @@ Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
   - opaque
     - fully opaque: distinct `ILi` for each world
     - hard opaque: distinct disjoint `ILi` for each world
+
+## CASES
+
+  - The “basic semantics” corresponds to transparent IRIs, BNodes, Literals in the asserted world - this captures the representation of n-ary relations.
+  - The non-TEP case of the CG spec corresponds to opaque IRIs and Literals, and transparent BNodes in an alternative world (say, “no-TEP”).
+  - The TEP case of the CG spec corresponds to transparent IRIs, BNodes, Literals in a different alternative world (say, “TEP”).
