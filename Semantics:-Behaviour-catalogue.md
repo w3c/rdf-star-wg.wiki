@@ -78,5 +78,5 @@ Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
 ## CASES:
 
   - The “basic semantics” corresponds to transparent IRIs, BNodes, Literals in the asserted world - this captures the representation of n-ary relations.
-  - The non-TEP case of the CG spec corresponds to opaque IRIs and Literals, transparent BNodes, in one alternative world (say, “quotes”).
-  - The TEP case of the CG spec corresponds to transparent IRIs, BNodes, Literals, in one alternative world (say, “quotes”).
+  - The non-TEP case of the CG spec corresponds to opaque IRIs and Literals, transparent BNodes, in one alternative world (say, “syn-quotes”).
+  - The TEP case of the CG spec corresponds to transparent IRIs, BNodes, Literals, in one alternative world (say, “sem-quotes”).
