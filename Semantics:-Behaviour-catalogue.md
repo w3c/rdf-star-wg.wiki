@@ -89,7 +89,7 @@ Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
     ```
   - The TEP case of the CG spec corresponds to transparent IRIs, Literals, BNodes, in one alternative world (say, “sem-quotes”):
     ```
-    :measuredOn rdf:type, rdf-star:TransparencyEnablingProperty .
+    :measuredOn rdf:type rdf-star:TransparencyEnablingProperty .
     << dbr:Linköping dbo:populationTotal "104232"^^xsd::nonNegativeInteger >>
         :measuredOn "2010-12-31"^^xsd:date .
     ```
