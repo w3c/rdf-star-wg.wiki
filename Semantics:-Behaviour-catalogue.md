@@ -51,26 +51,26 @@ Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
 
 ### Triple:
   - true in the asserted world: same `IEXT`
-  - true in a different world `IEXTi`
+  - true in a different world <code>IEXT<sub>i</sub></code>
     - distinct world for each occurrence
       - distinct worlds for the same quoted triple terms appearing in distinct triples
       - same world for the same quoted triple terms appearing in distinct triples
-    - special worlds — e.g., syntactic (`IEXT-syntax`), or same modality
+    - special worlds — e.g., syntactic (<code>IEXT<sub>syntax</sub></code>), or same modality
 
 ### IRI:
   - transparent: same `IS`
-  - opaque: distinct `ISi` for each world
-  - hard opaque: pairwise disjoint `ISi` for each world
+  - opaque: distinct <code>IS<sub>i</sub></code> for each world
+  - hard opaque: pairwise disjoint <code>IS<sub>i</sub></code> for each world
 
 ### Bnodes:
   - transparent: same `A`
-  - opaque: distinct ``Ai` for each world
-  - hard opaque: pairwise disjoint ``Ai` for each world
+  - opaque: distinct <code>A<sub>i</sub></code> for each world
+  - hard opaque: pairwise disjoint <code>A<sub>i</sub></code> for each world
 
 ### Literals:
   - transparent: same `IL`
-  - opaque: distinct ``ILi` for each world
-  - hard opaque: pairwise disjoint ``ILi` for each world
+  - opaque: distinct <code>IL<sub>i</sub></code> for each world
+  - hard opaque: pairwise disjoint <code>IL<sub>i</sub></code> for each world
 
 ## CASES:
 
