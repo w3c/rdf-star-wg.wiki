@@ -82,5 +82,9 @@ Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
     << :john :teaches :cs101 >> rdf:type :teaching ; 
                                 dct:Location  dbr:Stanford_University .
     ```
-  - The non-TEP case of the CG spec corresponds to opaque IRIs and Literals, transparent BNodes, in one alternative world (say, “syn-quotes”).
+  - The non-TEP case of the CG spec corresponds to opaque IRIs and Literals, transparent BNodes, in one alternative world (say, “syn-quotes”):
+    ```
+    :alice :says
+      << _:x :name "bob" >>, << _:x :likes :alice >>.
+    ```
   - The TEP case of the CG spec corresponds to transparent IRIs, Literals, BNodes, in one alternative world (say, “sem-quotes”).
