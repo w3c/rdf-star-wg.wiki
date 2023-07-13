@@ -59,21 +59,15 @@ Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
 
 ### IRI:
   - transparent (same `IS`)
-  - opaque
-    - fully opaque: distinct `ISi` for each world
-    - hard opaque: distinct disjoint `ISi` for each world
+  - (hard) opaque: distinct (pairwise disjoint) `ISi` for each world
 
 ### Bnodes:
   - transparent (same `A`)
-  - opaque
-    - fully opaque: distinct `Ai` for each world
-    - hard opaque: distinct disjoint `Ai` for each world
+  - (hard) opaque: distinct (pairwise disjoint) ``Ai` for each world
 
 ### Literals:
   - transparent (same `IL`)
-  - opaque
-    - fully opaque: distinct `ILi` for each world
-    - hard opaque: distinct disjoint `ILi` for each world
+  - (hard) opaque: distinct (pairwise disjoint) ``ILi` for each world
 
 ## CASES:
 
