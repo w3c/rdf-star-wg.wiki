@@ -58,15 +58,15 @@ Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
     - special worlds (`IEXTj`) — e.g., syntactic (`IEXT-syntax`), or same modality
 
 ### IRI:
-  - transparent (same `IS`)
+  - transparent: same `IS`
   - (hard) opaque: distinct (pairwise disjoint) `ISi` for each world
 
 ### Bnodes:
-  - transparent (same `A`)
+  - transparent: same `A`
   - (hard) opaque: distinct (pairwise disjoint) ``Ai` for each world
 
 ### Literals:
-  - transparent (same `IL`)
+  - transparent: same `IL`
   - (hard) opaque: distinct (pairwise disjoint) ``ILi` for each world
 
 ## CASES:
