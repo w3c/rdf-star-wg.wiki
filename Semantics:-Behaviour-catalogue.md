@@ -84,8 +84,12 @@ Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
     ```
   - The non-TEP case of the CG spec corresponds to opaque IRIs and Literals, transparent BNodes, in one alternative world (say, “syn-quotes”):
     ```
-    :alice :says
-      << _:x :name "bob" >>, 
-      << _:x :likes :alice >>.
+    << dbr:Linköping dbo:populationTotal "104232"^^xsd::nonNegativeInteger >>
+        :source <https://dbpedia.org/data/Linköping.ttl> .
     ```
-  - The TEP case of the CG spec corresponds to transparent IRIs, Literals, BNodes, in one alternative world (say, “sem-quotes”).
+  - The TEP case of the CG spec corresponds to transparent IRIs, Literals, BNodes, in one alternative world (say, “sem-quotes”):
+    ```
+    << dbr:Linköping dbo:populationTotal "104232"^^xsd::nonNegativeInteger >>
+        :measuredOn "2010-12-31"^^xsd:date .
+    ```
+
