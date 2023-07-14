@@ -11,9 +11,9 @@ Given a triple or quoted triple term `a`, we denote the subject, predicate, obje
 
 ## SEMANTICS:
 
-An RDF-star "enrico" interpretation `I` is a structure consisting of (`IR`, `IP`, `IS`, `IL`, `IEXT`, `IT`, <code>IS<sub>i</sub></code>, <code>IL<sub>i</sub></code>, <code>IEXT<sub>i</sub></code>, <code>IT<sub>i</sub></code>) such that:
+An RDF-star "enrico" interpretation `I` is a structure consisting of <`IR`, `IP`, `IS`, `IL`, `IEXT`, `IT`, <code>IS<sub>i</sub></code>, <code>IL<sub>i</sub></code>, <code>IEXT<sub>i</sub></code>, <code>IT<sub>i</sub></code> > such that:
 
-* (`IR`, `IP`, `IS`, `IL`, `IEXT`) is a RDF 1.1 simple interpretation.
+* <`IR`, `IP`, `IS`, `IL`, `IEXT`> is a RDF 1.1 simple interpretation.
 * `IT` is a mapping from `IRxIPxIR` to `IR`, <br/>
   &nbsp;&nbsp;&nbsp;&nbsp;such that: ∀ <x,y,z> ∈ dom(`IT`). <x,z> ∈ `IEXT`(y).
 * <code>IS<sub>i</sub></code>, <code>IL<sub>i</sub></code>, <code>IEXT<sub>i</sub></code>, <code>IT<sub>i</sub></code> are  families of `IS`, `IL`, `IEXT`, `IT` mappings; <br/>
