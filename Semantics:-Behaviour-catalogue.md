@@ -16,8 +16,10 @@ An RDF-star "enrico" interpretation `I` is a structure consisting of <`IR`, `IP`
 * <`IR`, `IP`, `IS`, `IL`, `IEXT`> is a RDF 1.1 simple interpretation.
 * `IT` is a mapping from `IRxIPxIR` to `IR`, <br/>
   &nbsp;&nbsp;&nbsp;&nbsp;such that: ∀ <x,y,z> ∈ dom(`IT`). <x,z> ∈ `IEXT`(y).
-* <code>IS<sub>i</sub></code>, <code>IL<sub>i</sub></code>, <code>IEXT<sub>i</sub></code>, <code>IT<sub>i</sub></code> are  families of `IS`, `IL`, `IEXT`, `IT` mappings; <br/>
+* <code>IS<sub>i</sub></code>, <code>IL<sub>i</sub></code>, <code>IEXT<sub>i</sub></code> are  families of `IS`, `IL`, `IEXT` mappings; <br/>
   &nbsp;&nbsp;&nbsp;&nbsp;each `i` corresponds to a non-asserted world.
+* <code>IT<sub>i</sub></code> is a family of `IT` mappings, <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;such that: ∀ <x,y,z> ∈ dom(<code>IT<sub>i</sub></code>). <x,z> ∈ <code>IEXT<sub>i</sub></code>(y).
 
 `A` is a mapping from _blank nodes_ to `IR`; <code>A<sub>i</sub></code> is a family of `A` mappings; <br/>
   &nbsp;&nbsp;&nbsp;&nbsp;each `i` corresponds to a non-asserted world.
