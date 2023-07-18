@@ -19,9 +19,12 @@ An RDF-star "enrico" interpretation `I` is a structure consisting of <`IR`, `IP`
 * <code>IS<sub>i</sub></code>, <code>IL<sub>i</sub></code>, <code>IEXT<sub>i</sub></code> are  families of `IS`, `IL`, `IEXT` mappings; <br/>
   &nbsp;&nbsp;&nbsp;&nbsp;each `i` corresponds to a non-asserted world.
 * <code>IT<sub>i</sub></code> is a family of `IT` mappings, <br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;such that: ∀ <x,y,z> ∈ dom(<code>IT<sub>i</sub></code>). <x,z> ∈ <code>IEXT<sub>i</sub></code>(y).
+  &nbsp;&nbsp;&nbsp;&nbsp;such that: ∀ <x,y,z> ∈ dom(<code>IT<sub>i</sub></code>). <x,z> ∈ <code>IEXT<sub>i</sub></code>(y); <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;each `i` corresponds to a non-asserted world.
+<p>
 
-`A` is a mapping from _blank nodes_ to `IR`; <code>A<sub>i</sub></code> is a family of `A` mappings; <br/>
+* `A` is a mapping from _blank nodes_ to `IR`.
+* <code>A<sub>i</sub></code> is a family of `A` mappings; <br/>
   &nbsp;&nbsp;&nbsp;&nbsp;each `i` corresponds to a non-asserted world.
 
 ### Basic semantics (quoted triples true in the asserted world and fully transparent):
