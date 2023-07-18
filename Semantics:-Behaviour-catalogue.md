@@ -34,7 +34,8 @@ Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-
 * `[I+A](r) = IL(r)`    if `r` is a _literal_
 * `[I+A](r) = IS(r)`    if `r` is a _IRI_
 * `[I+A](r) = A(r)`     if `r` is a _blank node_
-* `[I+A](r) = IT(<[I+A](r.s),[I+A](r.p),[I+A](r.o)>)`    if `r` is a _quoted triple term_
+* `[I+A](r) = IT(<[I+A](r.s),[I+A](r.p),[I+A](r.o)>)`    if `r` is a _quoted triple term_ in the asserted world
+* <code>[I+A](r) = IT(<[I+A](r.s),[I+A](r.p),[I+A](r.o)>)<code>    if `r` is a _quoted triple term_ in the world `i`
 <p>
 
 * `[I+A](t) = TRUE` if and only if<br/>
