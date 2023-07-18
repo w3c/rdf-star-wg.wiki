@@ -27,7 +27,7 @@ An RDF-star "enrico" interpretation `I` is a structure consisting of <`IR`, `IP`
 * <code>A<sub>j</sub></code> is a family of `A` mappings; <br/>
   &nbsp;&nbsp;&nbsp;&nbsp;each `j` corresponds to a non-asserted world.
 
-### Basic semantics (quoted triples true in the asserted world and fully transparent):
+### Basic semantics:
 
 Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-star triples_ as follows.
 
