@@ -24,8 +24,8 @@ An RDF-star "enrico" interpretation `I` is a structure consisting of <`IR`, `IP`
 <p>
 
 * `A` is a mapping from _blank nodes_ to `IR`.
-* <code>A<sub>i</sub></code> is a family of `A` mappings; <br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;each `i` corresponds to a non-asserted world.
+* <code>A<sub>j</sub></code> is a family of `A` mappings; <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;each `j` corresponds to a non-asserted world.
 
 ### Basic semantics (quoted triples true in the asserted world and fully transparent):
 
@@ -35,7 +35,7 @@ Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-
 * `[I+A](r) = IS(r)`    if `r` is a _IRI_
 * `[I+A](r) = A(r)`     if `r` is a _blank node_
 * `[I+A](r) = IT(<[I+A](r.s),[I+A](r.p),[I+A](r.o)>)`    if `r` is a _quoted triple term_ in the asserted world
-* <code>\[I+A\](r) = IT(<\[I+A\](r.s),\[I+A\](r.p),\[I+A\](r.o)>)</code>    if `r` is a _quoted triple term_ in the world `i`
+* <code>\[I+A\](r) = IT<sub>CG</sub>(<\[I+A\](r.s),\[I+A\](r.p),\[I+A\](r.o)>)</code>    if `r` is a CG semantics _quoted triple term_
 <p>
 
 * `[I+A](t) = TRUE` if and only if<br/>
@@ -68,8 +68,8 @@ Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
 
 ### Bnodes:
   - transparent: same `A`
-  - opaque: distinct <code>A<sub>i</sub></code> for each world
-  - hard opaque: pairwise disjoint <code>A<sub>i</sub></code> for each world
+  - opaque: distinct <code>A<sub>j</sub></code> for each world
+  - hard opaque: pairwise disjoint <code>A<sub>j</sub></code> for each world
 
 ### Literals:
   - transparent: same `IL`
@@ -84,7 +84,7 @@ Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
         rdf:type :teaching ; 
         dct:Location  dbr:Stanford_University .
     ```
-  - The non-TEP case of the CG spec corresponds to opaque IRIs and Literals, transparent BNodes, in one alternative world (say, <code>IEXT<sub>syntax</sub></code>):
+  - The non-TEP case of the CG spec corresponds to opaque IRIs and Literals, transparent BNodes, in one alternative world (say, <code>IEXT<sub>CG</sub></code>):
     ```
     << dbr:Linköping dbo:populationTotal "104232"^^xsd::nonNegativeInteger >>
         :type rdf-star:triple ;
