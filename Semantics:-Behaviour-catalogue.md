@@ -91,7 +91,7 @@ Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
         :type rdf-star:triple ;
         :source <https://dbpedia.org/data/Linköping.ttl> .
     ```
-  - The TEP case of the CG spec corresponds to transparent IRIs, Literals, BNodes, in one alternative world (say, <code>IEXT<sub>transparent</sub></code>):
+  - The TEP case of the CG spec corresponds to transparent IRIs, Literals, BNodes, in one alternative world (say, <code>IEXT<sub>CG_TEP</sub></code>):
     ```
     :measuredOn rdf:type rdf-star:TransparencyEnablingProperty .
     << dbr:Linköping dbo:populationTotal "104232"^^xsd::nonNegativeInteger >>
