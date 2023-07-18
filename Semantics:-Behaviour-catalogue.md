@@ -79,7 +79,7 @@ Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
 
 ## CASES:
 
-  - The “basic semantics” above corresponds to transparent IRIs, BNodes, Literals in the asserted world - this captures the representation of n-ary relations:
+  - The “asserted semantics” above corresponds to transparent IRIs, BNodes, Literals in the asserted world - this captures the representation of n-ary relations:
     ```
     << :john :teaches :cs101 >> 
         rdf:type :teaching ; 
