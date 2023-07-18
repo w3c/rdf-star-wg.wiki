@@ -36,7 +36,7 @@ Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-
 * `[I+A](r) = A(r)`     if `r` is a _blank node_
 * `[I+A](r) = IT(<[I+A](r.s),[I+A](r.p),[I+A](r.o)>)`    if `r` is a _quoted triple term_ in the asserted world
 * <code>\[I+A\](r) = IT<sub>CG</sub>(<\[I<sub>CG</sub>+A\](r.s),\[I<sub>CG</sub>+A\](r.p),\[I<sub>CG</sub>+A\](r.o)>)</code>    if `r` is a CG semantics _quoted triple term_
-* <code>\[I+A\](r) = IT<sub>CG_TEP</sub>(<\[I<sub>CG</sub>+A\](r.s),\[I<sub>CG</sub>+A\](r.p),\[I<sub>CG</sub>+A\](r.o)>)</code>    if `r` is a CG TEP semantics _quoted triple term_
+* <code>\[I+A\](r) = IT<sub>CG_TEP</sub>(<\[I+A\](r.s),\[I+A\](r.p),\[I+A\](r.o)>)</code>    if `r` is a CG TEP semantics _quoted triple term_
 <p>
 
 * `[I+A](t) = TRUE` if and only if<br/>
