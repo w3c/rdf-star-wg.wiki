@@ -37,7 +37,7 @@ Given <code>I</code> and <code>A<sub>0</sub></code>, <code>\[I+A<sub>0</sub>\]</
 * <code>\[I<sub>i</sub>+A<sub>j</sub>\](r) = A<sub>j</sub>(r)</code>     if `r` is a _blank node_
 * <code>\[I<sub>i</sub>+A<sub>0</sub>\](r) = IT<sub>1</sub>(<\[I<sub>0</sub>+A<sub>0</sub>\](r.s),\[I<sub>0</sub>+A<sub>0</sub>\](r.p),\[I<sub>0</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is a transparent _quoted triple term_
 * <code>\[I<sub>i</sub>+A<sub>0</sub>\](r) = IT<sub>2</sub>(<\[I<sub>2</sub>+A<sub>0</sub>\](r.s),\[I<sub>2</sub>+A<sub>0</sub>\](r.p),\[I<sub>2</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is a CG _quoted triple term_
-* <code>\[I<sub>0</sub>+A<sub>0</sub>\](r) = IT<sub>0</sub>(<\[I<sub>0</sub>+A<sub>0</sub>\](r.s),\[I<sub>0</sub>+A<sub>0</sub>\](r.p),\[I<sub>0</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is an asserted _quoted triple term
+* <code>\[I<sub>0</sub>+A<sub>0</sub>\](r) = IT<sub>0</sub>(<\[I<sub>0</sub>+A<sub>0</sub>\](r.s),\[I<sub>0</sub>+A<sub>0</sub>\](r.p),\[I<sub>0</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is an asserted _quoted triple term_
 
 <p>
 
