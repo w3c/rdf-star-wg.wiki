@@ -37,7 +37,7 @@ Given <code>I</code> and <code>A<sub>0</sub></code>, <code>\[I+A<sub>0</sub>\]</
 * <code>\[I<sub>i</sub>+A<sub>j</sub>\](r) = A<sub>j</sub>(r)</code>     if `r` is a _blank node_
 * <code>\[I<sub>i</sub>+A<sub>0</sub>\](r) = IT<sub>1</sub>(<\[I<sub>0</sub>+A<sub>0</sub>\](r.s),\[I<sub>0</sub>+A<sub>0</sub>\](r.p),\[I<sub>0</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is a transparent _quoted triple term_
 * <code>\[I<sub>i</sub>+A<sub>0</sub>\](r) = IT<sub>2</sub>(<\[I<sub>2</sub>+A<sub>0</sub>\](r.s),\[I<sub>2</sub>+A<sub>0</sub>\](r.p),\[I<sub>2</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is a CG _quoted triple term_
-* <code>\[I<sub>0</sub>+A<sub>0</sub>\](r) = IT<sub>0</sub>(<\[I<sub>0</sub>+A<sub>0</sub>\](r.s),\[I<sub>0</sub>+A<sub>0</sub>\](r.p),\[I<sub>0</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is a top-level _quoted triple term
+* <code>\[I<sub>0</sub>+A<sub>0</sub>\](r) = IT<sub>0</sub>(<\[I<sub>0</sub>+A<sub>0</sub>\](r.s),\[I<sub>0</sub>+A<sub>0</sub>\](r.p),\[I<sub>0</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is an asserted _quoted triple term
 
 <p>
 
@@ -88,15 +88,16 @@ Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
 
 ## CASES:
 
-  - The “asserted semantics” above corresponds to transparent IRIs, BNodes, Literals in the asserted world - this captures the representation of n-ary relations:
+  - "Transparent" quoted triple terms (the TEP case of the CG spec) have transparent IRIs, Literals, BNodes, and are true in an alternative world (<code>IEXT<sub>1</sub></code>):
 
     ```
-    << :john :teaches :cs101 >> 
-        rdf:type :teaching ; 
-        dct:Location  dbr:Stanford_University .
+    :measuredOn rdf:type rdf-star:TransparencyEnablingProperty .
+    << dbr:Linköping dbo:populationTotal "104232"^^xsd::nonNegativeInteger >>
+        :type rdf-star:statement ;
+        :measuredOn "2010-12-31"^^xsd:date .
     ```
 
-  - The non-TEP case of the CG spec corresponds to opaque IRIs and Literals, transparent BNodes, in one alternative world (say, <code>IEXT<sub>CG</sub></code>):
+  - "CG" quoted triple terms (the basic case of the Community Group spec) have opaque IRIs and Literals, transparent BNodes, and are true in one an alternative world (<code>IEXT<sub>2</sub></code>):
 
     ```
     << dbr:Linköping dbo:populationTotal "104232"^^xsd::nonNegativeInteger >>
@@ -104,11 +105,10 @@ Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
         :source <https://dbpedia.org/data/Linköping.ttl> .
     ```
 
-  - The TEP case of the CG spec corresponds to transparent IRIs, Literals, BNodes, in one alternative world (say, <code>IEXT<sub>CG_TEP</sub></code>):
+  - "Asserted" quoted triple terms have transparent IRIs, BNodes, Literals and are true in the asserted world (<code>IEXT<sub>0</sub></code>) - this captures the representation of n-ary relations:
 
     ```
-    :measuredOn rdf:type rdf-star:TransparencyEnablingProperty .
-    << dbr:Linköping dbo:populationTotal "104232"^^xsd::nonNegativeInteger >>
-        :type rdf-star:statement ;
-        :measuredOn "2010-12-31"^^xsd:date .
+  << :john :teaches :cs101 >> 
+      rdf:type :teaching ; 
+      dct:Location  dbr:Stanford_University .
     ```
