@@ -11,13 +11,13 @@ Given a triple or quoted triple term `a`, we denote the subject, predicate, obje
 
 ## SEMANTICS:
 
-An RDF-star "enrico" interpretation `I` is a structure:
+An RDF-star interpretation `I` is a structure:
 
-`I` = < \< \< `IR`, `IP`, `IS`, `IL`, `IEXT` \>, `IT` \>, <br/>
+* `I` = < \< \< `IR`, `IP`, `IS`, `IL`, `IEXT` \>, `IT` \>, <br/>
 
-\< \< `IR`, `IP`, <code>IS<sub>1</sub></code>, <code>IL<sub>1</sub></code>, <code>IEXT<sub>1</sub></code> \>, <code>IT<sub>1</sub></code> \>, <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;\< \< `IR`, `IP`, <code>IS<sub>1</sub></code>, <code>IL<sub>1</sub></code>, <code>IEXT<sub>1</sub></code> \>, <code>IT<sub>1</sub></code> \>, <br/>
 
-\< \< `IR`, `IP`, <code>IS<sub>2</sub></code>, <code>IL<sub>2</sub></code>, <code>IEXT<sub>2</sub></code> \>, <code>IT<sub>2</sub></code> \>, ...} > <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;\< \< `IR`, `IP`, <code>IS<sub>2</sub></code>, <code>IL<sub>2</sub></code>, <code>IEXT<sub>2</sub></code> \>, <code>IT<sub>2</sub></code> \>, ...} > <br/>
 
 such that:
 
