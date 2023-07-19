@@ -108,7 +108,7 @@ Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
   - "Asserted" quoted triple terms have transparent IRIs, BNodes, Literals and are true in the asserted world (<code>IEXT<sub>0</sub></code>) - this captures the representation of n-ary relations:
 
     ```
-  << :john :teaches :cs101 >> 
-      rdf:type :teaching ; 
-      dct:Location  dbr:Stanford_University .
+    << :john :teaches :cs101 >> 
+        rdf:type :teaching ; 
+        dct:Location  dbr:Stanford_University .
     ```
