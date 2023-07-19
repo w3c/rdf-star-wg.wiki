@@ -30,7 +30,7 @@ such that:
 
 <code>\[I+A\]</code> is a function defined over _RDF-star terms_ and _RDF-star triples_ as follows.
 
-* <code>\[I+A\](r) = \[I<sub>0</sub>+A<sub>0</sub>\](r)</code>
+* <code>\[I+A<sub>0</sub>\](r) = \[I<sub>0</sub>+A<sub>0</sub>\](r)</code>
 * <code>\[I<sub>i</sub>+A<sub>j</sub>\](r) = IL<sub>i</sub>(r)</code>    if `r` is a _literal_
 * <code>\[I<sub>i</sub>+A<sub>i</sub>\](r) = IS<sub>i</sub>(r)</code>    if `r` is a _IRI_
 * <code>\[I<sub>i</sub>+A<sub>j</sub>\](r) = A<sub>j</sub>(r)</code>     if `r` is a _blank node_
@@ -40,14 +40,14 @@ such that:
 
 <p>
 
-* `[I+A](t) = TRUE` if and only if<br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;`<[I+A](t.s),[I+A](t.o)> ∈ IEXT(IS(t.p))`
+* <code>\[I+A<sub>0</sub>\](t) = TRUE</code> if and only if<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;<code><\[I+A<sub>0</sub>\](t.s),\[I+A<sub>0</sub>\](t.o)> ∈ IEXT(IS(t.p))</code>
 
 <p>
 
-* `[I+A](g) = TRUE`     iff  ` ∀ t ∈ g . [I+A](t) = TRUE`
+* <code>\[I+A<sub>0</sub>\](g) = TRUE</code>     iff  <code> ∀ t ∈ g . \[I+A<sub>0</sub>\](t) = TRUE</code>
 
-An interpretation `I` is called a _model_ for `g` if there exists `A` such that `[I+A](g) = TRUE`.
+An interpretation `I` is called a _model_ for `g` if there exists <code>A<sub>0</sub></code> such that <code>\[I+A<sub>0</sub>\](g) = TRUE</code>.
 
 Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
 
