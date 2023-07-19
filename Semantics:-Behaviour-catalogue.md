@@ -24,6 +24,7 @@ such that:
 
 <p>
 
+
 * <code>A<sub>i</sub></code> are mappings from _blank nodes_ to `IR`.
 
 ### Three Semantics:
@@ -34,16 +35,18 @@ Given <code>I</code> and <code>A<sub>0</sub></code>, <code>\[I+A<sub>0</sub>\]</
 * <code>\[I<sub>i</sub>+A<sub>j</sub>\](r) = IL<sub>i</sub>(r)</code>    if `r` is a _literal_
 * <code>\[I<sub>i</sub>+A<sub>i</sub>\](r) = IS<sub>i</sub>(r)</code>    if `r` is a _IRI_
 * <code>\[I<sub>i</sub>+A<sub>j</sub>\](r) = A<sub>j</sub>(r)</code>     if `r` is a _blank node_
-* <code>\[I<sub>0</sub>+A<sub>0</sub>\](r) = IT<sub>0</sub>(<\[I<sub>0</sub>+A<sub>0</sub>\](r.s),\[I<sub>0</sub>+A<sub>0</sub>\](r.p),\[I<sub>0</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is a top-level _quoted triple term_
-* <code>\[I<sub>i</sub>+A<sub>0</sub>\](r) = IT<sub>1</sub>(<\[I<sub>1</sub>+A<sub>0</sub>\](r.s),\[I<sub>1</sub>+A<sub>0</sub>\](r.p),\[I<sub>1</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is a CG _quoted triple term_
-* <code>\[I<sub>i</sub>+A<sub>0</sub>\](r) = IT<sub>2</sub>(<\[I<sub>0</sub>+A<sub>0</sub>\](r.s),\[I<sub>0</sub>+A<sub>0</sub>\](r.p),\[I<sub>0</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is a CG TEP _quoted triple term_
+* <code>\[I<sub>i</sub>+A<sub>0</sub>\](r) = IT<sub>1</sub>(<\[I<sub>0</sub>+A<sub>0</sub>\](r.s),\[I<sub>0</sub>+A<sub>0</sub>\](r.p),\[I<sub>0</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is a transparent _quoted triple term_
+* <code>\[I<sub>i</sub>+A<sub>0</sub>\](r) = IT<sub>2</sub>(<\[I<sub>2</sub>+A<sub>0</sub>\](r.s),\[I<sub>2</sub>+A<sub>0</sub>\](r.p),\[I<sub>2</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is a CG _quoted triple term_
+* <code>\[I<sub>0</sub>+A<sub>0</sub>\](r) = IT<sub>0</sub>(<\[I<sub>0</sub>+A<sub>0</sub>\](r.s),\[I<sub>0</sub>+A<sub>0</sub>\](r.p),\[I<sub>0</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is a top-level _quoted triple term
 
 <p>
+
 
 * <code>\[I+A<sub>0</sub>\](t) = TRUE</code> if and only if<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;<code><\[I+A<sub>0</sub>\](t.s),\[I+A<sub>0</sub>\](t.o)> ∈ IEXT(IS(t.p))</code>
 
 <p>
+
 
 * <code>\[I+A<sub>0</sub>\](g) = TRUE</code>     iff  <code> ∀ t ∈ g . \[I+A<sub>0</sub>\](t) = TRUE</code>
 
@@ -51,7 +54,7 @@ An interpretation `I` is called a _model_ for `g` if there exists <code>A<sub>0<
 
 Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
 
-(A review of the standard semantics of RDF 1.0: [[[semantics of RDF.pdf](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf)](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf)](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf)).
+(A review of the standard semantics of RDF 1.0: [[[[semantics of RDF.pdf](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf)](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf)](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf)](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf)).
 
 
 ## DIFFERENT INTERPRETATION OF QUOTED TRIPLES:
