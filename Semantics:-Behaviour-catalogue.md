@@ -28,7 +28,7 @@ such that:
 
 ### Three Semantics:
 
-<code>\[I+A<sub>0</sub>\]</code> is a function defined over _RDF-star terms_ and _RDF-star triples_ as follows.
+Given <code>I</code> and <code>A<sub>0</sub></code>, <code>\[I+A<sub>0</sub>\]</code> is a function defined over _RDF-star terms_ and _RDF-star triples_ as follows.
 
 * <code>\[I+A<sub>0</sub>\](r) = \[I<sub>0</sub>+A<sub>0</sub>\](r)</code>
 * <code>\[I<sub>i</sub>+A<sub>j</sub>\](r) = IL<sub>i</sub>(r)</code>    if `r` is a _literal_
