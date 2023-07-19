@@ -13,27 +13,22 @@ Given a triple or quoted triple term `a`, we denote the subject, predicate, obje
 
 An RDF-star interpretation `I` is a structure:
 
-* < \< `IR`, `IP`, `IS`, `IL`, `IEXT` \>, `IT`, <br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\< `IR`, `IP`, <code>IS<sub>1</sub></code>, <code>IL<sub>1</sub></code>, <code>IEXT<sub>1</sub></code> \>, <code>IT<sub>1</sub></code>, <br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\< `IR`, `IP`, <code>IS<sub>2</sub></code>, <code>IL<sub>2</sub></code>, <code>IEXT<sub>2</sub></code> \>, <code>IT<sub>2</sub></code>, ...} > <br/>
+* < \< `IR`, `IP`, <code>IS<sub>0</sub></code>, <code>IL<sub>0</sub></code>, <code>IEXT<sub>0</sub></code> \>, <code>IT<sub>0</sub></code>, <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\< `IR`, `IP`, <code>IS<sub>1</sub></code>, <code>IL<sub>1</sub></code>, <code>IEXT<sub>1</sub></code> \>, <code>IT<sub>1</sub></code>, ... > <br/>
 
 such that:
 
-* <`IR`, `IP`, `IS`, `IL`, `IEXT`> is a RDF 1.1 simple interpretation.
-* <`IR`, `IP`, <code>IS<sub>i</sub></code>, <code>IL<sub>i</sub></code>, <code>IEXT<sub>i</sub></code>> is a RDF 1.1 simple interpretation.
-* `IT` is a mapping from `IRxIPxIR` to `IR`, <br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;such that: ∀ <x,y,z> ∈ dom(`IT`). <x,z> ∈ `IEXT`(y).
+* \< `IR`, `IP`, <code>IS<sub>i</sub></code>, <code>IL<sub>i</sub></code>, <code>IEXT<sub>i</sub></code> \> is a RDF 1.1 simple interpretation.
 * <code>IT<sub>i</sub></code> is a mapping from `IRxIPxIR` to `IR`, <br/>
   &nbsp;&nbsp;&nbsp;&nbsp;such that: ∀ <x,y,z> ∈ dom(<code>IT<sub>i</sub></code>). <x,z> ∈ <code>IEXT<sub>i</sub></code>(y). <br/>
 
 <p>
 
-
-* `A`, <code>A<sub>i</sub></code> are mappings from _blank nodes_ to `IR`.
+* <code>A<sub>i</sub></code> are mappings from _blank nodes_ to `IR`.
 
 ### Three Semantics:
 
-Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-star triples_ as follows.
+<code>\[I+A\]</code> is a function defined over _RDF-star terms_ and _RDF-star triples_ as follows.
 
 * <code>\[I+A\](r) = \[I<sub>0</sub>+A<sub>0</sub>\](r)</code>
 * <code>\[I<sub>i</sub>+A<sub>j</sub>\](r) = IL<sub>i</sub>(r)</code>    if `r` is a _literal_
@@ -45,12 +40,10 @@ Given `I` and `A`, `[I+A]` is a function defined over _RDF-star terms_ and _RDF-
 
 <p>
 
-
 * `[I+A](t) = TRUE` if and only if<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;`<[I+A](t.s),[I+A](t.o)> ∈ IEXT(IS(t.p))`
 
 <p>
-
 
 * `[I+A](g) = TRUE`     iff  ` ∀ t ∈ g . [I+A](t) = TRUE`
 
@@ -58,7 +51,7 @@ An interpretation `I` is called a _model_ for `g` if there exists `A` such that 
 
 Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
 
-(A review of the standard semantics of RDF 1.0: [[semantics of RDF.pdf](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf)](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf)).
+(A review of the standard semantics of RDF 1.0: [[[semantics of RDF.pdf](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf)](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf)](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf)).
 
 
 ## DIFFERENT INTERPRETATION OF QUOTED TRIPLES:
