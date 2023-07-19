@@ -13,12 +13,12 @@ Given a triple or quoted triple term `a`, we denote the subject, predicate, obje
 
 An RDF-star interpretation `I` is a structure:
 
-* < \< `IR`, `IP`, <code>IS<sub>0</sub></code>, <code>IL<sub>0</sub></code>, <code>IEXT<sub>0</sub></code> \>, <code>IT<sub>0</sub></code>, <br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\< `IR`, `IP`, <code>IS<sub>1</sub></code>, <code>IL<sub>1</sub></code>, <code>IEXT<sub>1</sub></code> \>, <code>IT<sub>1</sub></code>, ... > <br/>
+* < <code>\< IR, IP, IS<sub>0</sub>, IL<sub>0</sub>, IEXT<sub>0</sub> \></code>, <code>IT<sub>0</sub></code>, <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>\< IR, IP, IS<sub>1</sub>, IL<sub>1</sub>, IEXT<sub>1</sub> \></code>, <code>IT<sub>1</sub></code>, ... > <br/>
 
 such that:
 
-* \< `IR`, `IP`, <code>IS<sub>i</sub></code>, <code>IL<sub>i</sub></code>, <code>IEXT<sub>i</sub></code> \> is a RDF 1.1 simple interpretation.
+* <code>\< IR, IP, IS<sub>i</sub>, IL<sub>i</sub>, IEXT<sub>i</sub> \></code> is a RDF 1.1 simple interpretation.
 * <code>IT<sub>i</sub></code> is a mapping from `IRxIPxIR` to `IR`, <br/>
   &nbsp;&nbsp;&nbsp;&nbsp;such that: ∀ <x,y,z> ∈ dom(<code>IT<sub>i</sub></code>). <x,z> ∈ <code>IEXT<sub>i</sub></code>(y). <br/>
 
