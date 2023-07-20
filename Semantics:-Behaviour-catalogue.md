@@ -46,7 +46,7 @@ Given `I`, <code>\[I<sub>i</sub>+A<sub>j</sub>\]</code> is a function defined ov
 
 <p>
 
-* <code>\[I<sub>0</sub>+A<sub>0</sub>\](g) = TRUE</code>     iff  <code> ∀ t ∈ g . \[I<sub>0</sub>+A<sub>0</sub>\](t) = TRUE</code> <br/>
+* <code>\[I<sub>0</sub>+A<sub>0</sub>\](g) = TRUE</code> if and only if <code> ∀ t ∈ g . \[I<sub>0</sub>+A<sub>0</sub>\](t) = TRUE</code> <br/>
 
 An interpretation `I` is called a _model_ for `g` if there exists <code>A<sub>0</sub></code> such that <code>\[I<sub>0</sub>+A<sub>0</sub>\](g) = TRUE</code>.
 
