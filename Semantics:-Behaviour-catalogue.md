@@ -27,7 +27,7 @@ such that:
 
 * <code>A<sub>i</sub></code> are mappings from _blank nodes_ to `IR`.
 
-### Three Semantics:
+<p>
 
 Given `I`, <code>\[I<sub>i</sub>+A<sub>j</sub>\]</code> is a function defined over _RDF-star terms_ and _RDF-star triples_ as follows.
 
