@@ -1,7 +1,7 @@
 ## SYNTAX:
 
 _`graph              ::= *(triple)`_ <br>
-_`triple             ::= no-literal-term iri term "."`_ <br>
+_`triple             ::= no-literal-term iri term`_ <br>
 _`no-literal-term    ::= iri | bnode | quoted-triple-term`_ <br>
 _`term               ::= no-literal-term | literal`_ <br>
 _`quoted-triple-term ::= "<<" no-literal-term iri term ">>"`_
