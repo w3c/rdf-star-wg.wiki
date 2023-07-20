@@ -31,12 +31,12 @@ such that:
 
 Given `I`, <code>\[I<sub>i</sub>+A<sub>j</sub>\]</code> is a function defined over _RDF-star terms_ and _RDF-star triples_ as follows.
 
-* <code>\[I<sub>i</sub>+A<sub>j</sub>\](r) = IL<sub>i</sub>(r)</code>    if `r` is a _literal_
-* <code>\[I<sub>i</sub>+A<sub>i</sub>\](r) = IS<sub>i</sub>(r)</code>    if `r` is a _IRI_
-* <code>\[I<sub>i</sub>+A<sub>j</sub>\](r) = A<sub>j</sub>(r)</code>     if `r` is a _blank node_
-* <code>\[I<sub>i</sub>+A<sub>0</sub>\](r) = IT<sub>1</sub>(<\[I<sub>0</sub>+A<sub>0</sub>\](r.s),\[I<sub>0</sub>+A<sub>0</sub>\](r.p),\[I<sub>0</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is a _transparent quoted triple term_
-* <code>\[I<sub>i</sub>+A<sub>0</sub>\](r) = IT<sub>2</sub>(<\[I<sub>2</sub>+A<sub>0</sub>\](r.s),\[I<sub>2</sub>+A<sub>0</sub>\](r.p),\[I<sub>2</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is a _CG quoted triple term_
-* <code>\[I<sub>0</sub>+A<sub>0</sub>\](r) = IT<sub>0</sub>(<\[I<sub>0</sub>+A<sub>0</sub>\](r.s),\[I<sub>0</sub>+A<sub>0</sub>\](r.p),\[I<sub>0</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is an _asserted quoted triple term_
+* <code>\[I<sub>i</sub>+A<sub>j</sub>\](r) = IL<sub>i</sub>(r)</code>    if `r` is a _literal_ <br/>
+* <code>\[I<sub>i</sub>+A<sub>i</sub>\](r) = IS<sub>i</sub>(r)</code>    if `r` is a _IRI_ <br/>
+* <code>\[I<sub>i</sub>+A<sub>j</sub>\](r) = A<sub>j</sub>(r)</code>     if `r` is a _blank node_ <br/>
+* <code>\[I<sub>i</sub>+A<sub>0</sub>\](r) = IT<sub>1</sub>(<\[I<sub>0</sub>+A<sub>0</sub>\](r.s),\[I<sub>0</sub>+A<sub>0</sub>\](r.p),\[I<sub>0</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is a _transparent quoted triple term_ <br/>
+* <code>\[I<sub>i</sub>+A<sub>0</sub>\](r) = IT<sub>2</sub>(<\[I<sub>2</sub>+A<sub>0</sub>\](r.s),\[I<sub>2</sub>+A<sub>0</sub>\](r.p),\[I<sub>2</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is a _CG quoted triple term_ <br/>
+* <code>\[I<sub>0</sub>+A<sub>0</sub>\](r) = IT<sub>0</sub>(<\[I<sub>0</sub>+A<sub>0</sub>\](r.s),\[I<sub>0</sub>+A<sub>0</sub>\](r.p),\[I<sub>0</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is an _asserted quoted triple term_ <br/>
 * <code>\[I<sub>0</sub>+A<sub>0</sub>\](r) = ...</code>     if `r` is a _xxx quoted triple term_<br/>
 
 <p>
@@ -46,7 +46,7 @@ Given `I`, <code>\[I<sub>i</sub>+A<sub>j</sub>\]</code> is a function defined ov
 
 <p>
 
-* <code>\[I<sub>0</sub>+A<sub>0</sub>\](g) = TRUE</code>     iff  <code> ∀ t ∈ g . \[I<sub>0</sub>+A<sub>0</sub>\](t) = TRUE</code>
+* <code>\[I<sub>0</sub>+A<sub>0</sub>\](g) = TRUE</code>     iff  <code> ∀ t ∈ g . \[I<sub>0</sub>+A<sub>0</sub>\](t) = TRUE</code> <br/>
 
 An interpretation `I` is called a _model_ for `g` if there exists <code>A<sub>0</sub></code> such that <code>\[I<sub>0</sub>+A<sub>0</sub>\](g) = TRUE</code>.
 
