@@ -5,6 +5,9 @@ _`triple             ::= no-literal-term iri term`_ <br>
 _`no-literal-term    ::= iri | bnode | quoted-triple-term`_ <br>
 _`term               ::= no-literal-term | literal`_ <br>
 _`quoted-triple-term ::= "<<" no-literal-term iri term ">>"`_
+_`transparent-quoted-triple-term ::= no-literal-term iri term`_
+_`CG-quoted-triple-term ::= no-literal-term iri term`_
+_`asserted-quoted-triple-term ::= no-literal-term iri term`_
 
 Terms are denoted by `r`, triples by `t`, and graphs by `g`.<br/>
 Given a triple or quoted triple term `a`, we denote the subject, predicate, object of `a` as `a.s`, `a.p`, `a.o` respectively.
