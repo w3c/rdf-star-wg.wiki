@@ -36,11 +36,11 @@ Given `I`, <code>\[I<sub>i</sub>+A<sub>j</sub>\]</code> is a function defined ov
 * <code>\[I<sub>i</sub>+A<sub>0</sub>\](r) = IT<sub>2</sub>(<\[I<sub>2</sub>+A<sub>0</sub>\](r.s),\[I<sub>2</sub>+A<sub>0</sub>\](r.p),\[I<sub>2</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is a _CG quoted triple term_
 * <code>\[I<sub>0</sub>+A<sub>0</sub>\](r) = IT<sub>0</sub>(<\[I<sub>0</sub>+A<sub>0</sub>\](r.s),\[I<sub>0</sub>+A<sub>0</sub>\](r.p),\[I<sub>0</sub>+A<sub>0</sub>\](r.o)>)</code>    if `r` is an _asserted quoted triple term_
 * <code>\[I<sub>0</sub>+A<sub>0</sub>\](r) = ...</code>     if `r` is a _xxx quoted triple term_
-<p>
+<br/><p>
 
 * <code>\[I<sub>0</sub>+A<sub>0</sub>\](t) = TRUE</code> if and only if<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;<code><\[I<sub>0</sub>+A<sub>0</sub>\](t.s),\[I<sub>0</sub>+A<sub>0</sub>\](t.o)> ∈ IEXT(IS(t.p))</code>
-<p>
+<br/><p>
 
 * <code>\[I<sub>0</sub>+A<sub>0</sub>\](g) = TRUE</code>     iff  <code> ∀ t ∈ g . \[I<sub>0</sub>+A<sub>0</sub>\](t) = TRUE</code>
 
