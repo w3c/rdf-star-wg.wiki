@@ -42,7 +42,7 @@ Given `I`, <code>\[I<sub>i</sub>+A<sub>j</sub>\]</code> is a function defined ov
 <p>
 
 * <code>\[I<sub>0</sub>+A<sub>0</sub>\](t) = TRUE</code> if and only if<br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;<code><\[I<sub>0</sub>+A<sub>0</sub>\](t.s),\[I<sub>0</sub>+A<sub>0</sub>\](t.o)> ∈ IEXT<sub>0</sub>(IS(t.p))</code><br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;<code><\[I<sub>0</sub>+A<sub>0</sub>\](t.s),\[I<sub>0</sub>+A<sub>0</sub>\](t.o)> ∈ IEXT<sub>0</sub>(IS<sub>0</sub>(t.p))</code><br/>
 
 <p>
 
