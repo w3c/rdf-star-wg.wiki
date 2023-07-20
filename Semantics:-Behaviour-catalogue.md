@@ -64,7 +64,7 @@ Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
     - distinct world for each occurrence
       - distinct worlds for the same quoted triple terms appearing in distinct triples
       - same world for the same quoted triple terms appearing in distinct triples
-    - special worlds — e.g., syntactic (<code>IEXT<sub>syntax</sub></code>), or same modality
+    - special worlds — e.g., syntactic, or same modality
 
 ### IRI:
 
