@@ -54,7 +54,7 @@ Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
 ( A review of the standard semantics of RDF 1.0: [[semantics of RDF.pdf](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf)](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf) ).
 
 
-## DIFFERENT INTERPRETATION OF QUOTED TRIPLES:
+## DIFFERENT INTERPRETATION OF QUOTED TRIPLE TERMS:
 
 ### Triple:
 
