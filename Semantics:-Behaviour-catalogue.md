@@ -8,20 +8,20 @@ _`quoted-triple-term ::= transparent-qtt | CG-qtt | asserted-qtt | ...`_ <br/>
 _`xxx-qtt            ::= no-literal-term iri term`_
 
 Terms are denoted by `r`, triples by `t`, and graphs by `g`.<br/>
-Given a triple or quoted triple term `a`, we denote the subject, predicate, object of `a` as `a.s`, `a.p`, `a.o` respectively.
+Given a triple or quoted triple term `a`, we denote the subject, predicate, and object of `a` as `a.s`, `a.p`, and `a.o`, respectively.
 
 ## SEMANTICS:
 
 An RDF-star interpretation `I` is a structure:
 
-* < <code>\< IR, IP, IS<sub>0</sub>, IL<sub>0</sub>, IEXT<sub>0</sub> \></code>, <code>IT<sub>0</sub></code>, <br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>\< IR, IP, IS<sub>1</sub>, IL<sub>1</sub>, IEXT<sub>1</sub> \></code>, <code>IT<sub>1</sub></code>, ... > <br/>
+* <code>< \< IR, IP, IS<sub>0</sub>, IL<sub>0</sub>, IEXT<sub>0</sub> \>, IT<sub>0</sub>, <br/>
+  &nbsp;&nbsp;&nbsp;\< IR, IP, IS<sub>1</sub>, IL<sub>1</sub>, IEXT<sub>1</sub> \>, IT<sub>1</sub>, ... > </code><br/>
 
 such that:
 
 * <code>\< IR, IP, IS<sub>i</sub>, IL<sub>i</sub>, IEXT<sub>i</sub> \></code> is a RDF 1.1 simple interpretation.
 * <code>IT<sub>i</sub></code> is a mapping from `IRxIPxIR` to `IR`, <br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;such that: ∀ <x,y,z> ∈ dom(<code>IT<sub>i</sub></code>). <x,z> ∈ <code>IEXT<sub>i</sub></code>(y). <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;such that: <code>∀ <x,y,z> ∈ dom(IT<sub>i</sub>). <x,z> ∈ IEXT<sub>i</sub>(y).</code> <br/>
 
 <p>
 
@@ -41,8 +41,7 @@ Given `I`, <code>\[I<sub>i</sub>+A<sub>j</sub>\]</code> is a function defined ov
 
 <p>
 
-* <code>\[I<sub>0</sub>+A<sub>0</sub>\](t) = TRUE</code> if and only if<br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;<code><\[I<sub>0</sub>+A<sub>0</sub>\](t.s),\[I<sub>0</sub>+A<sub>0</sub>\](t.o)> ∈ IEXT<sub>0</sub>(IS<sub>0</sub>(t.p))</code><br/>
+* <code>\[I<sub>0</sub>+A<sub>0</sub>\](t) = TRUE</code> if and only if <code><\[I<sub>0</sub>+A<sub>0</sub>\](t.s),\[I<sub>0</sub>+A<sub>0</sub>\](t.o)> ∈ IEXT<sub>0</sub>(IS<sub>0</sub>(t.p))</code><br/>
 
 <p>
 
@@ -50,7 +49,7 @@ Given `I`, <code>\[I<sub>i</sub>+A<sub>j</sub>\]</code> is a function defined ov
 
 An interpretation `I` is called a _model_ for `g` if there exists <code>A<sub>0</sub></code> such that <code>\[I<sub>0</sub>+A<sub>0</sub>\](g) = TRUE</code>.
 
-Simple entailment: `g ⊨ g'` iff `models(g) ⊆ models(g')`.
+Simple entailment: `g ⊨ g'` if and only if `models(g) ⊆ models(g')`.
 
 ( A review of the standard semantics of RDF 1.0: [semantics of RDF.pdf](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf) ).
 
