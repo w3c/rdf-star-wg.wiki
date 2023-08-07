@@ -14,7 +14,7 @@ _`ASS-qtt            ::= no-lit-term iri term`_
 Terms are denoted by `r`, triples by `t`, and graphs by `g`.<br/>
 Given a triple or quoted triple term `a`, we denote the subject, predicate, and object of `a` as `a.s`, `a.p`, and `a.o`, respectively.
 
-## CASES:
+## CASES IN CONCRETE SYNTAX:
 
   - "CG" quoted triple terms have opaque IRIs and Literals, transparent BNodes, and are true in the 'CG' world of syntactic triples: 
 
