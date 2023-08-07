@@ -16,7 +16,7 @@ Given a triple or quoted triple term `a`, we denote the subject, predicate, and 
 
 ## CASES IN CONCRETE SYNTAX:
 
-  - "CG" quoted triple terms have opaque IRIs and Literals, transparent BNodes, and are true in the 'CG' world of syntactic triples: 
+  - _CG quoted triple terms_ have opaque IRIs and Literals, transparent BNodes, and are true in the 'CG' interpretation of syntactic triples: 
 
     ```
     << dbr:Linköping dbo:populationTotal "104232"^^xsd::nonNegativeInteger >>
@@ -24,7 +24,7 @@ Given a triple or quoted triple term `a`, we denote the subject, predicate, and 
         :source <https://dbpedia.org/data/Linköping.ttl> .
     ```
 
-  - "TEP" quoted triple terms have transparent IRIs, Literals, and BNodes, and are true in the 'TEP' world of transparent triples:
+  - _TEP quoted triple terms_ have transparent IRIs, Literals, and BNodes, and are true in the 'TEP' interpretation of transparent triples:
 
     ```
     :measuredOn rdf:type rdf-star:TransparencyEnablingProperty .
@@ -33,7 +33,7 @@ Given a triple or quoted triple term `a`, we denote the subject, predicate, and 
         :measuredOn "2010-12-31"^^xsd:date .
     ```
 
-  - "ASS" quoted triple terms have transparent IRIs, BNodes, and Literals, and are true in the 'ASS' world of asserted triples - this captures the representation of events and of n-ary relations:
+  - _ASS quoted triple terms_ have transparent IRIs, BNodes, and Literals, and are true in the 'ASS' interpretation of asserted triples - this captures the representation of events and of n-ary relations:
 
     ```
     <<< :john :teaches :cs101 >>> 
@@ -52,18 +52,19 @@ An RDF-star interpretation `I` is a structure:
 
 such that (with i ∈ {<code>ASS</code>,<code>CG</code>,<code>TEP</code>}):
 
-* <code>\< IR, IP, IS<sub>i</sub>, IL<sub>i</sub>, IEXT<sub>i</sub> \></code> is a RDF 1.1 simple interpretation.
-* <code>IT<sub>i</sub></code> is a mapping from `IRxIPxIR` to `IR`, <br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;such that: <code>∀ <x,y,z> ∈ dom(IT<sub>i</sub>). <x,z> ∈ IEXT<sub>i</sub>(y).</code> <br/>
-* <code>IS<sub>TEP</sub>= IS<sub>ASS</sub></code> and <code>IL<sub>TEP</sub> = IL<sub>ASS</sub></code> <br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;(therefore _IRIs_ and _literals_ are transparent in _TEP quoted triple terms_).<br/>
+* Each <code>\< IR, IP, IS<sub>i</sub>, IL<sub>i</sub>, IEXT<sub>i</sub> \></code> is a RDF 1.1 simple interpretation.<br/>
 * The interpretation of a graph without quoted triple terms is reduced to the RDF 1.1 simple interpretation:<br/>
-  &nbsp;&nbsp;&nbsp;&nbsp; <code>\< IR, IP, IS<sub>ASS</sub>, IL<sub>ASS</sub>, IEXT<sub>ASS</sub> \>.</code>
+  &nbsp;&nbsp;&nbsp;&nbsp; <code>\< IR, IP, IS<sub>ASS</sub>, IL<sub>ASS</sub>, IEXT<sub>ASS</sub> \></code>.<br/>
+* Each <code>IT<sub>i</sub></code> interprets quoted triple terms as resources, <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;namely it is a mapping from `IRxIPxIR` to `IR`, satisfying in addition: <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;<code>∀ <x,y,z> ∈ dom(IT<sub>i</sub>). <x,z> ∈ IEXT<sub>i</sub>(y).</code> <br/>
+* _IRIs_ and _literals_ are transparent in _TEP quoted triple terms_, namely:<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;<code>IS<sub>TEP</sub>= IS<sub>ASS</sub></code> and <code>IL<sub>TEP</sub> = IL<sub>ASS</sub></code>.
 
 <p>
 
-* <code>A<sub></sub></code> is (the only) mapping from _blank nodes_ to `IR` <br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;(therefore _blank nodes_ are transparent in _quoted triple terms_). <br/>
+* <code>A<sub></sub></code> is (the only) mapping from _blank nodes_ to `IR`; <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;therefore _blank nodes_ are transparent in _quoted triple terms_. <br/>
 
 <p>
 
