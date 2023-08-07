@@ -16,4 +16,6 @@ There is a proposal from Antoine Zimmermann in https://www.emse.fr/~zimmermann/W
 In this proposal, quoted triples exist in interpretations as resources that are related to their subject, property, and object by special properties that are the denotation of rdf:subject, rdf:predicate, and rdf:object.  There is no requirement that there be only one resource with the same values for rdf:subject, rdf:predicate, and rdf:object.  Quoted triples are directly mapped into these resources.
 This semantics is non-transparent because of the direct mapping from quoted triples to resources.
 
+There is the latest proposal by Enrico Franconi at https://github.com/w3c/rdf-star-wg/wiki/Semantics:-proposal-by-Enrico
+
 There is a proposal from several members of the working group that has been discussed privately.  This proposal has not been written down.
