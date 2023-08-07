@@ -1,3 +1,5 @@
+# Semantics: Behaviour catalogue by Enrico
+
 ## SYNTAX:
 
 _`graph              ::= *(triple)`_ <br/>
