@@ -59,7 +59,7 @@ such that (with i ∈ {<code>ASS</code>,<code>CG</code>,<code>TEP</code>}):
   &nbsp;&nbsp;&nbsp;&nbsp;namely it is a mapping from `IRxIPxIR` to `IR`, satisfying in addition: <br/>
   &nbsp;&nbsp;&nbsp;&nbsp;<code>∀ <x,y,z> ∈ dom(IT<sub>i</sub>). <x,z> ∈ IEXT<sub>i</sub>(y).</code> <br/>
 * _IRIs_ and _literals_ are transparent in _TEP quoted triple terms_, namely:<br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;<code>IS<sub>TEP</sub>= IS<sub>ASS</sub></code> and <code>IL<sub>TEP</sub> = IL<sub>ASS</sub></code>.
+  &nbsp;&nbsp;&nbsp;&nbsp;<code>IS<sub>TEP</sub> = IS<sub>ASS</sub></code> and <code>IL<sub>TEP</sub> = IL<sub>ASS</sub></code>.
 
 <p>
 
