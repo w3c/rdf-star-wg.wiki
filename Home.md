@@ -6,6 +6,7 @@ Welcome to the RDF-star working group wiki!
 * [[Scribes]]
 * [[Semantics Proposals]]
 * [[Semantics: Behaviour catalogue]]
+* [[Semantics: proposal by Enrico]]
 * [[systems and acronyms]]
 * [[Task forces]]
 * [[Text Direction considerations]]
