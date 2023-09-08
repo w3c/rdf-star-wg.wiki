@@ -1,6 +1,4 @@
-This may need to be read with markdown turned off.  Use the <> button.
-
-``
+<pre>
 The first alternative semantics (pfps1) stays close in exposition to the RDF 1.1 semantics.  It has some similarities to Enrico's opaque semantics but has transparency for blank nodes (but different from the CG semantics).  The basic idea in this semantics is to map quoted triples to 3-tuples of resources where each element of the tuple carries the meaning of the corresponding component of the triple.  Instead of using explicit mappings from IRIs and literals to strings this semantics adds unspecified mappings that allow syntactic meaning and semantic meaning to diverge and thereby provide opacity.
 
 The set of RDF triples is the smallest set of 3-tuples S P O where
@@ -165,3 +163,4 @@ does not entail
 :lois :believes << _:y :wears :glasses >> .
 does not entail
 :lois :believes << _:x :wears :glasses >> .
+</pre>
