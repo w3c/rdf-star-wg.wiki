@@ -28,3 +28,4 @@
 * Pierre-Antoine Champin
 * Dörthe Arndt
 * Ted Thibodeau
+* Niklas Lindström
