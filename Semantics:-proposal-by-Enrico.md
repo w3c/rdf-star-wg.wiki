@@ -16,7 +16,7 @@ Given a triple or quoted triple term `a`, we denote the subject, predicate, and 
 
 ## CASES IN CONCRETE SYNTAX:
 
-  - _CG quoted triple terms_ have opaque IRIs and Literals, transparent BNodes, and are true in the 'CG' interpretation of syntactic triples: 
+  - _CG quoted triple terms_ have opaque IRIs and Literals, transparent BNodes, and opaque properties: 
 
     ```
     << dbr:Linköping dbo:populationTotal "104232"^^xsd::nonNegativeInteger >>
@@ -24,7 +24,7 @@ Given a triple or quoted triple term `a`, we denote the subject, predicate, and 
         :source <https://dbpedia.org/data/Linköping.ttl> .
     ```
 
-  - _TEP quoted triple terms_ have transparent IRIs, Literals, and BNodes, and are true in the 'TEP' interpretation of transparent triples:
+  - _TEP quoted triple terms_ have transparent IRIs, Literals, and BNodes, and opaque properties:
 
     ```
     :measuredOn rdf:type rdf-star:TransparencyEnablingProperty .
@@ -33,7 +33,7 @@ Given a triple or quoted triple term `a`, we denote the subject, predicate, and 
         :measuredOn "2010-12-31"^^xsd:date .
     ```
 
-  - _ASS quoted triple terms_ have transparent IRIs, BNodes, and Literals, and are true in the 'ASS' interpretation of asserted triples - this captures the representation of events and of n-ary relations:
+  - _ASS quoted triple terms_ have transparent IRIs, BNodes, and Literals, and transparent properties - this captures the representation of events and of n-ary relations:
 
     ```
     <<< :john :teaches :cs101 >>> 
