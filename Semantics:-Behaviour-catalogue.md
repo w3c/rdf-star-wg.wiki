@@ -84,7 +84,15 @@ Simple entailment: `g ⊨ g'` if and only if `models(g) ⊆ models(g')`.
 
 ## CASES:
 
-  - "Transparent" quoted triple terms (the TEP case of the CG spec) have transparent IRIs, Literals, BNodes, and are true in an alternative world (<code>IEXT<sub>1</sub></code>):
+  - CG (Community Group) quoted triple terms have opaque IRIs and Literals, transparent BNodes, and opaque properties::
+
+    ```
+    << dbr:Linköping dbo:populationTotal "104232"^^xsd::nonNegativeInteger >>
+        :type rdf-star:triple ;
+        :source <https://dbpedia.org/data/Linköping.ttl> .
+    ```
+
+  - CG-TEP (Community Group with TEP) quoted triple terms have transparent IRIs, Literals, and BNodes, and opaque properties:
 
     ```
     :measuredOn rdf:type rdf-star:TransparencyEnablingProperty .
@@ -93,15 +101,7 @@ Simple entailment: `g ⊨ g'` if and only if `models(g) ⊆ models(g')`.
         :measuredOn "2010-12-31"^^xsd:date .
     ```
 
-  - "CG" quoted triple terms (the basic case of the Community Group spec) have opaque IRIs and Literals, transparent BNodes, and are true in one an alternative world (<code>IEXT<sub>2</sub></code>):
-
-    ```
-    << dbr:Linköping dbo:populationTotal "104232"^^xsd::nonNegativeInteger >>
-        :type rdf-star:triple ;
-        :source <https://dbpedia.org/data/Linköping.ttl> .
-    ```
-
-  - "Asserted" quoted triple terms have transparent IRIs, BNodes, Literals and are true in the asserted world (<code>IEXT<sub>0</sub></code>) - this captures the representation of n-ary relations:
+  - ASS (Asserted) quoted triple terms have transparent IRIs, BNodes, and Literals, and transparent properties - this captures the representation of events and of n-ary relations:
 
     ```
     << :john :teaches :cs101 >> 
