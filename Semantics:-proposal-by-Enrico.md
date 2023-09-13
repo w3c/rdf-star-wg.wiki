@@ -1,4 +1,4 @@
-# RDF-star semantics by Enrico
+# RDF-star semantics: basic framework by Enrico
 
 ## ABSTRACT SYNTAX:
 
