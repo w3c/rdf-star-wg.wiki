@@ -27,9 +27,10 @@ Given a triple or quoted triple term `a`, we denote the subject, predicate, and 
   - _CG-TEP quoted triple terms_ have transparent IRIs, Literals, and BNodes, and opaque properties:
 
     ```
+    rdf:type rdf:type rdf-star:TransparencyEnablingProperty .
     :measuredOn rdf:type rdf-star:TransparencyEnablingProperty .
     << dbr:Linköping dbo:populationTotal "104232"^^xsd::nonNegativeInteger >>
-        ~~:type rdf-star:statement ;~~
+        :type rdf-star:statement ;
         :measuredOn "2010-12-31"^^xsd:date .
     ```
 
