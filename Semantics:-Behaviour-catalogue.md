@@ -106,7 +106,7 @@ Simple entailment: `g ⊨ g'` if and only if `models(g) ⊆ models(g')`.
 
     ```
     <<< :john :teaches :cs101 >>> 
-        rdf:type rdf-star:event ; 
-        rdf:type :teaching ; 
-        dct:Location dbr:Stanford_University .
+         rdf:type rdf-star:event ; 
+         rdf:type :teaching ; 
+         dct:Location dbr:Stanford_University .
     ```
