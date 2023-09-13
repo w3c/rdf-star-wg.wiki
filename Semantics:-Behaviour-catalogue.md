@@ -58,32 +58,29 @@ Simple entailment: `g ⊨ g'` if and only if `models(g) ⊆ models(g')`.
 
 ## DIFFERENT INTERPRETATION OF QUOTED TRIPLE TERMS:
 
-### Triple:
+### Properties:
 
-  - true in the asserted world: same `IEXT`
-  - true in a different world <code>IEXT<sub>i</sub></code>
-    - distinct world for each occurrence
-      - distinct worlds for the same quoted triple terms appearing in distinct triples
-      - same world for the same quoted triple terms appearing in distinct triples
-    - special worlds — e.g., syntactic, or same modality
+  - transparent: same `IEXT`
+  - locally opaque: one <code>IEXT<sub>i</sub></code> for a set `i` of quoted triples
+  - opaque — one <code>IEXT<sub>i</sub></code> for all quoted triples
 
-### IRI:
+### IRIs:
 
   - transparent: same `IS`
-  - opaque: distinct <code>IS<sub>i</sub></code> for each world
-  - hard opaque: pairwise disjoint <code>IS<sub>i</sub></code> for each world
+  - locally opaque: one <code>IS<sub>i</sub></code> for a set `i` of quoted triples
+  - opaque — one <code>IS<sub>i</sub></code> for all quoted triples
 
 ### Bnodes:
 
   - transparent: same `A`
-  - opaque: distinct <code>A<sub>j</sub></code> for each world
-  - hard opaque: pairwise disjoint <code>A<sub>j</sub></code> for each world
+  - locally opaque: one <code>A<sub>i</sub></code> for a set `i` of quoted triples
+  - opaque — one <code>A<sub>i</sub></code> for all quoted triples
 
 ### Literals:
 
   - transparent: same `IL`
-  - opaque: distinct <code>IL<sub>i</sub></code> for each world
-  - hard opaque: pairwise disjoint <code>IL<sub>i</sub></code> for each world
+  - locally opaque: one <code>IL<sub>i</sub></code> for a set `i` of quoted triples
+  - opaque — one <code>IL<sub>i</sub></code> for all quoted triples
 
 ## CASES:
 
