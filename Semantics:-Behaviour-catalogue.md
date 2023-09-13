@@ -82,7 +82,7 @@ Simple entailment: `g ⊨ g'` if and only if `models(g) ⊆ models(g')`.
   - locally opaque: one <code>IL<sub>i</sub></code> for each set `i` of quoted triples
   - opaque — one <code>IL<sub>i</sub></code> for all quoted triples
 
-## EXAMPLE CASES:
+## EXAMPLE CASES IN CONCRETE SYNTAX:
 
   - CG (Community Group) quoted triple terms have opaque IRIs and Literals, transparent BNodes, and opaque properties::
 
