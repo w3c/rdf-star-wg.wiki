@@ -1,4 +1,4 @@
-# Semantics: Behaviour catalogue by Enrico
+# RDF-star semantics: basic framework
 
 ## SYNTAX:
 
