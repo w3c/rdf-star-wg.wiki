@@ -6,9 +6,9 @@ _`graph              ::= *(triple)`_ <br/>
 _`triple             ::= no-lit-term iri term`_ <br/>
 _`no-lit-term        ::= iri | bnode | quoted-triple-term`_ <br/>
 _`term               ::= no-lit-term | literal`_ <br/>
-_`quoted-triple-term ::= CG-qtt | TEP-qtt | ASS-qtt`_ <br/>
+_`quoted-triple-term ::= CG-qtt | CG-TEP-qtt | ASS-qtt`_ <br/>
 _`CG-qtt             ::= no-lit-term iri term`_ <br/>
-_`TEP-qtt            ::= no-lit-term iri term`_ <br/>
+_`CG-TEP-qtt         ::= no-lit-term iri term`_ <br/>
 _`ASS-qtt            ::= no-lit-term iri term`_
 
 Terms are denoted by `r`, triples by `t`, and graphs by `g`.<br/>
@@ -24,7 +24,7 @@ Given a triple or quoted triple term `a`, we denote the subject, predicate, and 
         :source <https://dbpedia.org/data/Linköping.ttl> .
     ```
 
-  - _TEP quoted triple terms_ have transparent IRIs, Literals, and BNodes, and opaque properties:
+  - _CG-TEP quoted triple terms_ have transparent IRIs, Literals, and BNodes, and opaque properties:
 
     ```
     :measuredOn rdf:type rdf-star:TransparencyEnablingProperty .
@@ -48,9 +48,9 @@ An RDF-star interpretation `I` is a structure:
 
 < <code>\< IR, IP, IS<sub>ASS</sub>, IL<sub>ASS</sub>, IEXT<sub>ASS</sub> \>, IT<sub>ASS</sub></code> ,<br/>
   &nbsp;&nbsp;&nbsp; <code>\< IR, IP, IS<sub>CG</sub>, IL<sub>CG</sub>, IEXT<sub>CG</sub> \>, IT<sub>CG</sub></code> ,<br/>
- &nbsp;&nbsp;&nbsp; <code>\< IR, IP, IS<sub>TEP</sub>, IL<sub>TEP</sub>, IEXT<sub>TEP</sub> \>, IT<sub>TEP</sub></code> ><br/>
+ &nbsp;&nbsp;&nbsp; <code>\< IR, IP, IS<sub>CG-TEP</sub>, IL<sub>CG-TEP</sub>, IEXT<sub>CG-TEP</sub> \>, IT<sub>CG-TEP</sub></code> ><br/>
 
-such that (with i ∈ {<code>ASS</code>,<code>CG</code>,<code>TEP</code>}):
+such that (with i ∈ {<code>ASS</code>,<code>CG</code>,<code>CG-TEP</code>}):
 
 * Each <code>\< IR, IP, IS<sub>i</sub>, IL<sub>i</sub>, IEXT<sub>i</sub> \></code> is a RDF 1.1 simple interpretation.<br/>
 * The interpretation of a graph without quoted triple terms is reduced to the RDF 1.1 simple interpretation:<br/>
@@ -58,8 +58,8 @@ such that (with i ∈ {<code>ASS</code>,<code>CG</code>,<code>TEP</code>}):
 * Each <code>IT<sub>i</sub></code> interprets quoted triple terms as resources, <br/>
   &nbsp;&nbsp;&nbsp;&nbsp;namely it is a mapping from `IRxIPxIR` to `IR`, satisfying in addition: <br/>
   &nbsp;&nbsp;&nbsp;&nbsp;<code>∀ <x,y,z> ∈ dom(IT<sub>i</sub>). <x,z> ∈ IEXT<sub>i</sub>(y).</code> <br/>
-* _IRIs_ and _literals_ are transparent in _TEP quoted triple terms_, namely:<br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;<code>IS<sub>TEP</sub> = IS<sub>ASS</sub></code> and <code>IL<sub>TEP</sub> = IL<sub>ASS</sub></code>.
+* _IRIs_ and _literals_ are transparent in CG-TEP quoted triple terms_, namely:<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;<code>IS<sub>CG-TEP</sub> = IS<sub>ASS</sub></code> and <code>IL<sub>CG-TEP</sub> = IL<sub>ASS</sub></code>.
 
 <p>
 
@@ -75,8 +75,8 @@ Given `I` and `A`, the function <code>\[I<sub>i</sub>+A<sub></sub>\](.)</code> i
 * <code>\[I<sub>i</sub>+A<sub></sub>\](r) = A<sub></sub>(r)</code>     if `r` is a _blank node_ <br/>
 * <code>\[I<sub>i</sub>+A<sub></sub>\](r) = IT<sub>CG</sub>(<\[I<sub>CG</sub>+A<sub></sub>\](r.s),\[I<sub>CG</sub>+A<sub></sub>\](r.p),\[I<sub>CG</sub>+A<sub></sub>\](r.o)>)</code>    <br/>
   &nbsp;&nbsp;&nbsp;&nbsp;if `r` is a _CG quoted triple term_ <br/>
-* <code>\[I<sub>i</sub>+A<sub></sub>\](r) = IT<sub>TEP</sub>(<\[I<sub>TEP</sub>+A<sub></sub>\](r.s),\[I<sub>TEP</sub>+A<sub></sub>\](r.p),\[I<sub>TEP</sub>+A<sub></sub>\](r.o)>)</code>    <br/>
-  &nbsp;&nbsp;&nbsp;&nbsp;if `r` is a _TEP quoted triple term_ <br/>
+* <code>\[I<sub>i</sub>+A<sub></sub>\](r) = IT<sub>CG-TEP</sub>(<\[I<sub>CG-TEP</sub>+A<sub></sub>\](r.s),\[I<sub>CG-TEP</sub>+A<sub></sub>\](r.p),\[I<sub>CG-TEP</sub>+A<sub></sub>\](r.o)>)</code>    <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;if `r` is a CG-TEP quoted triple term_ <br/>
 * <code>\[I<sub>i</sub>+A<sub></sub>\](r) = IT<sub>ASS</sub>(<\[I<sub>ASS</sub>+A<sub></sub>\](r.s),\[I<sub>ASS</sub>+A<sub></sub>\](r.p),\[I<sub>ASS</sub>+A<sub></sub>\](r.o)>)</code>    <br/>
   &nbsp;&nbsp;&nbsp;&nbsp;if `r` is an _ASS quoted triple term_ <br/>
 
