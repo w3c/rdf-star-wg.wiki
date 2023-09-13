@@ -61,25 +61,25 @@ Simple entailment: `g ⊨ g'` if and only if `models(g) ⊆ models(g')`.
 ### Properties:
 
   - transparent: same `IEXT`
-  - locally opaque: one <code>IEXT<sub>i</sub></code> for a set `i` of quoted triples
+  - locally opaque: one <code>IEXT<sub>i</sub></code> for each set `i` of quoted triples
   - opaque — one <code>IEXT<sub>i</sub></code> for all quoted triples
 
 ### IRIs:
 
   - transparent: same `IS`
-  - locally opaque: one <code>IS<sub>i</sub></code> for a set `i` of quoted triples
+  - locally opaque: one <code>IS<sub>i</sub></code> for each set `i` of quoted triples
   - opaque — one <code>IS<sub>i</sub></code> for all quoted triples
 
 ### Bnodes:
 
   - transparent: same `A`
-  - locally opaque: one <code>A<sub>i</sub></code> for a set `i` of quoted triples
+  - locally opaque: one <code>A<sub>i</sub></code> for each set `i` of quoted triples
   - opaque — one <code>A<sub>i</sub></code> for all quoted triples
 
 ### Literals:
 
   - transparent: same `IL`
-  - locally opaque: one <code>IL<sub>i</sub></code> for a set `i` of quoted triples
+  - locally opaque: one <code>IL<sub>i</sub></code> for each set `i` of quoted triples
   - opaque — one <code>IL<sub>i</sub></code> for all quoted triples
 
 ## CASES:
