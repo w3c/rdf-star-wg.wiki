@@ -56,7 +56,7 @@ Simple entailment: `g ⊨ g'` if and only if `models(g) ⊆ models(g')`.
 ( A review of the standard semantics of RDF 1.0: [semantics of RDF.pdf](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf) ).
 
 
-## DIFFERENT INTERPRETATION OF QUOTED TRIPLE TERM TYPES:
+## DIFFERENT INTERPRETATIONS OF QUOTED TRIPLE TERM TYPES:
 
 ### Properties:
 
