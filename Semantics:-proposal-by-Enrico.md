@@ -1,4 +1,4 @@
-# RDF-star semantics: basic framework (instantiated for CG) by Enrico
+# RDF-star semantics: //basic framework (instantiated for CG) by Enrico
 
 ## ABSTRACT SYNTAX:
 
