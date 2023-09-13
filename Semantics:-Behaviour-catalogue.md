@@ -95,6 +95,7 @@ Simple entailment: `g ⊨ g'` if and only if `models(g) ⊆ models(g')`.
   - CG-TEP (Community Group with TEP) quoted triple terms have transparent IRIs, Literals, and BNodes, and opaque properties:
 
     ```
+    rdf:type rdf:type rdf-star:TransparencyEnablingProperty .
     :measuredOn rdf:type rdf-star:TransparencyEnablingProperty .
     << dbr:Linköping dbo:populationTotal "104232"^^xsd::nonNegativeInteger >>
         :type rdf-star:statement ;
@@ -104,7 +105,8 @@ Simple entailment: `g ⊨ g'` if and only if `models(g) ⊆ models(g')`.
   - ASS (Asserted) quoted triple terms have transparent IRIs, BNodes, and Literals, and transparent properties - this captures the representation of events and of n-ary relations:
 
     ```
-    << :john :teaches :cs101 >> 
+    <<< :john :teaches :cs101 >>> 
+        rdf:type rdf-star:event ; 
         rdf:type :teaching ; 
-        dct:Location  dbr:Stanford_University .
+        dct:Location dbr:Stanford_University .
     ```
