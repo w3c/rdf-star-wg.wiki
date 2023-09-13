@@ -29,7 +29,7 @@ Given a triple or quoted triple term `a`, we denote the subject, predicate, and 
     ```
     :measuredOn rdf:type rdf-star:TransparencyEnablingProperty .
     << dbr:Linköping dbo:populationTotal "104232"^^xsd::nonNegativeInteger >>
-        <s>:type rdf-star:statement ;</s>
+        ~~:type rdf-star:statement ;~~
         :measuredOn "2010-12-31"^^xsd:date .
     ```
 
