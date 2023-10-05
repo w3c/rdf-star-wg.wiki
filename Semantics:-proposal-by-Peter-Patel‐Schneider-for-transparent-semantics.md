@@ -26,11 +26,11 @@ Given a (simple) interpretation I define I(E) as
 Given an interpretation I let A be a mapping from a set of blank nodes to IR.
 
 Define \[I+A\](E) to be
-1. if E is a blank node then \[I+A\](E) = A(E),
-2. if E is an IRI or literal then \[I\+\](E) = I(E),
-3. if E is a quoted triple S P O then \[I\+\](E) = <\[I+A\](S), \[I+A\](P), \[I\+\](O)>,
-4. if E is an (unquoted) triple S P O. then \[I\+\](E) = true if <\[IS\](p), \[I+A\](s),\[I+A\](o)> is in IEXT)) otherwise \[I+A\](E) = false.
-5. if E is RDF graph then \[I+A\](E) = false if \[I+A\](E') = false for some triple E' in E, otherwise \[I+A\](E) = true.
+* if E is a blank node then \[I+A\](E) = A(E),
+* if E is an IRI or literal then \[I\+\](E) = I(E),
+* if E is a quoted triple S P O then \[I\+\](E) = <\[I+A\](S), \[I+A\](P), \[I\+\](O)>,
+* if E is an (unquoted) triple S P O. then \[I\+\](E) = true if <\[IS\](p), \[I+A\](s),\[I+A\](o)> is in IEXT)) otherwise \[I+A\](E) = false.
+* if E is RDF graph then \[I+A\](E) = false if \[I+A\](E') = false for some triple E' in E, otherwise \[I+A\](E) = true.
 
 For E an RDF graph define I(E) = true if \[I+A\](E) = true for some mapping A from the set of blank nodes in E to IR, 
 otherwise I(E) = false.
