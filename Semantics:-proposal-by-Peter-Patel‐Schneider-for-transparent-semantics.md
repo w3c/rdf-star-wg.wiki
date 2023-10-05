@@ -5,6 +5,8 @@ The set of RDF triples is the smallest set of S P O . where
 * P is an IRI; and
 * O is an IRI, a blank node, a literal, or an RDF triple.
 
+When an RDF triple is used as a subject or object of a triple, this occurrence of the triple is called a quoted triple.
+
 An RDF graph G is a set of RDF triples.
 
 A simple interpretation I = < IR, IP, IEXT, IS, IL > consists of
@@ -17,11 +19,9 @@ A simple interpretation I = < IR, IP, IEXT, IS, IL > consists of
 Given a (simple) interpretation I define I(E) as
 * if E is an IRI then I(E) = IS(E),
 * if E is a literal then I(E) = IL(E),
-* if E is a ground triple s p o. then I(s p o .) = <I(p), I(s), I(o)> if this is in IR, undefined otherwise.
-
-Extend a (simple) interpretation I to a truth mapping for ground triples and ground graphs.
-For E a ground triple s p o . define I(E) = true if the 3-tuple <I(p), I(s), I(o)> is in IEXT, otherwise I(E) = false.
-For E a ground RDF graph define I(E) = false if I(E') = false for some triple E' in E, otherwise I(E) = true.
+* if E is a quoted ground triple s p o then I(s p o) = <I(p), I(s), I(o)> if this is in IR, undefined otherwise.
+* if E is an (unquoted) ground triple s p o . define I(E) = true if the 3-tuple <I(p), I(s), I(o)> is in IEXT, otherwise I(E) = false.
+* if E is a ground RDF graph define I(E) = false if I(E') = false for some triple E' in E, otherwise I(E) = true.
 
 Given an interpretation I let A be a mapping from a set of blank nodes to IR.
 Define \[I\*A\](E) to be
