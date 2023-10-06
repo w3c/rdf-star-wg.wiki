@@ -1,6 +1,6 @@
 # RDF-star semantics: basic framework
 
-## SYNTAX:
+## ABSTRACT SYNTAX:
 
 _`graph              ::= *(triple)`_ <br/>
 _`triple             ::= no-literal-term iri term`_ <br/>
