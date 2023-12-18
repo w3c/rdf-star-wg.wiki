@@ -61,6 +61,10 @@ Simple entailment: `g ⊨ g'` if and only if `models(g) ⊆ models(g')`.
     << :wed-2 | :liz :spouse :richard >>
      :start 1975 ;
      :end 1976 .
+The above entails:
+
+    << [] | :liz :spouse _:x >>
+     :start 1964.
 
 ### Examples of shortcuts in concrete syntax:
 * Triple term shortcut: <code><< :s :p :o >></code>  ➡️ <br/>
