@@ -32,7 +32,7 @@ RDF 1.1 syntax is obtained by removing the _triple-term_ category.
 
 ## SEMANTICS:
 
-An RDF-star simple interpretation `I` is a structure <<code>IR</code>, <code>IP</code>, <code>IS</code>, <code>IL</code>, <code>IEXT</code>, <code>IT</code>> consisting of:
+An RDF-star simple interpretation `I` is a structure <<code>IR</code>, <code>IP</code>, <code>IS</code>, <code>IL</code>, <code>IEXT</code>, <code>IO</code>> consisting of:
 1. A non-empty set <code>IR</code> of _resources_, called the domain or universe of <code>I</code>.
 2. A set <code>IP</code>, called the set of _properties_ of <code>I</code>.
 3. A mapping <code>IS</code> from IRIs into <code>IR ⋃ IP</code>, called the _interpretation_ of IRIs.
