@@ -67,7 +67,7 @@ The above entails:
     << [] | :liz :spouse _:x >>
      :start 1964.
 
-### Examples of shortcuts in concrete syntax:
+### Shortcuts in concrete syntax:
 * Triple term shortcut: <code><< :s :p :o >></code>  ➡️ <br/>
   <code><< [] | :s :p :o >></code>
 * Annotation shortcut: 
