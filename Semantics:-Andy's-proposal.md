@@ -4,7 +4,7 @@
 
 _`graph              ::= *(triple)`_ <br/>
 _`triple             ::= no-lit-term iri term`_ <br/>
-_`no-lit-term        ::= iri | bnode | triple-term`_ <br/>
+_<code>no-lit-term        ::= iri | bnode | <ins>triple-term</ins></code>_ <br/>
 _`term               ::= no-lit-term | literal`_ <br/>
 <ins>_`triple-term        ::= [iri | bnode] triple`_ </ins><br/>
 
