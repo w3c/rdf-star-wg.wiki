@@ -23,14 +23,11 @@ RDF 1.1 syntax is obtained by removing the _triple-term_ category.
      :end 1976 .
 
 ### Examples of shortcuts in concrete syntax:
-Triple term shortcut: <code><< :s :p :o >></code>  ➡️ <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <code><< [] | :s :p :o >></code><br/>
-Annotation shortcut: 
+* Triple term shortcut: <code><< :s :p :o >></code>  ➡️ <br/>
+  <code><< [] | :s :p :o >></code>
+* Annotation shortcut: 
 <code>:s :p :o {| :id | :p1 o1; :p2 o2 |} .</code>  ➡️ <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 <code><< :id | :s :p :o >> :p1 o1; :p2 o2 .</code><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 <code>:s :p :o .</code>
 
 ## SEMANTICS:
