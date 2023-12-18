@@ -11,7 +11,7 @@ _`term               ::= no-lit-term | literal`_ <br/>
 Terms are denoted by `r`, triples by `t`, and graphs by `g`.<br/>
 <ins>Given a triple term `r`, we denote the identifier of `r` as `r.id`, and the subject, predicate, object of `r` as `r.s`, `r.p`, `r.o`, respectively.<br/>
 Given a triple `t`, we denote the subject, predicate, object of `t` as `t.s`, `t.p`, `t.o`, respectively.</ins><p/>
-The parts <ins>underlined</ins> are added to the syntax and semantics of RDF 1.1. to obtain the syntax and semantics of RDF-star.
+The <ins>underlined</ins> parts are added to the syntax and semantics of RDF 1.1. to obtain the syntax and semantics of RDF-star.
 
 ## SEMANTICS:
 
