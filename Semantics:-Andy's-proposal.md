@@ -1,4 +1,4 @@
-# RDF-star semantics: Andy's proposal as understood by Enrico (DRAFT 2023.12.18)
+# RDF-star semantics: Andy's proposal as understood by Enrico (DRAFT 2023.12.19)
 
 ## ABSTRACT SYNTAX:
 
