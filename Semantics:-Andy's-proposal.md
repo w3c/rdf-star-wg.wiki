@@ -1,4 +1,4 @@
-# RDF-star semantics: Andy's proposal as understood by Enrico (DRAFT 2023.12.20)
+# RDF-star semantics: Andy's proposal as understood by Enrico (DRAFT 2023.12.19)
 
 ## ABSTRACT SYNTAX:
 
@@ -34,7 +34,7 @@ Given `I` and `A`, the function <code>\[I+A\](.)</code> is defined over _terms_,
 * <code>\[I+A\](r) = IL(r)</code>    if `r` is a _literal_ <br/>
 * <code>\[I+A\](r) = IS(r)</code>    if `r` is a _IRI_ <br/>
 * <code>\[I+A\](r) = A<sub></sub>(r)</code>     if `r` is a _blank node_ <br/>
-* <code>\[I+A\](r) = IT(\[I+A\](r.s), \[I+A\](r.p), \[I+A\](r.o))</code>    if `r` is a _type-triple term_
+* <code>\[I+A\](r) = IT(\[I+A\](r.s),\[I+A\](r.p),\[I+A\](r.o))</code>    if `r` is a _type-triple term_
 * <code>\[I+A\](r) = \[I+A\](r\.id)</code>    if `r` is a _token-triple term_<br/>
 
 <p>
