@@ -58,7 +58,7 @@ Simple entailment: `g ⊨ g'` if and only if `models(g) ⊆ models(g')`.
 
 **Note:**<br/>
 RDF 1.1 semantics is the above without the <code>IO</code> binary relation in the interpretation.<br/>
-( A review of the standard semantics of RDF 1.0: [semantics of RDF.pdf](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf) ).
+A review of the standard semantics of RDF 1.0: [semantics of RDF.pdf](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf).
 
 ## EXAMPLE CASES IN CONCRETE SYNTAX:
 
