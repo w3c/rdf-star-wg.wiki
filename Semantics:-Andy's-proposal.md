@@ -1,5 +1,5 @@
-# RDF-star semantics: Andy's proposal as understood by Enrico 
-# (DRAFT 2023.12.21) 
+# RDF-star semantics: Andy's proposal
+# (DRAFT 2024.01.04) 
 <p>
 
 ## ABSTRACT SYNTAX:
@@ -12,9 +12,11 @@ _`object           ::= term`_ <br/>
 _`term             ::= iri | BlankNode | literal | tripleOccurrence`_ <br/>
 _`tripleOccurrence ::= (iri | BlankNode)? triple`_ 
 
+**Note:**<br/>
 Terms are denoted by `r`, triples by `t`, and graphs by `g`.<br/>
 Given a triple occurrence `r`, we denote the identifier of `r` as `r.id`, and the subject, predicate, object of `r` as `r.s`, `r.p`, `r.o`, respectively.<br/>
-Given a triple `t`, we denote the subject, predicate, object of `t` as `t.s`, `t.p`, `t.o`, respectively.<p/>
+Given a triple `t`, we denote the subject, predicate, object of `t` as `t.s`, `t.p`, `t.o`, respectively.<br/>
+RDF 1.1 syntax is the above without the _`tripleOccurrence`_ category.
 
 ## SEMANTICS:
 
@@ -54,6 +56,8 @@ An interpretation `I` is called a _model_ for `g` if there exists <code>A</code>
 
 Simple entailment: `g ⊨ g'` if and only if `models(g) ⊆ models(g')`.
 
+**Note:**<br/>
+RDF 1.1 semantics is the above without the <code>IO</code> binary relation in the interpretation.<br/>
 ( A review of the standard semantics of RDF 1.0: [semantics of RDF.pdf](https://github.com/w3c/rdf-star-wg/files/11849881/semantics.of.RDF.pdf) ).
 
 ## EXAMPLE CASES IN CONCRETE SYNTAX:
