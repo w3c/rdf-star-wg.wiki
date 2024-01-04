@@ -10,7 +10,7 @@ _`subject          ::= iri | BlankNode | tripleOccurrence`_ <br/>
 _`predicate        ::= iri`_ <br/>
 _`object           ::= term`_ <br/>
 _`term             ::= iri | BlankNode | literal | tripleOccurrence`_ <br/>
-_`tripleOccurrence ::= (iri | BlankNode)? tripleTerm`_  <br/>
+_`tripleOccurrence ::= (iri | BlankNode) tripleTerm`_  <br/>
 _`tripleTerm       ::= triple`_
 
 **Note:**<br/>
