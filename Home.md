@@ -4,7 +4,7 @@ Welcome to the RDF-star working group wiki!
 * [[Meeting minutes]]
 * [[RDF terminology]]
 * [[Scribes]]
-* [[Semantics:-Andy's-proposal]]
+* [[Semantics:-Andy's-proposal|Semantics: Andy's proposal]]
 * [[systems and acronyms]]
 * [[Task forces]]
 * [[Text Direction considerations]]
