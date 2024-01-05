@@ -69,13 +69,12 @@ A review of the standard semantics of RDF 1.0: [semantics of RDF.pdf](https://gi
     << :wed-2 | :liz :spouse :richard >>
      :starts 1975 ;
      :ends 1976 .
-    << :wed-2 | :highest-paid-actress-60s :related :richard >> .
     << :wed-2 | :liz a :wife >> .
 
 The above entails:
 
     << :wed-1 :starts 1964 >> .
-    << [] | :highest-paid-actress-60s :related _:x >>
+    << [] | _:x a :wife >>
      :starts 1975 .
 
 ### Shortcuts in concrete syntax:
