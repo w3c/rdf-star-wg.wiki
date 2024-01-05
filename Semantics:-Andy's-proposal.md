@@ -64,16 +64,19 @@ A review of the standard semantics of RDF 1.0: [semantics of RDF.pdf](https://gi
 ## EXAMPLE CASES IN CONCRETE SYNTAX:
 
     << :wed-1 | :liz :spouse :richard >>
-     :start 1964 ;
-     :end 1974 .
+     :starts 1964 ;
+     :ends 1974 .
     << :wed-2 | :liz :spouse :richard >>
-     :start 1975 ;
-     :end 1976 .
+     :starts 1975 ;
+     :ends 1976 .
+    << :wed-2 | :highest-paid-actress-60s :related :richard >> .
+    << :wed-2 | :liz a :wife >> .
 
 The above entails:
 
-    << [] | :liz :spouse _:x >>
-     :start 1964 .
+    << :wed-1 :starts 1964 >> .
+    << [] | :highest-paid-actress-60s :related _:x >>
+     :starts 1975 .
 
 ### Shortcuts in concrete syntax:
 * Triple term shortcut: <code><< :s :p :o >></code>  ➡️ <br/>
