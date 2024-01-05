@@ -10,14 +10,13 @@
     predicate        ::= iri 
     object           ::= term 
     term             ::= iri | BlankNode | literal | tripleOccurrence 
-    tripleOccurrence ::= (iri | BlankNode) tripleTerm  
-    tripleTerm       ::= triple
+    tripleOccurrence ::= (iri | BlankNode) triple  
 
 **Note:**<br/>
 A _term_ is denoted by `r`, a _triple_ by `t`, and a _graph_ by `g`.<br/>
 Given a _tripleOccurrence_ `r`, we denote the identifier of `r` as `r.id`, and the subject, predicate, object of `r` as `r.s`, `r.p`, `r.o`, respectively.<br/>
 Given a _triple_ `t`, we denote the subject, predicate, object of `t` as `t.s`, `t.p`, `t.o`, respectively.<br/>
-RDF 1.1 syntax is the above without the _tripleOccurrence_ and _tripleTerm_ categories.
+RDF 1.1 syntax is the above without the _tripleOccurrence_ category.
 
 ## SEMANTICS:
 
