@@ -27,7 +27,7 @@ An RDF-star simple interpretation `I` is a structure <<code>IR</code>, <code>IP<
 3. A mapping <code>IS</code> from IRIs into <code>IR ⋃ IP</code>, called the _interpretation_ of IRIs.
 4. A partial mapping <code>IL</code> from _literal_ into <code>IR</code>, called the _interpretation_ of literals.</br>
 5. A mapping <code>IEXT</code> from <code>IP</code> into <code>2<sup>IR x IR</sup></code>, called the _extension_ of properties. </br>
-6. A binary relation <code>IO</code> over <code>IR x (IR x IP x IR)</code>, called the _occurrence_ of triple terms.
+6. A binary relation <code>IO</code> over <code>IR x (IR x IP x IR)</code>, called the _occurrence of a triple term_.
 
 <code>A</code> is a mapping from _BlankNode_ to <code>IR</code>.
 
