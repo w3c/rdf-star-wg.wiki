@@ -14,10 +14,10 @@
     tripleTerm       ::= triple
 
 **Note:**<br/>
-Terms are denoted by `r`, triples by `t`, and graphs by `g`.<br/>
-Given a triple occurrence `r`, we denote the identifier of `r` as `r.id`, and the subject, predicate, object of `r` as `r.s`, `r.p`, `r.o`, respectively.<br/>
-Given a triple `t`, we denote the subject, predicate, object of `t` as `t.s`, `t.p`, `t.o`, respectively.<br/>
-RDF 1.1 syntax is the above without the _`tripleOccurrence`_ and _`tripleTerm`_ categories.
+A _term_ is denoted by `r`, a _triple_ by `t`, and a _graph_ by `g`.<br/>
+Given a _tripleOccurrence_ `r`, we denote the identifier of `r` as `r.id`, and the subject, predicate, object of `r` as `r.s`, `r.p`, `r.o`, respectively.<br/>
+Given a _triple_ `t`, we denote the subject, predicate, object of `t` as `t.s`, `t.p`, `t.o`, respectively.<br/>
+RDF 1.1 syntax is the above without the _tripleOccurrence_ and _tripleTerm_ categories.
 
 ## SEMANTICS:
 
