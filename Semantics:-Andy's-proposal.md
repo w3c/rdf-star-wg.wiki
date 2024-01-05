@@ -67,11 +67,13 @@ A review of the standard semantics of RDF 1.0: [semantics of RDF.pdf](https://gi
     << :wed-1 | :liz :spouse :richard >>
      :starts 1964 ;
      :ends 1974 .
-    << :wed-1 | :richard :spouse :liz >> .
+    << :wed-1 | :richard :spouse :liz >> 
+     :location :montreal .
     << :wed-2 | :liz :spouse :richard >>
      :starts 1975 ;
      :ends 1976 .
-    << :wed-2 | :liz a :wife >> .
+    << :wed-2 | :liz a :wife >> 
+     :location :botswana .
 
 The above entails:
 
