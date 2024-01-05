@@ -67,6 +67,7 @@ A review of the standard semantics of RDF 1.0: [semantics of RDF.pdf](https://gi
     << :wed-1 | :liz :spouse :richard >>
      :starts 1964 ;
      :ends 1974 .
+    << :wed-1 | :richard :spouse :liz >> .
     << :wed-2 | :liz :spouse :richard >>
      :starts 1975 ;
      :ends 1976 .
@@ -77,6 +78,23 @@ The above entails:
     << :wed-1 :starts 1964 >> .
     << [] | _:x a :wife >>
      :starts 1975 .
+
+More examples:
+
+    PREFIX: <https://schema.org/>
+    << <#bp23> | <book> :datePublished 2023 >> .
+    << <#bp23> | <book> :publisher <X> >> .
+    <#bp23> a :PublicationEvent ;
+     :location <London> .
+&nbsp;
+
+    :john :believes 
+     << :s1 | << [] | :liz :spouse :richard >> 
+               :starts 1964 >> .
+    :s1 :certified-by :us-census .
+    :paul :believes 
+     << :s2 | << [] | :liz :spouse :richard >> 
+               :starts 1965 >> .
 
 ### Shortcuts in concrete syntax:
 * Triple term shortcut: <code><< :s :p :o >></code>  ➡️ <br/>
