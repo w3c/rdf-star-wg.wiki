@@ -8,6 +8,16 @@ Key concepts / new RDF terms
 
 "What's new?"
 
+### Motivating factors / technical use case
+
+* Unasserted triples, quotation - talking about something that is not asserted (not a triple in the graph)
+
+> annotation (talking about something asserted) and quoting (talking about something _not_ asserted) — see near the end of https://www.w3.org/2023/11/16-rdf-star-minutes.html
+
+* Talking about talking about something that is asserted.
+
+Quotation implies??
+
 ### Motivating example
 
 Based on annotation syntax?
