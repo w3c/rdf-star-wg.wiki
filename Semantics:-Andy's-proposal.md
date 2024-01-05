@@ -69,13 +69,11 @@ A review of the standard semantics of RDF 1.0: [semantics of RDF.pdf](https://gi
     << :wed-2 | :liz :spouse :richard >>
      :start 1975 ;
      :end 1976 .
-    << :wed-1 | :liz :spouse :richard-burton >> .
 
 The above entails:
 
     << [] | :liz :spouse _:x >>
      :start 1964 .
-    :richard owl:same-as :richard-burton .
 
 ### Shortcuts in concrete syntax:
 * Triple term shortcut: <code><< :s :p :o >></code>  ➡️ <br/>
