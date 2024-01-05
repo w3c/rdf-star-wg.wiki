@@ -1,5 +1,5 @@
 # RDF-star semantics: Andy's proposal
-# (DRAFT 2024.01.04) 
+# (DRAFT 2024.01.05) 
 <p>
 
 ## ABSTRACT SYNTAX:
