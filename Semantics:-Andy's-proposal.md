@@ -75,7 +75,7 @@ A review of the standard semantics of RDF 1.0: [semantics of RDF.pdf](https://gi
 
 The above entails:
 
-    << :wed-1 :starts 1964 >> .
+    :wed-1 :starts 1964 .
     << [] | _:x a :wife >>
      :starts 1975 .
 
