@@ -13,7 +13,17 @@ Key concepts / new RDF terms
 Based on annotation syntax?
 Alternative? Assertion and "occurrence" written explicitly
 
+"Unasserted"
+
 ## RDF Data Model
+
+### Terminology
+
+? Occurrence
+? Named Occurrence
+? Occurrence of what?
+
+### RDF 1.2 Concepts changes
 
 ## Semantics
 
@@ -100,14 +110,24 @@ Assumption: The RDF 1.2 features map into SPARQL.
 
 Test: SPARQL syntax "Turtle+variables"
 
-Named occurrrences
+Named occurrences
 
 ### Syntax
 
 New type of patterns?
 New functions? Accessors and creators
 
-Consequences on Property paths
+Consequences on property paths
 
 ### Evaluation
 ?? Simple entailment consequences??
+
+## Items to discuss
+
+Unordered
+
+* Graphs, graph terms, named graphs, graph occurrences.
+* Terminology "Edges"? "occurrences"? "usage"?
+* Do occurrences "infer"?
+* Name sharing (one name, two occurrences) Exactly one? Relationship to merge?
+* type, instance, occurrence
