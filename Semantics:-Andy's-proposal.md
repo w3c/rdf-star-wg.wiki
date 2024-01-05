@@ -10,7 +10,8 @@
     predicate        ::= iri 
     object           ::= term 
     term             ::= iri | BlankNode | literal | tripleOccurrence 
-    tripleOccurrence ::= (iri | BlankNode) triple  
+    tripleOccurrence ::= identifier triple
+    identifier       ::= iri | BlankNode  
 
 **Note:**<br/>
 A _term_ is denoted by `r`, a _triple_ by `t`, and a _graph_ by `g`.<br/>
