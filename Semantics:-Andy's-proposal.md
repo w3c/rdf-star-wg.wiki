@@ -53,7 +53,8 @@ Given `I` and `A`, the function <code>\[I+A\](.)</code> is defined over _terms_,
 
 * <code>\[I+A\](g) = TRUE</code> if and only if <code> ∀ t ∈ g . \[I+A\](t) = TRUE</code>
 
-An interpretation `I` is called a _model_ for `g` if there exists <code>A</code> such that <code>\[I+A\](g) = TRUE</code>.
+An interpretation `I` is called a _model_ of a graph `g` if there exists <code>A</code> such that <code>\[I+A\](g) = TRUE</code>.<br/>
+The set of all models of a graph `g` is called `models(g)`.
 
 Simple entailment: `g ⊨ g'` if and only if `models(g) ⊆ models(g')`.
 
