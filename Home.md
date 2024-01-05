@@ -9,3 +9,4 @@ Welcome to the RDF-star working group wiki!
 * [[Task forces]]
 * [[Text Direction considerations]]
 * [[Text Direction Proposal]]
+* [[Triple‐Edge-subgroup-proposals]]
