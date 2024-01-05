@@ -4,14 +4,14 @@
 
 ## ABSTRACT SYNTAX:
 
-_`graph            ::= (triple)*`_ <br/>
-_`triple           ::= subject predicate object`_ <br/>
-_`subject          ::= iri | BlankNode | tripleOccurrence`_ <br/>
-_`predicate        ::= iri`_ <br/>
-_`object           ::= term`_ <br/>
-_`term             ::= iri | BlankNode | literal | tripleOccurrence`_ <br/>
-_`tripleOccurrence ::= (iri | BlankNode) tripleTerm`_  <br/>
-_`tripleTerm       ::= triple`_
+    graph            ::= (triple)* 
+    triple           ::= subject predicate object 
+    subject          ::= iri | BlankNode | tripleOccurrence 
+    predicate        ::= iri 
+    object           ::= term 
+    term             ::= iri | BlankNode | literal | tripleOccurrence 
+    tripleOccurrence ::= (iri | BlankNode) tripleTerm  
+    tripleTerm       ::= triple
 
 **Note:**<br/>
 Terms are denoted by `r`, triples by `t`, and graphs by `g`.<br/>
