@@ -30,12 +30,56 @@ Key concepts / new RDF terms
 
 Quotation implies??
 
-### Motivating example
+## Motivating example
 
 Based on annotation syntax?
 Alternative? Assertion and "occurrence" written explicitly
 
 "Unasserted"
+
+
+## Terminology
+
+### RDF Triple
+[Triples are defined in RDF 1.1](https://www.w3.org/TR/rdf11-concepts/#section-triples). Furthermore defined here, an RDF triple *denotes* its abstract structure. This is a mathematical or "platonic" *type* (cf. [types and universals](https://plato.stanford.edu/entries/types-tokens/#TypUni)). This is why adding such to a set can only be done once, as it is *the same triple*.
+
+### RDF Triple Occurrence
+An *occurrence* of a triple is a *use* of it (presumably *through* but not *as* [tokens](https://plato.stanford.edu/entries/types-tokens/#Occ)), on the level of the abstract syntax (as in an interpretation of an RDF representation).
+
+This is closely related to the (non-normative) definition of a [reified RDF statement](https://www.w3.org/TR/rdf11-mt/#reification):
+
+> The subject of a reification is intended to refer to a concrete realization of an RDF triple, such as a document in a surface syntax, rather than a triple considered as an abstract object. This supports use cases where properties such as dates of composition or provenance information are applied to the reified triple, which are meaningful only when thought of as referring to a particular instance or token of a triple.
+
+There can be only one such *asserted* occurrence per RDF graph, which is defined as a set of triples. A triple *in* that set is *asserted*.
+
+### LPG Edge
+In [Labelled Property Graphs](https://en.wikipedia.org/wiki/Graph_database#Labeled-property_graph), there can be multiple edges (specifically *arcs*, i.e. directed edges) between nodes, each *labelled* with the *same* "relationship type" (or even with multiple labels on the edge itself). The edge itself can also have other properties, but not relationships. This is different (in many ways) from triples and occurrences thereof. Also, there seems to be no concept of *asserted* in LPGs.
+
+### RDF Named Triple
+A *named triple* is a name associated with a triple. While a triple *itself* denotes an abstract structure, naming it does not denote this "type", but names a a distinct occurrence thereof. The name is an IRI or a bnode. Assigning a name to a triple occurrence does not assert it - it remains *unasserted*.
+
+There can be multiple such occurrences *described* in a graph (i.e. as subjects or objects of triples asserted in that graph).
+
+The name of a triple occurrence *denotes* an RDF *claim* (now further defined).
+
+### RDF Claim
+
+A *claim* is the conceptual *meaning* of a triple, i.e. the conceptual relationship it expresses *if* asserted in a graph, [as defined in RDF 1.1 concepts](https://www.w3.org/TR/rdf11-concepts/#resources-and-statements):
+
+> Asserting an RDF triple says that some relationship, indicated by the predicate, holds between the resources denoted by the subject and object. This statement corresponding to an RDF triple is known as an RDF statement.
+
+The difference between a claim and this *statement* is that the statement is defined as asserted, a claim is defined as the meaning it would denote *if* asserted. A triple may mean different things in different graphs. Unasserted, the claim is "what it would mean" (like a hypothesis).
+
+There is a *restriction* such that a *named* occurrence of a triple cannot name ("be paired with") multiple triple occurrences in the same RDF graph. This is the same kind of restriction that [RDF named graphs](https://www.w3.org/TR/rdf11-concepts/#dfn-named-graph) have, in that:
+
+> Graph names are unique within an RDF dataset.
+
+The claim that is denoted by such a name however, may be *the same* as another claim, under certain entailments. Therefore, two names for two different triples, i.e. two different abstract structures, may denote the same intended meaning, i.e. one claim. They still name two different occurrences, since the triples themselves are different, just as `<clarkkent>` and `<superman>` remain distinct IRIs even if they denote the same resource.
+
+### RDF Fact
+
+Depending on whether you *believe in*, or *accept*, an RDF graph, i.e. a set of triples, it can be interpreted either as meaning a set of statements as *facts* (some of which can be facts about claims), or just as a set of statements as claims (some of which can make claims about claims).
+
 
 ## RDF Data Model
 
@@ -50,12 +94,6 @@ https://lists.w3.org/Archives/Public/public-rdf-star-wg/2024Jan/0000.html
     term             ::= iri | BlankNode | literal | tripleOccurrence 
     tripleOccurrence ::= identifier triple
     identifier       ::= iri | BlankNode  
-
-### Terminology
-
-? Occurrence  
-? Named Occurrence  
-? Occurrence of what?
 
 ### RDF 1.2 Concepts changes
 
