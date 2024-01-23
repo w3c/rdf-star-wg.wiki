@@ -1,6 +1,7 @@
 ## Named occurrences of triples as RDF reification
 
-This syntax is simply a shorthand for RDF reification (or some variation thereof). In other words,
+This syntax is simply a shorthand for RDF reification (or some variation thereof). 
+In other words, any occurrence in the graph of a triple
 
     << :e | :s :p :o >> :p1 :o1 .
 
