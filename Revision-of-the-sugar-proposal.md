@@ -1,6 +1,4 @@
-# Revision of the sugar proposal
-
-### Named occurrences of triples as RDF reification
+## Named occurrences of triples as RDF reification
 
 This syntax is simply a shorthand for RDF reification (or some variation thereof). In other words,
 
