@@ -83,11 +83,11 @@ The above entails:
 
 More examples:
 
-    PREFIX: <https://schema.org/>
-    << <#bp23> | <book> :datePublished 2023 >> .
-    << <#bp23> | <book> :publisher <X> >> .
-    <#bp23> a :PublicationEvent ;
-     :location <London> .
+    << _:bp1-23 | :book1 :datePublished 2023 >> 
+      a :PublicationEvent .
+    << _:bp1-23 | :book1 :publisher :p1 >> 
+      :location :London .
+
 &nbsp;
 
     :john :believes 
