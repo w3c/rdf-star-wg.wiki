@@ -29,7 +29,7 @@ Given a _triple_ `t`, we denote the subject, predicate, object of `t` as `t.s`, 
 RDF 1.1 syntax is the above without the _tripleTerm_ and _tripleOccurrence_ categories.
 
 **Proposed well-formedness condition** <br/>
-A _tripleTerm_ can only appear as an object of a `rdf:nameOf` triple.
+A _tripleTerm_ can only appear as an object of a `rdf:nameOf` triple, which can have only a _tripleTerm_ as object.
 
 ## SEMANTICS:
 
