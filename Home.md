@@ -8,7 +8,7 @@ Welcome to the RDF-star working group wiki!
   * [[Semantics: Andy's proposal]]
   * [[The sugar proposal (by pfps)|https://github.com/w3c/rdf-star-wg/blob/main/docs/sugar-proposal.md]]
   * [[Revision of the sugar-proposal]]
-  * [[RDF-star semantics: option 3]]
+  * [[RDF-star semantics: option 3|RDF‐star-semantics:-option-3]]
 * [[systems and acronyms]]
 * [[Task forces]]
 * [[Text Direction considerations]]
