@@ -57,9 +57,9 @@ Given `I` and `A`, the function <code>\[I+A\](.)</code> is defined over _terms_,
 
 * <code>\[I+A\](t) = TRUE</code> if and only if </br>
 	<code><\[I+A\](t.s),\[I+A\](t.o)> ∈ IEXT([I+A\](t.p))</code> <span style="color:red;">and</span>
-	* <span style="color:red;"><code><\[I+A\](ts\.id), <\[I+A\](ts.s),\[I+A\](ts.p),\[I+A\](ts.o)>> ∈ \[I+A\](rdf:nameOf)</code> <br/>
+	* <span style="color:red;"><code><\[I+A\](ts\.id), ID(<\[I+A\](ts.s),\[I+A\](ts.p),\[I+A\](ts.o)>)> ∈ \[I+A\](rdf:nameOf)</code> <br/>
     if <code>t.s</code> is a _tripleOccurrence_ <code>ts</code></span>
-	* <span style="color:red;"><code><\[I+A\](to\.id), <\[I+A\](to.s),\[I+A\](to.p),\[I+A\](to.o)>> ∈ \[I+A\](rdf:nameOf)</code> <br/> 
+	* <span style="color:red;"><code><\[I+A\](to\.id), ID(<\[I+A\](to.s),\[I+A\](to.p),\[I+A\](to.o)>)> ∈ \[I+A\](rdf:nameOf)</code> <br/> 
 	  if <code>t.o</code> is a _tripleOccurrence_ <code>to</code></span>
     
 * <code>\[I+A\](g) = TRUE</code> if and only if <code> ∀ t ∈ g . \[I+A\](t) = TRUE</code>
