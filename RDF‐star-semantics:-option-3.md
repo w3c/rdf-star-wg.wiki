@@ -6,7 +6,7 @@
   * The red parts introduce the direct semantics of the `tripleOccurrence` macro. <br/>
   * The well-formedness condition guarantees the equivalence of `rdf:nameOf` triples in _option 3_ with the `tripleOccurrence` macro.
 
-(PDF with colors)
+[(PDF with colors)](https://github.com/w3c/rdf-star-wg/files/14312474/RDF-star.semantics-.option.3.nc.pdf)
 
 ## ABSTRACT SYNTAX:
 
@@ -24,9 +24,7 @@
 
 **Note:**<br/>
 A _term_ is denoted by `r`, a _triple_ by `t`, and a _graph_ by `g`.<br/>
-Given a _tripleOccurrence_ `r`, we denote the identifier of `r` as `r.id`, and the subject,
-[RDF-star semantics- option 3 nc.pdf](https://github.com/w3c/rdf-star-wg/files/14312474/RDF-star.semantics-.option.3.nc.pdf)
- predicate, object of `r` as `r.s`, `r.p`, `r.o`, respectively.<br/>
+Given a _tripleOccurrence_ `r`, we denote the identifier of `r` as `r.id`, and the subject, predicate, object of `r` as `r.s`, `r.p`, `r.o`, respectively.<br/>
 Given a _triple_ `t`, we denote the subject, predicate, object of `t` as `t.s`, `t.p`, `t.o`, respectively.<br/>
 RDF 1.1 syntax is the above without the _tripleTerm_ and _tripleOccurrence_ categories.
 
