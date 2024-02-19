@@ -1,12 +1,14 @@
-# RDF-star semantics: option 3 (DRAFT 2024.02.19)
+# RDF-star semantics: option 3 
+# (DRAFT 2024.02.19)
 
 **How to read**
-  * The following without the blue and red parts is RDF 1.1.<br/>
-  * The following without the red parts is _option 3_.<br/>
-  * The red parts introduce the direct semantics of the `tripleOccurrence` macro. <br/>
+  * The following without the <span style="color:blue;">blue</span> and <span style="color:red;">red</span> parts is RDF 1.1.<br/>
+  * The following without the <span style="color:red;">red</span> parts is _option 3_.<br/>
+  * The <span style="color:red;">red</span> parts introduce the direct semantics of the `tripleOccurrence` macro. <br/>
   * The well-formedness condition guarantees the equivalence of `rdf:nameOf` triples in _option 3_ with the `tripleOccurrence` macro.
 
-[PDF with colors](https://github.com/w3c/rdf-star-wg/files/14329731/RDF-star.semantics-.option.3.pdf) - not always up-to-date)
+([PDF with colors](https://github.com/w3c/rdf-star-wg/files/14329731/RDF-star.semantics-.option.3.pdf) - not always up-to-date)
+
 
 ## ABSTRACT SYNTAX:
 
