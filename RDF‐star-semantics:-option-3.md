@@ -23,6 +23,7 @@
     tripleTerm       ::= triple
     tripleOccurrence ::= identifier triple
     identifier       ::= iri | BlankNode  
+    iri              ::= ... | rdf:nameOf | ...
 
 **Note:**<br/>
 A _term_ is denoted by `r`, a _triple_ by `t`, and a _graph_ by `g`.<br/>
