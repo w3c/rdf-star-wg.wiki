@@ -1,4 +1,4 @@
-# RDF-star semantics: option 3 (DRAFT 2024.02.16)
+# RDF-star semantics: option 3 (DRAFT 2024.02.19)
 
 **How to read**
   * The following without the blue and red parts is RDF 1.1.<br/>
