@@ -1,5 +1,4 @@
-# RDF-star semantics: option 3 
-# (DRAFT 2024.02.19)
+# RDF-star semantics: option 3 (DRAFT 2024.02.19)
 
 **How to read**
   * The following without the <span style="color:blue;">blue</span> and <span style="color:red;">red</span> parts is RDF 1.1.<br/>
