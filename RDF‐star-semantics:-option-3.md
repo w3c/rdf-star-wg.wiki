@@ -6,7 +6,7 @@
   * The red parts introduce the direct semantics of the `tripleOccurrence` macro. <br/>
   * The well-formedness condition guarantees the equivalence of `rdf:nameOf` triples in _option 3_ with the `tripleOccurrence` macro.
 
-([PDF with colors](https://github.com/w3c/rdf-star-wg/files/14312474/RDF-star.semantics-.option.3.nc.pdf) - not always up-to-date)
+([PDF with colors](https://github.com/w3c/rdf-star-wg/files/14312474/RDF-star.semantics-.option.3.pdf) - not always up-to-date)
 
 ## ABSTRACT SYNTAX:
 
@@ -33,7 +33,7 @@ A _tripleTerm_ can only appear as an object of a `rdf:nameOf` triple, which can 
 
 ## SEMANTICS:
 
-An RDF-star simple interpretation `I` is a structure <<code>IR</code>, <code>IP</code>, <code>IS</code>, <code>IL</code>, <code>IEXT</code>, <code>IT</code><span style="color:blue;">, <code>ID</code></span>> consisting of:
+An RDF simple interpretation `I` is a structure <<code>IR</code>, <code>IP</code>, <code>IS</code>, <code>IL</code>, <code>IEXT</code>, <code>IT</code><span style="color:blue;">, <code>ID</code></span>> consisting of:
 1. A non-empty set <code>IR</code> of _resources_, called the domain or universe of <code>I</code>.
 2. A set <code>IP</code>, called the set of _properties_ of <code>I</code>.
 3. A mapping <code>IS</code> from IRIs into <code>IR ⋃ IP</code>, called the _interpretation_ of IRIs.
