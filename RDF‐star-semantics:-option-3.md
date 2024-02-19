@@ -28,7 +28,7 @@ Given a _tripleOccurrence_ `r`, we denote the identifier of `r` as `r.id`, and t
 Given a _triple_ `t`, we denote the subject, predicate, object of `t` as `t.s`, `t.p`, `t.o`, respectively.<br/>
 RDF 1.1 syntax is the above without the _tripleTerm_ and _tripleOccurrence_ categories.
 
-**Proposed well-formedness condition** <br/>
+**Proposed _reification well-formedness_ best practice** <br/>
 A _tripleTerm_ can only appear as an object of a `rdf:nameOf` triple, which can have only a _tripleTerm_ as object.
 
 ## SEMANTICS:
