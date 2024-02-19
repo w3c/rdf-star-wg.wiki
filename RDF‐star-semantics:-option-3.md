@@ -6,7 +6,7 @@
   * The red parts introduce the direct semantics of the `tripleOccurrence` macro. <br/>
   * The well-formedness condition guarantees the equivalence of `rdf:nameOf` triples in _option 3_ with the `tripleOccurrence` macro.
 
-([PDF with colors](https://github.com/w3c/rdf-star-wg/files/14312474/RDF-star.semantics-.option.3.pdf) - not always up-to-date)
+[PDF with colors](https://github.com/w3c/rdf-star-wg/files/14329731/RDF-star.semantics-.option.3.pdf) - not always up-to-date)
 
 ## ABSTRACT SYNTAX:
 
