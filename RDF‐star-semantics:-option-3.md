@@ -49,22 +49,21 @@ An RDF simple interpretation `I` is a structure <`IR`, `IP`, `IS`, `IL`, `IEXT`,
 
 Given `I` and `A`, the function `[I+A](.)` is defined over _terms_, _triples_, and _graphs_ as follows.
 
-* `[I+A](r) = IS(r)`    if `r` is a _iri_
-* `[I+A](r) = IL(r)`    if `r` is a _literal_
-* <span style="color:blue;">`[I+A](r) = ID(<[I+A](r.s).[I+A](r.p),[I+A](r.o)>)`    if `r` is a _tripleTerm_ </span>
-* <span style="color:red;">`[I+A](r) = [I+A](r.id)`    if `r` is a _tripleOccurrence_</span>
-* `[I+A](r) = A(r)`     if `r` is a _BlankNode_
+* `[I+A](r) = IS(r)`    &nbsp; if `r` is a _iri_
+* `[I+A](r) = IL(r)`    &nbsp; if `r` is a _literal_
+* <span style="color:blue;">`[I+A](r) = ID(<[I+A](r.s).[I+A](r.p),[I+A](r.o)>)`    &nbsp; if `r` is a _tripleTerm_ </span>
+* <span style="color:red;">`[I+A](r) = [I+A](r.id)`    &nbsp; if `r` is a _tripleOccurrence_</span>
+* `[I+A](r) = A(r)`     &nbsp; if `r` is a _BlankNode_
 
 <p/>
 
-* `[I+A](t) = TRUE` if and only if </br>
-	`<[I+A](t.s),[I+A](t.o)> ∈ IEXT([I+A](t.p))` <span style="color:red;"> and </span>
+* `[I+A](t) = TRUE` &nbsp; if and only if &nbsp; `<[I+A](t.s),[I+A](t.o)> ∈ IEXT([I+A](t.p))` <span style="color:red;"> and </span>
 	* <span style="color:red;">`<[I+A](ts.id), [I+A](ts.t)> ∈ [I+A](rdf:nameOf)` <br/> if `t.s` is a _tripleOccurrence_ `ts`</span>
 	* <span style="color:red;">`<[I+A](to.id), [I+A](to.t)> ∈ [I+A](rdf:nameOf)` <br/> if `t.o` is a _tripleOccurrence_ `to`</span>
   
-* `[I+A](g) = TRUE` if and only if ` ∀ t ∈ g . [I+A](t) = TRUE`
+* `[I+A](g) = TRUE` &nbsp; if and only if &nbsp; ` ∀ t ∈ g . [I+A](t) = TRUE`
 
-An interpretation `I` is called a _model_ of a graph `g` if there exists `A` such that `[I+A](g) = TRUE`.<br/>
+An interpretation `I` is called a _model_ of a graph `g` &nbsp; if and only if &nbsp; there exists `A` such that `[I+A](g) = TRUE`.<br/>
 The set of all models of a graph `g` is called `models(g)`.
 
 Simple entailment: `g ⊨ g'` if and only if `models(g) ⊆ models(g')`.
