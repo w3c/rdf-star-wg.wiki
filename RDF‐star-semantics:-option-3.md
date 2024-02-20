@@ -1,6 +1,6 @@
 # RDF-star semantics: option 3 (DRAFT 2024.02.19)
 
-**How to read**
+##### How to read
   * The following without the <span style="color:blue;">blue</span> and <span style="color:red;">red</span> parts is RDF 1.1.<br/>
   * The following without the <span style="color:red;">red</span> parts is _option 3_.<br/>
   * The <span style="color:red;">red</span> parts introduce the direct semantics of the `tripleOccurrence` macro. <br/>
@@ -23,10 +23,10 @@
     identifier       ::= iri | BlankNode  
     iri              ::= ... | rdf:nameOf | ...
 
-**Note:**<br/>
-A _term_ is denoted by `r`, a _triple_ by `t`, and a _graph_ by `g`.<br/>
-Given a _tripleOccurrence_ `r`, we denote the identifier of `r` as `r.id`, and the subject, predicate, object of `r` as `r.s`, `r.p`, `r.o`, respectively.<br/>
-Given a _triple_ `t`, we denote the subject, predicate, object of `t` as `t.s`, `t.p`, `t.o`, respectively.<br/>
+##### Note:
+A _term_ is denoted by `r`, a _triple_ by `t`, and a _graph_ by `g`.
+Given a _tripleOccurrence_ `r`, we denote the identifier of `r` as `r.id`, and the subject, predicate, object of `r` as `r.s`, `r.p`, `r.o`, respectively.
+Given a _triple_ `t`, we denote the subject, predicate, object of `t` as `t.s`, `t.p`, `t.o`, respectively.
 RDF 1.1 syntax is the above without the _tripleTerm_ and _tripleOccurrence_ categories.
 
 **Proposed _reification well-formedness_ best practice** <br/>
@@ -57,12 +57,12 @@ Given `I` and `A`, the function <code>\[I+A\](.)</code> is defined over _terms_,
 <p/>
 
 * <code>\[I+A\](t) = TRUE</code> if and only if </br>
-	<code><\[I+A\](t.s),\[I+A\](t.o)> ∈ IEXT([I+A\](t.p))</code> <span style="color:red;">and</span>
-	* <span style="color:red;"><code><\[I+A\](ts\.id), ID(<\[I+A\](ts.s),\[I+A\](ts.p),\[I+A\](ts.o)>)> ∈ \[I+A\](rdf:nameOf)</code> <br/>
+	<code><\[I+A\](t.s),\[I+A\](t.o)> ∈ IEXT([I+A\](t.p))</code> <span style="color:red;"> and </span>
+	* <span style="color:red;"><code><\[I+A\](ts\.id), ID(<\[I+A\](ts.s),\[I+A\](ts.p),\[I+A\](ts.o)>)> ∈ \[I+A\](rdf:nameOf)</code>
     if <code>t.s</code> is a _tripleOccurrence_ <code>ts</code></span>
-	* <span style="color:red;"><code><\[I+A\](to\.id), ID(<\[I+A\](to.s),\[I+A\](to.p),\[I+A\](to.o)>)> ∈ \[I+A\](rdf:nameOf)</code> <br/> 
+	* <span style="color:red;"><code><\[I+A\](to\.id), ID(<\[I+A\](to.s),\[I+A\](to.p),\[I+A\](to.o)>)> ∈ \[I+A\](rdf:nameOf)</code>
 	  if <code>t.o</code> is a _tripleOccurrence_ <code>to</code></span>
-    
+  
 * <code>\[I+A\](g) = TRUE</code> if and only if <code> ∀ t ∈ g . \[I+A\](t) = TRUE</code>
 
 An interpretation `I` is called a _model_ of a graph `g` if there exists <code>A</code> such that <code>\[I+A\](g) = TRUE</code>.<br/>
