@@ -63,7 +63,8 @@ Given `I` and `A`, the function `[I+A](.)` is defined over _terms_, _triples_, a
   
 * `[I+A](g) = TRUE` &nbsp; if and only if &nbsp; ` ∀ t ∈ g . [I+A](t) = TRUE`
 
-An interpretation `I` is a _model_ of a graph `g` &nbsp; if and only if &nbsp; `∃ A . [I+A](g) = TRUE`.<br/>
+An interpretation `I` is a _model_ of a graph `g` &nbsp; if and only if &nbsp; `∃ A . [I+A](g) = TRUE`.
+
 The set of all models of a graph `g` is called `models(g)`.
 
 Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models(g')`.
