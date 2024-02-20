@@ -12,12 +12,10 @@
 
     graph            ::= (triple)* 
     triple           ::= subject predicate object 
-    subject          ::= iri | BlankNode | 
-                         tripleTerm | tripleOccurrence 
+    subject          ::= iri | BlankNode | tripleTerm | tripleOccurrence 
     predicate        ::= iri 
     object           ::= term 
-    term             ::= iri | BlankNode | literal | 
-                         tripleTerm | tripleOccurrence 
+    term             ::= iri | BlankNode | literal | tripleTerm | tripleOccurrence 
     tripleTerm       ::= triple
     tripleOccurrence ::= identifier triple
     identifier       ::= iri | BlankNode  
@@ -31,6 +29,8 @@ RDF 1.1 syntax is the above without the _tripleTerm_ and _tripleOccurrence_ cate
 
 #### Proposed _reification well-formedness_ best practice
 A _tripleTerm_ can only appear as an object of a `rdf:nameOf` triple, which can have only a _tripleTerm_ as object.
+
+<div style="page-break-after: always;"></div>
 
 ## SEMANTICS:
 
