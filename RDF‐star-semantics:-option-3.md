@@ -59,8 +59,8 @@ Given `I` and `A`, the function `[I+A](.)` is defined over _terms_, _triples_, a
 
 * `[I+A](t) = TRUE` if and only if </br>
 	`<[I+A](t.s),[I+A](t.o)> ∈ IEXT([I+A](t.p))` <span style="color:red;"> and </span>
-	* <span style="color:red;">`<[I+A](ts.id), [I+A](ts.t)> ∈ [I+A](rdf:nameOf)` if `t.s` is a _tripleOccurrence_ `ts`</span>
-	* <span style="color:red;">`<[I+A](to.id), [I+A](to.t)> ∈ [I+A](rdf:nameOf)` if `t.o` is a _tripleOccurrence_ `to`</span>
+	* <span style="color:red;">`<[I+A](ts.id), [I+A](ts.t)> ∈ [I+A](rdf:nameOf)` <br/> if `t.s` is a _tripleOccurrence_ `ts`</span>
+	* <span style="color:red;">`<[I+A](to.id), [I+A](to.t)> ∈ [I+A](rdf:nameOf)` <br/> if `t.o` is a _tripleOccurrence_ `to`</span>
   
 * `[I+A](g) = TRUE` if and only if ` ∀ t ∈ g . [I+A](t) = TRUE`
 
