@@ -1,10 +1,10 @@
-# RDF-star semantics: option 3 (DRAFT 2024.02.19)
+# RDF-star semantics: option 3 <br/> (DRAFT 2024.02.19)
 
-##### How to read
+#### How to read
   * The following without the <span style="color:blue;">blue</span> and <span style="color:red;">red</span> parts is RDF 1.1.<br/>
   * The following without the <span style="color:red;">red</span> parts is _option 3_.<br/>
-  * The <span style="color:red;">red</span> parts introduce the direct semantics of the `tripleOccurrence` macro. <br/>
-  * The well-formedness condition guarantees the equivalence of `rdf:nameOf` triples in _option 3_ with the `tripleOccurrence` macro.
+  * The <span style="color:red;">red</span> parts introduce the direct semantics of the _tripleOccurrence_ macro. <br/>
+  * The well-formedness condition guarantees the equivalence of `rdf:nameOf` triples in _option 3_ with the _tripleOccurrence_ macro.
 
 ([PDF with colors](https://github.com/w3c/rdf-star-wg/files/14334768/RDF-star.semantics-.option.3.pdf) - not always up-to-date)
 
@@ -23,13 +23,13 @@
     identifier       ::= iri | BlankNode  
     iri              ::= ... | rdf:nameOf | ...
 
-##### Note:
+#### Note:
 A _term_ is denoted by `r`, a _triple_ by `t`, and a _graph_ by `g`.
 Given a _tripleOccurrence_ `r`, we denote the identifier of `r` as `r.id`, and the subject, predicate, object of `r` as `r.s`, `r.p`, `r.o`, respectively.
 Given a _triple_ `t`, we denote the subject, predicate, object of `t` as `t.s`, `t.p`, `t.o`, respectively.
 RDF 1.1 syntax is the above without the _tripleTerm_ and _tripleOccurrence_ categories.
 
-**Proposed _reification well-formedness_ best practice** <br/>
+#### Proposed _reification well-formedness_ best practice
 A _tripleTerm_ can only appear as an object of a `rdf:nameOf` triple, which can have only a _tripleTerm_ as object.
 
 ## SEMANTICS:
