@@ -1,9 +1,9 @@
 # RDF-star semantics: option 3 <br/> (DRAFT 2024.02.20)
 
 #### How to read
-  * The following without the <span style="color:blue;">blue</span> and <span style="color:red;">red</span> parts is RDF 1.1.<br/>
-  * The following without the <span style="color:red;">red</span> parts is _option 3_.<br/>
-  * The <span style="color:red;">red</span> parts introduce the direct semantics of the _tripleOccurrence_ macro. <br/>
+  * The following without the <span style="color:blue;">blue</span> parts (triple terms) and <span style="color:red;">red</span> parts (triple occurrences) is RDF 1.1.<br/>
+  * The following with the <span style="color:blue;">blue</span> parts (triple terms) and without <span style="color:red;">red</span> parts (triple occurrences) is _option 3_.<br/>
+  * The <span style="color:red;">red</span> parts (triple occurrences) introduce the direct semantics of the _tripleOccurrence_ macro. <br/>
   * The well-formedness condition guarantees the equivalence of `rdf:nameOf` triples in _option 3_ with the _tripleOccurrence_ macro.
 
 ([PDF with colors](https://github.com/w3c/rdf-star-wg/files/14334768/RDF-star.semantics-.option.3.pdf) - not always up-to-date)
@@ -23,7 +23,7 @@
 
 #### Note:
 A _term_ is denoted by `r`, a _triple_ by `t`, and a _graph_ by `g`.
-Given a _tripleOccurrence_ `r`, we denote the identifier of `r` as `r.id`, and the subject, predicate, object of `r` as `r.s`, `r.p`, `r.o`, respectively.
+Given a _tripleOccurrence_ `r`, we denote the identifier of `r` as `r.id`, the triple of `r` as `r.t`, and the subject, predicate, object of the triple in `r` as `r.s`, `r.p`, `r.o`, respectively.
 Given a _triple_ `t`, we denote the subject, predicate, object of `t` as `t.s`, `t.p`, `t.o`, respectively.
 RDF 1.1 syntax is the above without the _tripleTerm_ and _tripleOccurrence_ categories.
 
@@ -51,7 +51,7 @@ Given `I` and `A`, the function `[I+A](.)` is defined over _terms_, _triples_, a
 
 * `[I+A](r) = IS(r)`    if `r` is a _iri_
 * `[I+A](r) = IL(r)`    if `r` is a _literal_
-* <span style="color:blue;">`[I+A](r) = ID(<[I+A](t.s).[I+A](t.p),[I+A](t.o)>)`    if `r` is a _tripleTerm_ </span>
+* <span style="color:blue;">`[I+A](r) = ID(<[I+A](r.s).[I+A](r.p),[I+A](r.o)>)`    if `r` is a _tripleTerm_ </span>
 * <span style="color:red;">`[I+A](r) = [I+A](r.id)`    if `r` is a _tripleOccurrence_</span>
 * `[I+A](r) = A(r)`     if `r` is a _BlankNode_
 
@@ -59,8 +59,8 @@ Given `I` and `A`, the function `[I+A](.)` is defined over _terms_, _triples_, a
 
 * `[I+A](t) = TRUE` if and only if </br>
 	`<[I+A](t.s),[I+A](t.o)> ∈ IEXT([I+A](t.p))` <span style="color:red;"> and </span>
-	* <span style="color:red;">`<[I+A](ts.id), ID(<[I+A](ts.s),[I+A](ts.p),[I+A](ts.o)>)> ∈ [I+A](rdf:nameOf)`<br/> if `t.s` is a _tripleOccurrence_ `ts`</span>
-	* <span style="color:red;">`<[I+A](to.id), ID(<[I+A](to.s),[I+A](to.p),[I+A](to.o)>)> ∈ [I+A](rdf:nameOf)`<br/> if `t.o` is a _tripleOccurrence_ `to`</span>
+	* <span style="color:red;">`<[I+A](ts.id), [I+A](ts.t)> ∈ [I+A](rdf:nameOf)` if `t.s` is a _tripleOccurrence_ `ts`</span>
+	* <span style="color:red;">`<[I+A](to.id), [I+A](to.t)> ∈ [I+A](rdf:nameOf)` if `t.o` is a _tripleOccurrence_ `to`</span>
   
 * `[I+A](g) = TRUE` if and only if ` ∀ t ∈ g . [I+A](t) = TRUE`
 
