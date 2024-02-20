@@ -6,7 +6,7 @@
   * The <span style="color:red;">red</span> parts (triple occurrences) introduce the direct semantics of the _tripleOccurrence_ macro. <br/>
   * The well-formedness condition guarantees the equivalence of `rdf:nameOf` triples in _option 3_ with the _tripleOccurrence_ macro.
 
-([PDF with colors](https://github.com/w3c/rdf-star-wg/files/14334768/RDF-star.semantics-.option.3.pdf) - not always up-to-date)
+([PDF with colors](https://github.com/w3c/rdf-star-wg/files/14344064/RDF-star.semantics-.option.3.pdf) - not always up-to-date)
 
 ## ABSTRACT SYNTAX:
 
