@@ -1,4 +1,4 @@
-# RDF-star semantics: option 3 <br/> (DRAFT 2024.02.19)
+# RDF-star semantics: option 3 <br/> (DRAFT 2024.02.20)
 
 #### How to read
   * The following without the <span style="color:blue;">blue</span> and <span style="color:red;">red</span> parts is RDF 1.1.<br/>
@@ -34,38 +34,37 @@ A _tripleTerm_ can only appear as an object of a `rdf:nameOf` triple, which can 
 
 ## SEMANTICS:
 
-An RDF simple interpretation `I` is a structure <<code>IR</code>, <code>IP</code>, <code>IS</code>, <code>IL</code>, <code>IEXT</code>, <code>IT</code><span style="color:blue;">, <code>ID</code></span>> consisting of:
-1. A non-empty set <code>IR</code> of _resources_, called the domain or universe of <code>I</code>.
-2. A set <code>IP</code>, called the set of _properties_ of <code>I</code>.
-3. A mapping <code>IS</code> from IRIs into <code>IR ⋃ IP</code>, called the _interpretation_ of IRIs.
-4. A partial mapping <code>IL</code> from _literal_ into <code>IR</code>, called the _interpretation_ of literals.
-5. A mapping <code>IEXT</code> from <code>IP</code> into <code>2<sup>IR x IR</sup></code>, called the _extension_ of properties.
-6. <span style="color:blue;">A mapping <code>ID</code> from <code>(IR x IP x IR)</code> into <code>IR</code>, called the _description_ of triple terms.</span>
+An RDF simple interpretation `I` is a structure <`IR`, `IP`, `IS`, `IL`, `IEXT`, `IT`<span style="color:blue;">, `ID`</span>> consisting of:
 
-<code>A</code> is a mapping from _BlankNode_ to <code>IR</code>.
+1. A non-empty set `IR` of _resources_, called the domain or universe of `I`.
+2. A set `IP`, called the set of _properties_ of `I`.
+3. A mapping `IS` from IRIs into `IR ⋃ IP`, called the _interpretation_ of IRIs.
+4. A partial mapping `IL` from _literal_ into `IR`, called the _interpretation_ of literals.
+5. A mapping `IEXT` from `IP` into `2<sup>IR x IR</sup>`, called the _extension_ of properties.
+6. <span style="color:blue;">A mapping `ID` from `(IR x IP x IR)` into `IR`, called the _description_ of triple terms.</span>
 
-<p/>
-
-Given `I` and `A`, the function <code>\[I+A\](.)</code> is defined over _terms_, _triples_, and _graphs_ as follows.
-
-* <code>\[I+A\](r) = IS(r)</code>    if `r` is a _iri_
-* <code>\[I+A\](r) = IL(r)</code>    if `r` is a _literal_
-* <span style="color:blue;"><code>\[I+A\](r) = ID(<\[I+A\](t.s).\[I+A\](t.p),\[I+A\](t.o)>)</code>    if `r` is a _tripleTerm_ </span>
-* <span style="color:red;"><code>\[I+A\](r) = \[I+A\](r\.id)</code>    if `r` is a _tripleOccurrence_</span>
-* <code>\[I+A\](r) = A<sub></sub>(r)</code>     if `r` is a _BlankNode_
+`A` is a mapping from _BlankNode_ to `IR`.
 
 <p/>
 
-* <code>\[I+A\](t) = TRUE</code> if and only if </br>
-	<code><\[I+A\](t.s),\[I+A\](t.o)> ∈ IEXT([I+A\](t.p))</code> <span style="color:red;"> and </span>
-	* <span style="color:red;"><code><\[I+A\](ts\.id), ID(<\[I+A\](ts.s),\[I+A\](ts.p),\[I+A\](ts.o)>)> ∈ \[I+A\](rdf:nameOf)</code>
-    if <code>t.s</code> is a _tripleOccurrence_ <code>ts</code></span>
-	* <span style="color:red;"><code><\[I+A\](to\.id), ID(<\[I+A\](to.s),\[I+A\](to.p),\[I+A\](to.o)>)> ∈ \[I+A\](rdf:nameOf)</code>
-	  if <code>t.o</code> is a _tripleOccurrence_ <code>to</code></span>
+Given `I` and `A`, the function `[I+A](.)` is defined over _terms_, _triples_, and _graphs_ as follows.
+
+* `[I+A](r) = IS(r)`    if `r` is a _iri_
+* `[I+A](r) = IL(r)`    if `r` is a _literal_
+* <span style="color:blue;">`[I+A](r) = ID(<[I+A](t.s).[I+A](t.p),[I+A](t.o)>)`    if `r` is a _tripleTerm_ </span>
+* <span style="color:red;">`[I+A](r) = [I+A](r.id)`    if `r` is a _tripleOccurrence_</span>
+* `[I+A](r) = A(r)`     if `r` is a _BlankNode_
+
+<p/>
+
+* `[I+A](t) = TRUE` if and only if </br>
+	`<[I+A](t.s),[I+A](t.o)> ∈ IEXT([I+A](t.p))` <span style="color:red;"> and </span>
+	* <span style="color:red;">`<[I+A](ts.id), ID(<[I+A](ts.s),[I+A](ts.p),[I+A](ts.o)>)> ∈ [I+A](rdf:nameOf)`<br/> if `t.s` is a _tripleOccurrence_ `ts`</span>
+	* <span style="color:red;">`<[I+A](to.id), ID(<[I+A](to.s),[I+A](to.p),[I+A](to.o)>)> ∈ [I+A](rdf:nameOf)`<br/> if `t.o` is a _tripleOccurrence_ `to`</span>
   
-* <code>\[I+A\](g) = TRUE</code> if and only if <code> ∀ t ∈ g . \[I+A\](t) = TRUE</code>
+* `[I+A](g) = TRUE` if and only if ` ∀ t ∈ g . [I+A](t) = TRUE`
 
-An interpretation `I` is called a _model_ of a graph `g` if there exists <code>A</code> such that <code>\[I+A\](g) = TRUE</code>.<br/>
+An interpretation `I` is called a _model_ of a graph `g` if there exists `A` such that `[I+A](g) = TRUE`.<br/>
 The set of all models of a graph `g` is called `models(g)`.
 
 Simple entailment: `g ⊨ g'` if and only if `models(g) ⊆ models(g')`.
