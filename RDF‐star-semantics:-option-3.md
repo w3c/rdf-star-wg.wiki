@@ -60,7 +60,7 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 
 # Best practice for reification, property graph edges, n-ary relations
 
-We introduce a macro for triple occurrences, which, as we will see, captures the use cases for reification, property graph edges, n-ary relations.
+We introduce a macro for _triple occurrences_, which, as we will see, captures the use cases for reification, property graph edges, n-ary relations.
 The syntax is extended as follows.
 
     (...)
@@ -70,7 +70,7 @@ The syntax is extended as follows.
     identifier       ::= iri | BlankNode  
     (...)
 
-The macro for triple occurrences expands in the following way:
+The macro for triple occurrences expands in the following way.
 
 `X1 X2 ( identifier triple ) .` ➡️ `identifier rdf:nameOf triple .` `X1 X2 identifier .` <br/>
 `( identifier triple ) X3 X4 .` ➡️ `identifier rdf:nameOf triple .` `identifier X3 X4 .`   
