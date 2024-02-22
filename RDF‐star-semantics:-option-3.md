@@ -24,8 +24,8 @@ An RDF simple interpretation `I` is a structure <`IR`, `IP`, `IS`, `IL`, `IEXT`,
 2. A set `IP`, called the set of _properties_ of `I`.
 3. A mapping `IS` from IRIs into `IR ⋃ IP`, called the _interpretation_ of IRIs.
 4. A partial mapping `IL` from _literal_ into `IR`, called the _interpretation_ of literals.
-5. A mapping `IEXT` from `IP` into 2<sup>`IR x IR`</sup>, called the _extension_ of properties.
-6. ⏩ <span style="color:blue;">A mapping `ID` from `(IR x IP x IR)` into `IR`, called the _description_ of triple terms.</span> ⏪
+5. A mapping `IEXT` from `IP` into `2`<sup>`IR x IR`</sup>, called the _extension_ of properties.
+6. ⏩ <span style="color:blue;">A mapping `ID` from `IR x IP x IR` into `IR`, called the _description_ of triple terms.</span> ⏪
 
 `A` is a mapping from _BlankNode_ to `IR`.
 
@@ -40,7 +40,7 @@ Given `I` and `A`, the function `[I+A](.)` is defined over _terms_, _triples_, a
 
 <p/>
 
-* `[I+A](t) = TRUE` &nbsp; if and only if &nbsp; `([I+A](t.s), [I+A](t.o)) ∈ IEXT([I+A](t.p))` <span style="color:red;">
+* `[I+A](t) = TRUE` &nbsp; if and only if &nbsp; `<[I+A](t.s), [I+A](t.o)> ∈ IEXT([I+A](t.p))` <span style="color:red;">
   
 * `[I+A](g) = TRUE` &nbsp; if and only if &nbsp; ` ∀ t ∈ g . [I+A](t) = TRUE`
 
