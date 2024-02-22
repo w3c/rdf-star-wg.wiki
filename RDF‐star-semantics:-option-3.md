@@ -1,4 +1,5 @@
-# RDF-star semantics: option 3 (DRAFT 2024.02.22)
+# RDF-star semantics: option 3 
+# (DRAFT 2024.02.22)
 
 ## ABSTRACT SYNTAX
 
@@ -50,7 +51,7 @@ The set of all models of a graph `g` is called `models(g)`.
 Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models(g')`.
 
 #### Notes:
-* RDF 1.1 semantics is the above without the <span style="color:blue;">blue</span> parts (within ⏩<span style="color:blue;">...</span>⏪ marks), involving the _tripleTerm_ category.
+* RDF 1.1 semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks, involving the _tripleTerm_ category.
 
 <p/><p/>
 
@@ -77,9 +78,3 @@ The macro for triple occurrences expands in the following way:
 An RDF graph which does not contain any triple term nor any rdf:nameOf triple but for the ones coming from the expansion of the macro for triple occurrences is called _reification well-formed_.
 
 (...)
-
-
-
-
-
-
