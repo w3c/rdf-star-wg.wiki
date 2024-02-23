@@ -12,7 +12,8 @@
     iri              ::= ... | rdf:nameOf | ...
  
 
-    graph            ::= ( triple | subject rdf:nameOf (identifier triple) | (identifier triple) rdf:nameOf object )*
+    graph            ::= ( triple | subject rdf:nameOf (identifier triple) | 
+                                    (identifier triple) rdf:nameOf object )*
     triple           ::= subject predicate object 
     subject          ::= iri | BlankNode
     predicate        ::= iri 
