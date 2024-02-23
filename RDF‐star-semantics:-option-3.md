@@ -17,6 +17,7 @@
     subject          ::= iri | BlankNode
     predicate        ::= iri 
     object           ::= iri | BlankNode | literal
+    identifier       ::= iri | BlankNode  
     iri              ::= does not include rdf:nameOf
  
 #### Notes:
