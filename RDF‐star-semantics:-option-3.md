@@ -12,12 +12,12 @@
     iri              ::= ... | rdf:nameOf | ...
  
 
-    graph            ::= (triple)* | (subject rdf:nameOf (identifier triple))* | ((identifier triple) rdf:nameOf object)*
+    graph            ::= ( triple | subject rdf:nameOf (identifier triple) | (identifier triple) rdf:nameOf object )*
     triple           ::= subject predicate object 
     subject          ::= iri | BlankNode
     predicate        ::= iri 
     object           ::= iri | BlankNode | literal
-    iri              ::= ... | rdf:nameOf | ...
+    iri              ::= does not include rdf:nameOf
  
 #### Notes:
 * RDF 1.1 syntax is the above without the _tripleTerm_ category.
