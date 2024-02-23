@@ -11,6 +11,7 @@
     tripleTerm       ::= triple
     iri              ::= ... | rdf:nameOf | ...
  
+#### UPFRONT RESTRICTED ABSTRACT SYNTAX
 
     graph            ::= ( triple | subject rdf:nameOf (identifier triple) | 
                                     (identifier triple) rdf:nameOf object )*
@@ -86,5 +87,7 @@ The macro for triple occurrences expands in the following way.
 `( identifier triple ) X3 X4 .` ➡️ `identifier rdf:nameOf triple .` `identifier X3 X4 .`   
 
 An RDF graph which does not contain any triple term nor any rdf:nameOf triple but for the ones coming from the expansion of the macro for triple occurrences is called _reification well-formed_.
+
+Any graph conforming the _upfront restricted abstract syntax_ is always _reification well-formed_.
 
 (...)
