@@ -13,13 +13,13 @@
  
 #### UPFRONT RESTRICTED ABSTRACT SYNTAX
 
-    graph            ::= ( triple | subject rdf:nameOf (identifier triple) | 
-                                    (identifier triple) rdf:nameOf object )*
+    graph            ::= ( triple | subject rdf:nameOf tripleTerm | 
+                                    tripleTerm rdf:nameOf object )*
     triple           ::= subject predicate object 
     subject          ::= iri | BlankNode
     predicate        ::= iri 
     object           ::= iri | BlankNode | literal
-    identifier       ::= iri | BlankNode  
+    tripleTerm       ::= triple
     iri              ::= does not include rdf:nameOf
  
 #### Notes:
