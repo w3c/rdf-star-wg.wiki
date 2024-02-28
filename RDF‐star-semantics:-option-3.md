@@ -1,5 +1,5 @@
 # RDF-star semantics: option 3 
-# (DRAFT 2024.02.22)
+# (DRAFT 2024.02.28)
 
 ## ABSTRACT SYNTAX
 
