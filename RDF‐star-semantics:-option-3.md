@@ -19,7 +19,8 @@
     subject          ::= iri | BlankNode
     predicate        ::= iri 
     object           ::= iri | BlankNode | literal
-    tripleTerm       ::= triple
+    tripleTerm       ::= subject iri2 object
+    iri2             ::= iri without rdf:nameOf
  
 #### Notes:
 * RDF 1.1 syntax is the above without the _tripleTerm_ category.
