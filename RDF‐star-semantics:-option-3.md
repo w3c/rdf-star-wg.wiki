@@ -20,7 +20,6 @@
     predicate        ::= iri 
     object           ::= iri | BlankNode | literal
     tripleTerm       ::= triple
-    iri              ::= does not include rdf:nameOf
  
 #### Notes:
 * RDF 1.1 syntax is the above without the _tripleTerm_ category.
