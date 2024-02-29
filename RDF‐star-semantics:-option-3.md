@@ -88,6 +88,6 @@ The macro for triple occurrences expands in the following way.
 
 An RDF graph which does not contain any triple term nor any rdf:nameOf triple but for the ones coming from the expansion of the macro for triple occurrences is called _reification well-formed_.
 
-Any graph conforming the _upfront restricted abstract syntax_ is always _reification well-formed_.
+Any graph conforming the _upfront restricted abstract syntax_ is always _reification well-formed_ (NOTE: we need a stronger version of the _upfront restricted abstract syntax_ for this to hold).
 
 (...)
