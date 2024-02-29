@@ -9,18 +9,18 @@
     predicate        ::= iri 
     object           ::= iri | BlankNode | literal | tripleTerm
     tripleTerm       ::= triple
-    iri              ::= ... | rdf:nameOf | ...
+    iri              ::= ... | rdf:reifies | ...
  
 #### UPFRONT RESTRICTED ABSTRACT SYNTAX (should be stronger)
 
-    graph            ::= ( triple | subject rdf:nameOf tripleTerm | 
-                                    tripleTerm rdf:nameOf object )*
+    graph            ::= ( triple | subject rdf:reifies tripleTerm | 
+                                    tripleTerm rdf:reifies object )*
     triple           ::= subject predicate object 
     subject          ::= iri | BlankNode
     predicate        ::= iri 
     object           ::= iri | BlankNode | literal
     tripleTerm       ::= triple
-    iri              ::= any iri but rdf:nameOf
+    iri              ::= any iri but rdf:reifies
  
 #### Notes:
 * RDF 1.1 syntax is the above without the _tripleTerm_ category.
@@ -36,7 +36,7 @@ An RDF simple interpretation `I` is a structure <`IR`, `IP`, `IS`, `IL`, `IEXT`,
 3. A mapping `IS` from IRIs into `IR ⋃ IP`, called the _interpretation_ of IRIs.
 4. A partial mapping `IL` from _literal_ into `IR`, called the _interpretation_ of literals.
 5. A mapping `IEXT` from `IP` into `2`<sup>`IR x IR`</sup>, called the _extension_ of properties.
-6. ⏩ <span style="color:blue;">A mapping `ID` from `IR x IP x IR` into `IR`, called the _description_ of triple terms.</span> ⏪
+6. ⏩ <span style="color:blue;">A mapping `RE` from `IR x IP x IR` into `IR`, called the _reification_ of triple terms.</span> ⏪
 
 `A` is a mapping from _BlankNode_ to `IR`.
 
@@ -46,7 +46,7 @@ Given `I` and `A`, the function `[I+A](.)` is defined over _terms_, _triples_, a
 
 * `[I+A](r) = IS(r)`    &nbsp; if `r` is a _iri_
 * `[I+A](r) = IL(r)`    &nbsp; if `r` is a _literal_
-* ⏩ <span style="color:blue;">`[I+A](r) = ID([I+A](r.s), [I+A](r.p), [I+A](r.o))`    &nbsp; if `r` is a _tripleTerm_ </span> ⏪️
+* ⏩ <span style="color:blue;">`[I+A](r) = RE([I+A](r.s), [I+A](r.p), [I+A](r.o))`    &nbsp; if `r` is a _tripleTerm_ </span> ⏪️
 * `[I+A](r) = A(r)`     &nbsp; if `r` is a _BlankNode_
 
 <p/>
@@ -71,22 +71,22 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 
 # Best practice for reification, property graph edges, n-ary relations
 
-We introduce a macro for _triple occurrences_, which, as we will see, captures the use cases for reification, property graph edges, n-ary relations.
+We introduce a macro for _triple reification_, which, as we will see, captures the use cases for reification, property graph edges, n-ary relations.
 The syntax is extended as follows.
 
     (...)
-    subject          ::= iri | BlankNode | tripleTerm | tripleOccurrence 
-    object           ::= iri | BlankNode | literal | tripleTerm | tripleOccurrence 
-    tripleOccurrence ::= identifier triple
-    identifier       ::= iri | BlankNode  
+    subject           ::= iri | BlankNode | tripleTerm | tripleOccurrence 
+    object            ::= iri | BlankNode | literal | tripleTerm | tripleReification 
+    tripleReification ::= identifier triple
+    identifier        ::= iri | BlankNode  
     (...)
 
-The macro for triple occurrences expands in the following way.
+The macro for triple reification expands in the following way.
 
-`X1 X2 ( identifier triple ) .` ➡️ `identifier rdf:nameOf triple .` `X1 X2 identifier .` <br/>
-`( identifier triple ) X3 X4 .` ➡️ `identifier rdf:nameOf triple .` `identifier X3 X4 .`   
+`X1 X2 ( identifier triple ) .` ➡️ `identifier rdf:reifies triple .` `X1 X2 identifier .` <br/>
+`( identifier triple ) X3 X4 .` ➡️ `identifier rdf:reifies triple .` `identifier X3 X4 .`   
 
-An RDF graph which does not contain any triple term nor any rdf:nameOf triple but for the ones coming from the expansion of the macro for triple occurrences is called _reification well-formed_.
+An RDF graph which does not contain any triple term nor any rdf:reifies triple but for the ones coming from the expansion of the macro for triple reification is called _reification well-formed_.
 
 Any graph conforming the _upfront restricted abstract syntax_ is always _reification well-formed_ (NOTE: we need a stronger version of the _upfront restricted abstract syntax_ for this to hold).
 
