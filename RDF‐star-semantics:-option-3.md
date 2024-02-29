@@ -29,7 +29,7 @@
 
 ## SEMANTICS
 
-An RDF simple interpretation `I` is a structure <`IR`, `IP`, `IS`, `IL`, `IEXT` <span style="color:blue;">, `RE`</span>> consisting of:
+An RDF simple interpretation `I` is a structure <`IR`, `IP`, `IS`, `IL`, `IEXT`<span style="color:blue;">, `RE`</span>> consisting of:
 
 1. A non-empty set `IR` of _resources_, called the domain or universe of `I`.
 2. A set `IP`, called the set of _properties_ of `I`.
