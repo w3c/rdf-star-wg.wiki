@@ -75,7 +75,7 @@ We introduce a macro for _triple reification_, which, as we will see, captures t
 The syntax is extended as follows.
 
     (...)
-    subject           ::= iri | BlankNode | tripleTerm | tripleOccurrence 
+    subject           ::= iri | BlankNode | tripleTerm | tripleReification 
     object            ::= iri | BlankNode | literal | tripleTerm | tripleReification 
     tripleReification ::= identifier triple
     identifier        ::= iri | BlankNode  
