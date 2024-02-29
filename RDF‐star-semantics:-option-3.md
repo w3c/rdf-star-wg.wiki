@@ -1,5 +1,5 @@
 # RDF-star semantics: option 3 
-# (DRAFT 2024.02.28)
+# (DRAFT 2024.02.29)
 
 ## ABSTRACT SYNTAX
 
@@ -11,7 +11,7 @@
     tripleTerm       ::= triple
     iri              ::= ... | rdf:nameOf | ...
  
-#### UPFRONT RESTRICTED ABSTRACT SYNTAX
+#### UPFRONT RESTRICTED ABSTRACT SYNTAX (should be stronger)
 
     graph            ::= ( triple | subject rdf:nameOf tripleTerm | 
                                     tripleTerm rdf:nameOf object )*
