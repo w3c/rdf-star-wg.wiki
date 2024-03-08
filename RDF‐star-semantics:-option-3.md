@@ -11,7 +11,7 @@
     tripleTerm       ::= triple
     iri              ::= ... | rdf:reifies | ...
  
-#### UPFRONT RESTRICTED ABSTRACT SYNTAX (should be stronger)
+#### UPFRONT RESTRICTED ABSTRACT SYNTAX (should be stronger) - for the only purpose of defining well-formedness
 
     graph            ::= ( triple | subject rdf:reifies tripleTerm | 
                                     tripleTerm rdf:reifies object )*
