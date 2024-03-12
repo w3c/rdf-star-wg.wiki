@@ -57,11 +57,11 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 ---
 <div style="page-break-after: always;"></div>
 
-# Best practice for reification, property graph edges, n-ary relations
+# Best practices for reification
 
-We introduce a macro for _triple reification_, which, as we will see, captures the use cases for reification, labelled property graph edges, n-ary relations, provenance, annotations, events, modalities, etc.
+We introduce a macro for _triple reification_, which, as we will see, can be used to capture the use cases for reification, namely provenance, annotations, events, modalities, labelled property graph edges, n-ary relations, etc.
 
-The syntax is extended as follows.
+The syntax is extended as follows, in order to include the correct use of the macro.
 
     (...)
     subject           ::= iri | BlankNode | tripleTerm | tripleReification 
@@ -77,8 +77,8 @@ The macro for triple reification expands in the following way.
 
 An RDF graph which does not contain any triple term nor any rdf:reifies triple but for the ones coming from the expansion of the macro for triple reification is called _reification well-formed_. As a consequence, the explicit grammar for _reification well-formed_ RDF graphs is the following.
 
-    graph            ::= ( triple | ( ( (identifier_i rdf:reifies tripleTerm) | ( tripleTerm rdf:reifies identifier_i ) )
-                                      ( (subject predicate identifier_i ) | ( identifier_i predicate object ) ) ) )*
+    graph            ::= ( triple | ( (identifier_i rdf:reifies tripleTerm)
+                                      ( (subject predicate identifier_i ) | ( identifier_i predicate object ) ) )*
     triple           ::= subject predicate object 
     subject          ::= iri | BlankNode
     predicate        ::= iri 
