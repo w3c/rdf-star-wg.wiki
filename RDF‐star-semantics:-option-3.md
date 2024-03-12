@@ -84,7 +84,7 @@ An RDF graph which does not contain any triple term nor any rdf:reifies triple b
     predicate  ::= iri 
     object     ::= iri | BlankNode | literal
     tripleTerm ::= triple
-    identifier := iri | BlankNode  
+    identifier ::= iri | BlankNode  
     iri        ::= any_iri_but_rdf:reifies
 
 (...)
