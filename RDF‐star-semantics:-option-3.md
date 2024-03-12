@@ -2,13 +2,13 @@
 
 ## ABSTRACT SYNTAX
 
-    graph            ::= (triple)* 
-    triple           ::= subject predicate object 
-    subject          ::= iri | BlankNode | tripleTerm
-    predicate        ::= iri 
-    object           ::= iri | BlankNode | literal | tripleTerm
-    tripleTerm       ::= triple
-    iri              ::= ... | rdf:reifies | ...
+    graph      ::= (triple)* 
+    triple     ::= subject predicate object 
+    subject    ::= iri | BlankNode | tripleTerm
+    predicate  ::= iri 
+    object     ::= iri | BlankNode | literal | tripleTerm
+    tripleTerm ::= triple
+    iri        ::= ... | rdf:reifies | ...
 
 #### Notes:
 * RDF 1.1 syntax is the above without the _tripleTerm_ category.
@@ -77,15 +77,15 @@ The macro for triple reification expands in the following way.
 
 An RDF graph which does not contain any triple term nor any rdf:reifies triple but for the ones coming from the expansion of the macro for triple reification is called _reification well-formed_. As a consequence, the explicit grammar for _reification well-formed_ RDF graphs is the following.
 
-    graph            ::= (triple | (identifier_i rdf:reifies tripleTerm
-                                    (subject predicate identifier_i) | (identifier_i predicate object)))*
-    triple           ::= subject predicate object 
-    subject          ::= iri | BlankNode
-    predicate        ::= iri 
-    object           ::= iri | BlankNode | literal
-    tripleTerm       ::= triple
-    identifier       ::= iri | BlankNode  
-    iri              ::= any_iri_but_rdf:reifies
+    graph      ::= (triple | (identifier_i rdf:reifies tripleTerm
+                              (subject predicate identifier_i) | (identifier_i predicate object)))*
+    triple     ::= subject predicate object 
+    subject    ::= iri | BlankNode
+    predicate  ::= iri 
+    object     ::= iri | BlankNode | literal
+    tripleTerm ::= triple
+    identifier := iri | BlankNode  
+    iri        ::= any_iri_but_rdf:reifies
 
 Any graph conforming the _upfront restricted abstract syntax_ is always _reification well-formed_ (NOTE: we need a stronger version of the _upfront restricted abstract syntax_ for this to hold).
 
