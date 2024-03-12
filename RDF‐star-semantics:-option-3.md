@@ -77,8 +77,8 @@ The macro for triple reification expands in the following way.
 
 An RDF graph which does not contain any triple term nor any rdf:reifies triple but for the ones coming from the expansion of the macro for triple reification is called _reification well-formed_. As a consequence, the explicit grammar for _reification well-formed_ RDF graphs is the following.
 
-    graph            ::= ( triple | ( (identifier_i rdf:reifies tripleTerm)
-                                      ( (subject predicate identifier_i ) | ( identifier_i predicate object ) ) )*
+    graph            ::= ( triple | ( identifier_i rdf:reifies tripleTerm
+                                      (subject predicate identifier_i) | (identifier_i predicate object) ) )*
     triple           ::= subject predicate object 
     subject          ::= iri | BlankNode
     predicate        ::= iri 
