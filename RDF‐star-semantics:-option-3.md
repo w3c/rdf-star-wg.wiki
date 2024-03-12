@@ -1,5 +1,4 @@
-# RDF-star semantics: option 3 
-# (DRAFT 2024.02.29)
+# RDF-star semantics (DRAFT 2024.03.12)
 
 ## ABSTRACT SYNTAX
 
@@ -10,18 +9,7 @@
     object           ::= iri | BlankNode | literal | tripleTerm
     tripleTerm       ::= triple
     iri              ::= ... | rdf:reifies | ...
- 
-#### UPFRONT RESTRICTED ABSTRACT SYNTAX (should be stronger) - for the only purpose of defining well-formedness
 
-    graph            ::= ( triple | subject rdf:reifies tripleTerm | 
-                                    tripleTerm rdf:reifies object )*
-    triple           ::= subject predicate object 
-    subject          ::= iri | BlankNode
-    predicate        ::= iri 
-    object           ::= iri | BlankNode | literal
-    tripleTerm       ::= triple
-    iri              ::= any iri but rdf:reifies
- 
 #### Notes:
 * RDF 1.1 syntax is the above without the _tripleTerm_ category.
 * A _term_ is denoted by `r`, a _triple_ by `t`, and a _graph_ by `g`.
@@ -71,7 +59,8 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 
 # Best practice for reification, property graph edges, n-ary relations
 
-We introduce a macro for _triple reification_, which, as we will see, captures the use cases for reification, property graph edges, n-ary relations.
+We introduce a macro for _triple reification_, which, as we will see, captures the use cases for reification, labelled property graph edges, n-ary relations, provenance, annotations, events, modalities, etc.
+
 The syntax is extended as follows.
 
     (...)
@@ -86,7 +75,17 @@ The macro for triple reification expands in the following way.
 `X1 X2 ( identifier triple ) .` ➡️ `identifier rdf:reifies triple .` `X1 X2 identifier .` <br/>
 `( identifier triple ) X3 X4 .` ➡️ `identifier rdf:reifies triple .` `identifier X3 X4 .`   
 
-An RDF graph which does not contain any triple term nor any rdf:reifies triple but for the ones coming from the expansion of the macro for triple reification is called _reification well-formed_.
+An RDF graph which does not contain any triple term nor any rdf:reifies triple but for the ones coming from the expansion of the macro for triple reification is called _reification well-formed_. As a consequence, the explicit grammar for _reification well-formed_ RDF graphs is the following.
+
+    graph            ::= ( triple | ( ( (identifier_i rdf:reifies tripleTerm) | ( tripleTerm rdf:reifies identifier_i ) )
+                                      ( (subject predicate identifier_i ) | ( identifier_i predicate object ) ) ) )*
+    triple           ::= subject predicate object 
+    subject          ::= iri | BlankNode
+    predicate        ::= iri 
+    object           ::= iri | BlankNode | literal
+    tripleTerm       ::= triple
+    identifier       ::= iri | BlankNode  
+    iri              ::= any_iri_but_rdf:reifies
 
 Any graph conforming the _upfront restricted abstract syntax_ is always _reification well-formed_ (NOTE: we need a stronger version of the _upfront restricted abstract syntax_ for this to hold).
 
