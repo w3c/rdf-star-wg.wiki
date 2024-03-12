@@ -87,6 +87,4 @@ An RDF graph which does not contain any triple term nor any rdf:reifies triple b
     identifier := iri | BlankNode  
     iri        ::= any_iri_but_rdf:reifies
 
-Any graph conforming the _upfront restricted abstract syntax_ is always _reification well-formed_ (NOTE: we need a stronger version of the _upfront restricted abstract syntax_ for this to hold).
-
 (...)
