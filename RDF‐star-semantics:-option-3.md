@@ -57,7 +57,7 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 ---
 <div style="page-break-after: always;"></div>
 
-# Best practices for reification
+# Best practices for reification (and well-formedness)
 
 We introduce a macro for _triple reification_, which, as we will see, can be used to capture the use cases for reification, namely provenance, annotations, events, modalities, labelled property graph edges, n-ary relations, etc.
 
