@@ -87,7 +87,6 @@ An RDF graph which does not contain any triple term nor any rdf:reifies triple b
     identifier ::= iri | BlankNode  
     iri        ::= any_iri_but_rdf:reifies
 
-#### Note:
-* Syntactic categories adorned with equal subscripts in the grammar above enforce a non-context-free equality condition on the respective tokens.
+**Note:** Syntactic categories adorned with equal subscripts in the grammar above enforce a non-context-free equality condition on the respective tokens.
 
 (...)
