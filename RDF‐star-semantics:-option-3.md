@@ -75,18 +75,16 @@ The macro for triple reification expands in the following way.
 `X1 X2 ( identifier triple ) .` ➡️ `identifier rdf:reifies triple .` `X1 X2 identifier .` <br/>
 `( identifier triple ) X3 X4 .` ➡️ `identifier rdf:reifies triple .` `identifier X3 X4 .`   
 
-An RDF graph which contains no triple terms nor rdf:reifies triples, with the exception of triple terms and rdf:reifies triples consistent with the expansion of occurrences of the macro for triple reification is called _reification well-formed_. To be more precise, the explicit grammar for checking the _reification well-formedness_ of RDF graphs is the following.
+Informally, a RDF graph which contains no triple terms nor rdf:reifies triples, with the exception of triple terms and rdf:reifies triples consistent with the expansion of occurrences of the macro for triple reification is called _reification well-formed_. To be more precise, the explicit grammar for checking the _reification well-formedness_ of RDF graphs is the following.
 
-    graph      ::= (triple | (identifier_i rdf:reifies tripleTerm
-                              ((subject predicate identifier_i) | (identifier_i predicate object))))*
+    graph      ::= ( triple | identifier rdf:reifies tripleTerm )*
     triple     ::= subject predicate object 
     subject    ::= iri | BlankNode
-    predicate  ::= iri 
+    predicate  ::= iri_but_rdf:reifies 
     object     ::= iri | BlankNode | literal
     tripleTerm ::= triple
     identifier ::= iri | BlankNode  
-    iri        ::= any_iri_but_rdf:reifies
 
-**Note:** Syntactic categories adorned with equal subscripts in the grammar above enforce a non-context-free equality condition on the respective tokens.
+**Note:** .
 
 (...)
