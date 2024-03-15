@@ -85,6 +85,4 @@ Informally, a RDF graph which contains no triple terms nor rdf:reifies triples, 
     tripleTerm ::= triple
     identifier ::= iri | BlankNode  
 
-**Note:** .
-
 (...)
