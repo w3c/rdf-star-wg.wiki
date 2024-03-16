@@ -1,4 +1,4 @@
-# RDF-star semantics (DRAFT 2024.03.13)
+# RDF-star semantics (DRAFT 2024.03.15)
 
 ## ABSTRACT SYNTAX
 
