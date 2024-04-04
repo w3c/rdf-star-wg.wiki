@@ -67,22 +67,22 @@ The syntax is extended as follows, in order to include the correct use of the ma
     subject           ::= iri | BlankNode | tripleTerm | tripleReification 
     object            ::= iri | BlankNode | literal | tripleTerm | tripleReification 
     tripleReification ::= identifier triple
-    identifier        ::= iri | BlankNode  
+    reifier           ::= iri | BlankNode  
     (...)
 
 The macro for triple reification expands in the following way.
 
-`X1 X2 ( identifier triple ) .` ➡️ `identifier rdf:reifies triple .` `X1 X2 identifier .` <br/>
-`( identifier triple ) X3 X4 .` ➡️ `identifier rdf:reifies triple .` `identifier X3 X4 .`   
+`X1 X2 ( reifier triple ) .` ➡️ `reifier rdf:reifies triple .` `X1 X2 reifier .` <br/>
+`( reifier triple ) X3 X4 .` ➡️ `reifier rdf:reifies triple .` `reifier X3 X4 .`   
 
 A RDF graph which contains no triple terms nor rdf:reifies triples, with the exception of triple terms and rdf:reifies triples consistent with the expansion of occurrences of the macro for triple reification, is called _reification well-formed_. To be more precise, the explicit grammar for checking the _reification well-formedness_ of RDF graphs is the following.
 
-    graph      ::= ( triple | identifier rdf:reifies tripleTerm )*
+    graph      ::= ( triple | reifier rdf:reifies tripleTerm )*
     triple     ::= subject predicate object 
     subject    ::= iri | BlankNode
     predicate  ::= iri_but_rdf:reifies 
     object     ::= iri | BlankNode | literal
     tripleTerm ::= triple
-    identifier ::= iri | BlankNode  
+    reifier ::= iri | BlankNode  
 
 (...)
