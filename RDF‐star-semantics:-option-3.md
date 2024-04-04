@@ -1,4 +1,4 @@
-# RDF-star semantics (DRAFT 2024.03.15)
+# RDF-star semantics (DRAFT 2024.04.04)
 
 ## ABSTRACT SYNTAX
 
@@ -83,6 +83,6 @@ A RDF graph which contains no triple terms nor rdf:reifies triples, with the exc
     predicate  ::= iri_but_rdf:reifies 
     object     ::= iri | BlankNode | literal
     tripleTerm ::= triple
-    reifier ::= iri | BlankNode  
+    reifier    ::= iri | BlankNode  
 
 (...)
