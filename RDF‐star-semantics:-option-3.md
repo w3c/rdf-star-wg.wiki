@@ -1,4 +1,4 @@
-# RDF-star semantics (DRAFT 2024.04.26)
+# RDF-star semantics (DRAFT 2024.04.04)
 
 ## ABSTRACT SYNTAX
 
@@ -24,7 +24,7 @@ An RDF simple interpretation `I` is a structure <`IR`, `IP`, `IS`, `IL`, `IEXT`<
 3. A mapping `IS` from IRIs into `IR ⋃ IP`, called the _interpretation_ of IRIs.
 4. A partial mapping `IL` from _literal_ into `IR`, called the _interpretation_ of literals.
 5. A mapping `IEXT` from `IP` into `2`<sup>`IR x IR`</sup>, called the _extension_ of properties.
-6. ⏩ <span style="color:blue;">A a partial bijection `RE` from `IR x IP x IR` into `IR`, called the _reification_ of triple terms.</span> ⏪
+6. ⏩ <span style="color:blue;">A mapping `RE` from `IR x IP x IR` into `IR`, called the _reification_ of triple terms.</span> ⏪
 
 `A` is a mapping from _BlankNode_ to `IR`.
 
