@@ -45,7 +45,7 @@ Given `I` and `A`, the function `[I+A](.)` is defined over _terms_, _triples_, a
 
 An interpretation `I` is a _model_ of a graph `g` &nbsp; if and only if <br/>
 &nbsp; `∃ A . [I+A](g) = TRUE` and<br/>
-&nbsp; ⏩ <span style="color:blue;">`∀ x,y1,y2 . (x,y1) ∈ IEXT(IS(rdf:edge)) ⋀ (x,y1) ∈ IEXT(IS(rdf:edge)) → y1=y2`</span> ⏪️
+&nbsp; ⏩ <span style="color:blue;">`∀ x,y1,y2 . (x,y1) ∈ IEXT(IS(rdf:edge)) ⋀ (x,y2) ∈ IEXT(IS(rdf:edge)) → y1=y2`</span> ⏪️
  
 The set of all models of a graph `g` is called `models(g)`.
 
