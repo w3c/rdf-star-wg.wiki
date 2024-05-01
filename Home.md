@@ -4,7 +4,10 @@ Welcome to the RDF-star working group wiki!
 * [[Meeting minutes]]
 * [[RDF terminology]]
 * [[Scribes]]
-* [[RDF-star profile "transparent"]]
+* Profiles:
+  * [[RDF-star profile "transparent"]]
+  * [[RDF-star profile "functional opaque"]]
+* Old semantics documents:
   * [[Old document: RDF‐star semantics: option 3|RDF‐star-semantics:-option-3]]
   * [[Old document: Triple‐Edge subgroup proposals|Triple‐Edge subgroup proposals]]
   * [[Old document: The sugar proposal (by pfps)|https://github.com/w3c/rdf-star-wg/blob/main/docs/sugar-proposal.md]]
