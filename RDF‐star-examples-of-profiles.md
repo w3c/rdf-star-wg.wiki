@@ -1,5 +1,7 @@
 # RDF-star examples of profiles
 
+In a concrete syntax (Turtle, in this document) there is the need to specify whether a reifier is in the _transparent profile_ or in the _functional opaque profile_. Here, we use a single bar `|` to denote a reifier in the transparent profile, and a double bar `||` to denote a reifier in the functional opaque profile.
+
 ### Example of functional opaque profile to encode a Neo4j LPG
 
     fraud:transfer rdfs:domain fraud:sender .
