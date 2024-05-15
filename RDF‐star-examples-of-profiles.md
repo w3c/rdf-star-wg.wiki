@@ -31,11 +31,11 @@ In a concrete syntax (Turtle, in this document) there is the need to specify whe
     _:x owl:sameAs _:y .
     _:x owl:sameAs :richard .
     << _:t2 || :liz :married _:x >> a :TripleToken.
-    _:t2 :in-graph http://example.com/weddings ; :stored-by :mary ; 
+    _:t2 :in-graph http://example.com/weddings ; :stored-by :mary .
     _:t2 :on-date "2020-03-12Z"^^xsd:date .
     _:t2 rdfs:seeAlso https://lasvegasnevada.gov:t1 .
     << _:t3 || :liz :married _:y >> a :TripleToken.
-    _:t3 :in-graph http://example.com/weddings ; :stored-by :paul ; 
+    _:t3 :in-graph http://example.com/weddings ; :stored-by :paul .
     _:t3 :on-date "2020-03-13Z"^^xsd:date .
 
 
@@ -54,7 +54,7 @@ In a concrete syntax (Turtle, in this document) there is the need to specify whe
 
 ### Example of non-functional transparent profile
     << _:w3 | :bill-clinton :related-to :hillary-rodham >> :starts 1975 .
-    << _:w3 | :42nd-potus :husband :1st-female-NY-senator >> :starts 1975
+    << _:w3 | :42nd-potus :husband :1st-female-NY-senator >> :starts 1975 .
     
 
 ### Example of mixed functional opaque and non-functional transparent profiles
