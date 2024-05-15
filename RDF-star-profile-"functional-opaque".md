@@ -1,11 +1,11 @@
-# RDF-star profile "functional opaque" (DRAFT 2024.05.01)
+# RDF-star profile "functional opaque" (DRAFT 2024.05.15)
 
 ## ABSTRACT SYNTAX
 
-    graph            ::= ( triple | reifier rdf:edge opaqueTripleTerm )*
+    graph            ::= ( triple | reifier rdf:annotationOf opaqueTripleTerm )*
     triple           ::= subject predicate object 
     subject          ::= iri | BlankNode
-    predicate        ::= iri_but_rdf:edge 
+    predicate        ::= iri_but_rdf:annotationOf 
     object           ::= iri | BlankNode | literal
     reifier          ::= iri | BlankNode  
     opaqueTripleTerm ::= triple
@@ -45,12 +45,12 @@ Given `I` and `A`, the function `[I+A](.)` is defined over _terms_, _triples_, a
 
 An interpretation `I` is a _model_ of a graph `g` &nbsp; if and only if <br/>
 &nbsp; `∃ A . [I+A](g) = TRUE` and<br/>
-&nbsp; ⏩ <span style="color:blue;">`∀ x,y1,y2 . (x,y1) ∈ IEXT(IS(rdf:edge)) ⋀ (x,y2) ∈ IEXT(IS(rdf:edge)) → y1=y2`</span> ⏪️
+&nbsp; ⏩ <span style="color:blue;">`∀ x,y1,y2 . (x,y1) ∈ IEXT(IS(rdf:annotationOf)) ⋀ (x,y2) ∈ IEXT(IS(rdf:annotationOf)) → y1=y2`</span> ⏪️
  
 The set of all models of a graph `g` is called `models(g)`.
 
 Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models(g')`.
 
 #### Notes:
-* RDF 1.1 semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks, involving the _opaqueTripleTerm_ category, and the functionality of _rdf:edge_.
+* RDF 1.1 semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks, involving the _opaqueTripleTerm_ category, and the functionality of _rdf:annotationOf.
 
