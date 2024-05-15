@@ -52,5 +52,5 @@ The set of all models of a graph `g` is called `models(g)`.
 Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models(g')`.
 
 #### Notes:
-* RDF 1.1 semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks, involving the _opaqueTripleTerm_ category, and the functionality of _rdf:annotationOf.
+* RDF 1.1 semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks, involving the _opaqueTripleTerm_ category, and the functionality of _rdf:annotationOf_.
 
