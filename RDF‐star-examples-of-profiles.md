@@ -23,6 +23,7 @@ In a concrete syntax (Turtle, in this document) there is the need to specify whe
     << _:w1 | :liz :married _:h >> a :marriage ; :starts 1964.
     << _:w2 | :liz :married _:h >> a :marriage ; :starts 1975.
     _:h owl:sameAs :richard .
+    << _:w1 | :liz :married :richard >> a :marriage ; :starts 1964.
     << _:w1 | :richard :married :liz >> a :marriage ; :ends 1974 .
 
 
