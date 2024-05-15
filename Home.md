@@ -7,6 +7,7 @@ Welcome to the RDF-star working group wiki!
 * Profiles:
   * [[RDF-star profile "transparent"]]
   * [[RDF-star profile "functional opaque"]]
+  * [[RDF‐star examples of profiles]]
 * Old semantics documents:
   * [[Old document: RDF‐star semantics: option 3|RDF‐star-semantics:-option-3]]
   * [[Old document: Triple‐Edge subgroup proposals|Triple‐Edge subgroup proposals]]
