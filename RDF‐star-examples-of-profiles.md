@@ -41,13 +41,13 @@ In a concrete syntax (Turtle, in this document) there is the need to specify whe
 
 ### Example of non-functional transparent profile for data integration
     # graph 1
-    << _:w1 | :liz :married _:h >> a :marriage ; :starts 1964.
-    << _:w2 | :liz :married _:h >> a :marriage ; :starts 1975.
+    << :w1 | :liz :married _:h >> a :marriage ; :starts 1964.
+    << :w2 | :liz :married _:h >> a :marriage ; :starts 1975.
     _:h owl:sameAs :richard .
-    << _:w1 | :richard :married :liz >> a :marriage ; :ends 1974 .
+    << :w1 | :richard :married :liz >> a :marriage ; :ends 1974 .
     # graph 2
-    << _:w2 | :richard :married-in :las-vegas >> :best-man :jim-benton .
-    << _:w2 | :liz :married-on 1975 >> :location :las-vegas .
+    << :w2 | :richard :married-in :las-vegas >> :best-man :jim-benton .
+    << :w2 | :liz :married-on 1975 >> :location :las-vegas .
     :w2 :groom :richard .
     :w2 :bride :liz .
 
