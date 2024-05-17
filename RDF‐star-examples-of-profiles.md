@@ -2,7 +2,7 @@
 
 In a concrete syntax (Turtle, in this document) there is the need to specify whether a reifier is in the _transparent profile_ or in the _functional opaque profile_. Here, we write a triple term within quotes to specify a reifier in the functional opaque profile, and a triple term without quotes to denote a reifier in the transparent profile.
 
-### Example of functional opaque profile to encode a Neo4j LPG
+### 1. Example of functional opaque profile to encode a Neo4j LPG
 ```turtle
 PREFIX schema: <https://schema.org/>
 PREFIX fraud: <http://example.org/ns/fraud/>
@@ -31,7 +31,7 @@ fraud:owner rdfs:domain fraud:Account ; rdfs:range schema:Person .
     fraud:isBlocked true .
 ```
 
-### Example of transparent profile
+### 2. Example of transparent profile
 ```turtle
 << _:w1 | :liz :married _:h >> a :Marriage ; :starts 1964 .
 << _:w2 | :liz :married _:h >> a :Marriage ; :starts 1975 .
@@ -42,7 +42,7 @@ _:h owl:sameAs :richard .
 << _:w1 | :richard :married :liz >> a :Marriage ; :ends 1974 .
 ```
 
-### Example of functional opaque profile
+### 3. Example of functional opaque profile
 ```turtle
 _:x owl:sameAs _:y , :richard .
 
@@ -58,7 +58,7 @@ _:x owl:sameAs _:y , :richard .
     :on-date "2020-03-13Z"^^xsd:date .
 ```
 
-### Example of transparent profile for data integration
+### 4. Example of transparent profile for data integration
 ```turtle
 # graph 1
 << :w1 | :liz :married _:h >> a :Marriage ; :starts 1964.
@@ -73,13 +73,13 @@ _:h owl:sameAs :richard .
 :w2 :bride :liz .
 ```
 
-### Example of transparent profile
+### 5. Example of transparent profile
 ```turtle
 << _:w3 | :bill-clinton :related-to :hillary-rodham >> :starts 1975 .
 << _:w3 | :42nd-potus :husband :1st-female-NY-senator >> :starts 1975 .
 ```
 
-### Example of mixed functional opaque and transparent profiles
+### 6. Example of mixed functional opaque and transparent profiles
 ```turtle
 PREFIX lvn: <https://lasvegasnevada.gov/resource/>
 
@@ -102,7 +102,7 @@ lvn:c2 :printed-on "2021-03-12Z"^^xsd:date .
 lvn:c3 :printed-on "2021-03-12Z"^^xsd:date .
 ```
 
-### Examples of transparent profile for statements about statements
+### 7. Examples of transparent profile for statements about statements
 ```turtle
 << _:s1 | :paul :loves :mary >> a :Fact ; :uttered-by :john .
 << _:s2 | :paul :loves :mary >> a :Fact ; :confuted-by :paul .
