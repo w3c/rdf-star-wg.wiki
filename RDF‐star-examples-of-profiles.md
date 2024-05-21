@@ -2,7 +2,7 @@
 
 In a concrete syntax (Turtle, in this document) there is the need to specify whether a reifier is in the _transparent profile_ or in the _functional opaque profile_. Here, we write a triple term within quotes to specify a reifier in the functional opaque profile, and a triple term without quotes to denote a reifier in the transparent profile.
 
-### 1. Example of functional opaque profile (to encode a Neo4j LPG)
+### 1. Example of functional opaque profile (encoding and extending a Neo4j LPG)
 ```turtle
 PREFIX schema: <https://schema.org/>
 PREFIX fraud: <http://example.org/ns/fraud/>
