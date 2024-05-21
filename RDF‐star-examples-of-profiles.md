@@ -46,13 +46,13 @@ _:h owl:sameAs :richard .
 ```turtle
 _:x owl:sameAs _:y , :richard .
 
-<< _:t2 | ':liz :married _:x' >> a rdf:TripleToken ;
+<< _:t1 | ':liz :married _:x' >> a rdf:TripleToken ;
     :in-graph <http://example.com/weddings> ;
     :stored-by :mary ;
     :on-date "2020-03-12Z"^^xsd:date ;
     rdfs:seeAlso <https://lasvegasnevada.gov/resource/t1> .
 
-<< _:t3 | ':liz :married _:y' >> a rdf:TripleToken ;
+<< _:t2 | ':liz :married _:y' >> a rdf:TripleToken ;
     :in-graph <http://example.com/weddings> ;
     :stored-by :paul ;
     :on-date "2020-03-13Z"^^xsd:date .
@@ -62,18 +62,18 @@ _:x owl:sameAs _:y , :richard .
 ```turtle
 _:x owl:sameAs _:y , :richard .
 
-<< _:t2 | :liz :married _:x >>
+<< _:t1 | :liz :married _:x >>
     :in-graph <http://example.com/weddings> ;
     :stored-by :mary ;
     :on-date "2020-03-12Z"^^xsd:date ;
     rdfs:seeAlso <https://lasvegasnevada.gov/resource/t1> .
 
-<< _:t3 | :liz :married _:y >>
+<< _:t2 | :liz :married _:y >>
     :in-graph <http://example.com/weddings> ;
     :stored-by :paul ;
     :on-date "2020-03-13Z"^^xsd:date .
 
-⊨ << _:t2 | :liz :married :richard >> :stored-by :mary ; :stored-by :paul .
+⊨ << _:t3 | :liz :married :richard >> :stored-by :mary ; :stored-by :paul .
 ```
 
 ### 4. Example of transparent profile (for data integration)
