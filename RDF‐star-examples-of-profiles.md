@@ -1,4 +1,4 @@
-# RDF-star examples of profiles
+# RDF-star examples of profiles   [text](url)
 
 In a concrete syntax (Turtle, in this document) there is the need to specify whether a reifier is in the _transparent profile_ or in the _functional opaque profile_. Here, we write a triple term within quotes to specify a reifier in the functional opaque profile, and a triple term without quotes to denote a reifier in the transparent profile.
 
