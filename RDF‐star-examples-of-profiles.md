@@ -73,7 +73,7 @@ _:x owl:sameAs _:y , :richard .
     :stored-by :paul ;
     :on-date "2020-03-13Z"^^xsd:date .
 
-⊨ << _:t3 | :liz :married :richard >> :stored-by :mary ; :stored-by :paul .
+⊨ << _:t1 | :liz :married :richard >> :stored-by :mary ; :stored-by :paul .
 ```
 
 ### 4. Example of transparent profile (for data integration)
