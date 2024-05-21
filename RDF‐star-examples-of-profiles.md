@@ -46,16 +46,34 @@ _:h owl:sameAs :richard .
 ```turtle
 _:x owl:sameAs _:y , :richard .
 
-<< _:t2 | ':liz :married _:x' >> a :TripleToken ;
+<< _:t2 | ':liz :married _:x' >> a rdf:TripleToken ;
     :in-graph <http://example.com/weddings> ;
     :stored-by :mary ;
     :on-date "2020-03-12Z"^^xsd:date ;
     rdfs:seeAlso <https://lasvegasnevada.gov/resource/t1> .
 
-<< _:t3 | ':liz :married _:y' >> a :TripleToken ;
+<< _:t3 | ':liz :married _:y' >> a rdf:TripleToken ;
     :in-graph <http://example.com/weddings> ;
     :stored-by :paul ;
     :on-date "2020-03-13Z"^^xsd:date .
+```
+
+### 3.1. Why example 3 needs the functional opaque profile?
+```turtle
+_:x owl:sameAs _:y , :richard .
+
+<< _:t2 | :liz :married _:x >>
+    :in-graph <http://example.com/weddings> ;
+    :stored-by :mary ;
+    :on-date "2020-03-12Z"^^xsd:date ;
+    rdfs:seeAlso <https://lasvegasnevada.gov/resource/t1> .
+
+<< _:t3 | :liz :married _:y >>
+    :in-graph <http://example.com/weddings> ;
+    :stored-by :paul ;
+    :on-date "2020-03-13Z"^^xsd:date .
+
+⊨ << _:t2 | :liz :married _:x >> :stored-by :paul .
 ```
 
 ### 4. Example of transparent profile (for data integration)
