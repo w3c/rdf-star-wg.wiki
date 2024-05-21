@@ -2,7 +2,7 @@
 
 In a concrete syntax (Turtle, in this document) there is the need to specify whether a reifier is in the _transparent profile_ or in the _functional opaque profile_. Here, we write a triple term within quotes to specify a reifier in the functional opaque profile, and a triple term without quotes to denote a reifier in the transparent profile.
 
-### 1. Example of functional opaque profile to encode a Neo4j LPG
+### 1. Example of functional opaque profile (to encode a Neo4j LPG)
 ```turtle
 PREFIX schema: <https://schema.org/>
 PREFIX fraud: <http://example.org/ns/fraud/>
@@ -58,7 +58,7 @@ _:x owl:sameAs _:y , :richard .
     :on-date "2020-03-13Z"^^xsd:date .
 ```
 
-### 4. Example of transparent profile for data integration
+### 4. Example of transparent profile (for data integration)
 ```turtle
 # graph 1
 << :w1 | :liz :married _:h >> a :Marriage ; :starts 1964.
@@ -102,7 +102,7 @@ lvn:c2 :printed-on "2021-03-12Z"^^xsd:date .
 lvn:c3 :printed-on "2021-03-12Z"^^xsd:date .
 ```
 
-### 7. Examples of transparent profile for statements about statements
+### 7. Examples of transparent profile (for statements about statements)
 ```turtle
 << _:s1 | :paul :loves :mary >> a :Fact ; :uttered-by :john .
 << _:s2 | :paul :loves :mary >> a :Fact ; :confuted-by :paul .
