@@ -149,7 +149,7 @@ b. Bob publishes the following graph as <bob.ttl>
     <#w64> rdf:annotationOf <<( :liz :married-in 1964 )>> .
     <#w64> :groom :richard .
 
-c. Charlie then notices that Alice and Bob are actually talking about the same wedding, and states
+c. Charlie notices that Alice and Bob are talking about the same wedding, and states
 
     <alice.ttl#w1> owl:sameAs <bob.ttl#w64>.
 
