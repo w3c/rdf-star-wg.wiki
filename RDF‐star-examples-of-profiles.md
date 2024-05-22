@@ -1,4 +1,4 @@
-# RDF-star examples of profiles (DRAFT 2024.05.21)
+# RDF-star examples of profiles (DRAFT 2024.05.22)
 
 In a concrete syntax (Turtle, in this document) there is the need to specify whether a reifier is in the _transparent profile_ or in the _functional opaque profile_. Here, we write a triple term within quotes to specify a reifier in the functional opaque profile, and a triple term without quotes to denote a reifier in the transparent profile.
 
@@ -137,14 +137,14 @@ lvn:c3 :printed-on "2021-03-12Z"^^xsd:date .
 
 ### 8. Why the functional opaque profile does not work for data integration (P.-A. Champin)
 ```turtle
-a. Alice publishes the following graph as <a.ttl>
+a. Alice publishes the following graph as <alice.ttl>
 
     <#w1> rdf:annotationOf <<( :liz : married :richard )>> .
     <#w1> :year 1964 .
     <#w2> rdf:annotationOf <<( :liz : married :richard )>> .
     <#w2> :year 1975 .
 
-b. Bob publishes the following graph as <b.ttl>
+b. Bob publishes the following graph as <bob.ttl>
 
     <#w64> rdf:annotationOf <<( :liz :married-in 1964 )>> .
     <#w64> :groom :richard .
