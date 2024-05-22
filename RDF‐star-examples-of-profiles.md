@@ -139,14 +139,14 @@ lvn:c3 :printed-on "2021-03-12Z"^^xsd:date .
 ```turtle
 a. Alice publishes the following graph as <a.ttl>
 
-    <#w1> rdf:reifies <<( :liz : married :richard )>> .
+    <#w1> rdf:annotationOf <<( :liz : married :richard )>> .
     <#w1> :year 1964 .
-    <#w2> rdf:reifies <<( :liz : married :richard )>> .
+    <#w2> rdf:annotationOf <<( :liz : married :richard )>> .
     <#w2> :year 1975 .
 
 b. Bob publishes the following graph as <b.ttl>
 
-    <#w64> rdf:reifies <<( :liz :married-in 1964 )>> .
+    <#w64> rdf:annotationOf <<( :liz :married-in 1964 )>> .
     <#w64> :groom :richard .
 
 c. Charlie then notices that Alice and Bob are actually talking about the same wedding, and states
@@ -156,5 +156,5 @@ c. Charlie then notices that Alice and Bob are actually talking about the same w
 From there, Charlie infers that
 
     <<( :liz : married :richard )>> owl:sameAs <<( :liz :married-in 1964 )>>.
-    <alice.ttl#w1> rdf:reifies <<(:liz :married-in 1964 )>> ; :year 1975.
+    <alice.ttl#w1> rdf:annotationOf <<(:liz :married-in 1964 )>> ; :year 1975.
 ```
