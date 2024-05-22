@@ -3,7 +3,7 @@
 ## ABSTRACT SYNTAX
 
     graph      ::= ( triple | reifier rdf:reifies tripleTerm )*
-    triple     ::= subject predicate object 
+    triple     ::= subject predicate object
     subject    ::= iri | BlankNode
     predicate  ::= iri_but_rdf:reifies 
     object     ::= iri | BlankNode | literal
