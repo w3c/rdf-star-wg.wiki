@@ -58,7 +58,7 @@ _:x owl:sameAs _:y , :richard .
     :on-date "2020-03-13Z"^^xsd:date .
 ```
 
-### 3.1. Why example 3 needs the functional opaque profile?
+### 4. Why example 3 needs the functional opaque profile?
 ```turtle
 _:x owl:sameAs _:y , :richard .
 
@@ -76,7 +76,7 @@ _:x owl:sameAs _:y , :richard .
 ⊨ << _:t1 | :liz :married :richard >> :stored-by :mary ; :stored-by :paul .
 ```
 
-### 4. Example of transparent profile (for data integration)
+### 5. Example of transparent profile (for data integration)
 ```turtle
 # graph 1
 << :w1 | :liz :married _:h >> a :Marriage ; :starts 1964.
@@ -91,13 +91,13 @@ _:h owl:sameAs :richard .
 :w2 :bride :liz .
 ```
 
-### 5. Example of transparent profile
+### 6. Example of transparent profile
 ```turtle
 << _:w3 | :bill-clinton :related-to :hillary-rodham >> :starts 1975 .
 << _:w3 | :42nd-potus :husband :1st-female-NY-senator >> :starts 1975 .
 ```
 
-### 6. Example of mixed functional opaque and transparent profiles
+### 7. Example of mixed functional opaque and transparent profiles
 ```turtle
 PREFIX lvn: <https://lasvegasnevada.gov/resource/>
 
@@ -120,7 +120,7 @@ lvn:c2 :printed-on "2021-03-12Z"^^xsd:date .
 lvn:c3 :printed-on "2021-03-12Z"^^xsd:date .
 ```
 
-### 7. Examples of transparent profile (for statements about statements)
+### 8. Examples of transparent profile (for statements about statements)
 ```turtle
 << _:s1 | :paul :loves :mary >> a :Fact ; :uttered-by :john .
 << _:s2 | :paul :loves :mary >> a :Fact ; :confuted-by :paul .
@@ -135,7 +135,7 @@ lvn:c3 :printed-on "2021-03-12Z"^^xsd:date .
             :starts 1955 >> .
 ```
 
-### 8. Why the functional opaque profile does not work for data integration (P.-A. Champin)
+### 9. Why the functional opaque profile does not work for data integration (P.-A. Champin)
 ```turtle
 a. Alice publishes the following graph as <alice.ttl>
 
