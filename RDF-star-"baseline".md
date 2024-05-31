@@ -63,19 +63,19 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 
 #### WELL FORMED RDF
 
-RDF semantics is defined over the following _well formed_ fragment of RDF:
+RDF semantics is defined over the following _well formed_ fragment of RDF.
 
     graph                 ::= triple*
     triple                ::= ( subject predicate object ) | 
                               ( reifier rdf:reifies transparentTripleTerm ) |
                               ( opaqueTripleTerm rdf:hasAnnotation annotation )
-    subject               ::= NoLiteralAtomicTerm
+    subject               ::= noLiteralAtomicTerm
     predicate             ::= iri_but_rdf:reifies_or_rdf:hasAnnotation 
     object                ::= atomicTerm
-    NoLiteralAtomicTerm   ::= iri | BlankNode
-    atomicTerm            ::= NoLiteralAtomicTerm | literal
-    NoLiteralTerm         ::= NoLiteralAtomicTerm | tripleTerm
-    term                  ::= NoLiteralTerm | literal
+    noLiteralAtomicTerm   ::= iri | BlankNode
+    atomicTerm            ::= noLiteralAtomicTerm | literal
+    noLiteralTerm         ::= noLiteralAtomicTerm | tripleTerm
+    term                  ::= noLiteralTerm | literal
     reifier               ::= subject  
     annotation            ::= object  
     tripleTerm            ::= transparentTripleTerm | opaqueTripleTerm
