@@ -83,7 +83,7 @@ A graph can not have two triples with the same annotation and distinct opaque tr
 
 ## RDF SEMANTICS
 
-RDF semantics is defined over the _well formed_ fragment of RDF.
+RDF semantics is defined over the _well formed_ fragment of RDF.<br/>
 RDF semantics restricts interpretations as follows:
 
 A _RDF interpretation_ `I` is a _RDF model_ of a graph `g` &nbsp; if and only if
