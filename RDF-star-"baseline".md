@@ -59,11 +59,7 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 #### Notes:
 * RDF 1.1 simple semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
 
-## RDF SEMANTICS
-
-#### WELL FORMED RDF
-
-RDF semantics is defined over the following _well formed_ fragment of RDF.
+## ABSTRACT SYNTAX OF WELL FORMED RDF
 
     graph                 ::= triple*
     triple                ::= ( subject predicate object ) | 
@@ -82,6 +78,12 @@ RDF semantics is defined over the following _well formed_ fragment of RDF.
     transparentTripleTerm ::= triple
     opaqueTripleTerm      ::= triple
 
+**Non context-free syntactic condition:** 
+A graph can not have two triples with the same annotation and distinct opaque triple terms.
+
+## RDF SEMANTICS
+
+RDF semantics is defined over the _well formed_ fragment of RDF.
 RDF semantics restricts interpretations as follows:
 
 A _RDF interpretation_ `I` is a _RDF model_ of a graph `g` &nbsp; if and only if
