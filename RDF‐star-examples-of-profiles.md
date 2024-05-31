@@ -158,7 +158,7 @@ From there, Charlie infers that
     <<( :liz : married :richard )>> owl:sameAs <<( :liz :married-in 1964 )>>.
     <alice.ttl#w1> rdf:annotationOf <<(:liz :married-in 1964 )>> ; :year 1975.
 ```
-### 9. Entailments
+### 10. Entailments
 ```turtle
     << :e | :s1 :p1 :o1 >> :p :o .
 entails
