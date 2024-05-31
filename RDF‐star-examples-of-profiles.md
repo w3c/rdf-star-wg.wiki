@@ -1,8 +1,8 @@
-# RDF-star examples of profiles (DRAFT 2024.05.22)
+# RDF-star examples (DRAFT 2024.05.31)
 
-In a concrete syntax (Turtle, in this document) there is the need to specify whether a reifier is in the _transparent profile_ or in the _functional opaque profile_. Here, we write a triple term within quotes to specify a reifier in the functional opaque profile, and a triple term without quotes to denote a reifier in the transparent profile.
+In a concrete syntax (Turtle, in this document) there is the need to specify whether a reifier macro refers to a _transparent triple_ or to an _opaque triple_. Here, we write a triple term within quotes to specify a reifier referring to an _opaque triple_, and a triple term without quotes to specify a reifier referring to a _transparent triple_. We assume RDF semantics.
 
-### 1. Example of functional opaque profile (encoding and extending a Neo4j LPG)
+### 1. Example of functional opaque triples (encoding and extending a Neo4j LPG)
 ```turtle
 PREFIX schema: <https://schema.org/>
 PREFIX fraud: <http://example.org/ns/fraud/>
@@ -31,7 +31,7 @@ fraud:owner rdfs:domain fraud:Account ; rdfs:range schema:Person .
     fraud:isBlocked true .
 ```
 
-### 2. Example of transparent profile
+### 2. Example of transparent triples
 ```turtle
 << _:w1 | :liz :married _:h >> a :Marriage ; :starts 1964 .
 << _:w2 | :liz :married _:h >> a :Marriage ; :starts 1975 .
@@ -42,7 +42,7 @@ _:h owl:sameAs :richard .
 << _:w1 | :richard :married :liz >> a :Marriage ; :ends 1974 .
 ```
 
-### 3. Example of functional opaque profile
+### 3. Example of functional opaque triples
 ```turtle
 _:x owl:sameAs _:y , :richard .
 
@@ -58,7 +58,7 @@ _:x owl:sameAs _:y , :richard .
     :on-date "2020-03-13Z"^^xsd:date .
 ```
 
-### 4. Why example 3 needs the functional opaque profile?
+### 4. Why example 3 needs the functional opaque triples?
 ```turtle
 _:x owl:sameAs _:y , :richard .
 
@@ -76,7 +76,7 @@ _:x owl:sameAs _:y , :richard .
 ⊨ << _:t1 | :liz :married :richard >> :stored-by :mary ; :stored-by :paul .
 ```
 
-### 5. Example of transparent profile (for data integration)
+### 5. Example of transparent triples (for data integration)
 ```turtle
 # graph 1
 << :w1 | :liz :married _:h >> a :Marriage ; :starts 1964.
@@ -91,13 +91,13 @@ _:h owl:sameAs :richard .
 :w2 :bride :liz .
 ```
 
-### 6. Example of transparent profile
+### 6. Example of transparent triples
 ```turtle
 << _:w3 | :bill-clinton :related-to :hillary-rodham >> :starts 1975 .
 << _:w3 | :42nd-potus :husband :1st-female-NY-senator >> :starts 1975 .
 ```
 
-### 7. Example of mixed functional opaque and transparent profiles
+### 7. Example of mixed functional opaque and transparent triples
 ```turtle
 PREFIX lvn: <https://lasvegasnevada.gov/resource/>
 
@@ -120,7 +120,7 @@ lvn:c2 :printed-on "2021-03-12Z"^^xsd:date .
 lvn:c3 :printed-on "2021-03-12Z"^^xsd:date .
 ```
 
-### 8. Examples of transparent profile (for statements about statements)
+### 8. Examples of transparent triples (for statements about statements)
 ```turtle
 << _:s1 | :paul :loves :mary >> a :Fact ; :uttered-by :john .
 << _:s2 | :paul :loves :mary >> a :Fact ; :confuted-by :paul .
@@ -135,7 +135,7 @@ lvn:c3 :printed-on "2021-03-12Z"^^xsd:date .
             :starts 1955 >> .
 ```
 
-### 9. Why the functional opaque profile does not work for data integration (P.-A. Champin)
+### 9. Why the functional opaque triples does not work for data integration (P.-A. Champin)
 ```turtle
 a. Alice publishes the following graph as <alice.ttl>
 
@@ -157,4 +157,19 @@ From there, Charlie infers that
 
     <<( :liz : married :richard )>> owl:sameAs <<( :liz :married-in 1964 )>>.
     <alice.ttl#w1> rdf:annotationOf <<(:liz :married-in 1964 )>> ; :year 1975.
+```
+### 9. Entailments
+```turtle
+    << :e | :s1 :p1 :o1 >> :p :o .
+entails
+    << :e | :s1 :p1 _:x >> :p :o .
+
+    << :e | ':s1 :p1 :o1' >> :p :o .
+does not entail
+    << :e | ':s1 :p1 _:x' >> :p :o .
+
+    << :e | ':s1 :p1 :o1' >> :p :o .
+    << :e | ':s2 :p2 :o2' >> :p :o .
+entails
+    << :f | ':s3 :p3 :o3' >> :p4 :o4 .
 ```
