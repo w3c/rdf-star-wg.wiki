@@ -4,7 +4,7 @@ Welcome to the RDF-star working group wiki!
 * [[Meeting minutes]]
 * [[RDF terminology]]
 * [[Scribes]]
-* RDF-star semantics:
+* RDF-star syntax and semantics:
   * [[RDF-star "baseline"]]
   * [[RDF‐star examples of profiles]]
 * [[systems and acronyms]]
