@@ -4,9 +4,8 @@ Welcome to the RDF-star working group wiki!
 * [[Meeting minutes]]
 * [[RDF terminology]]
 * [[Scribes]]
-* Profiles:
-  * [[RDF-star profile "transparent"]]
-  * [[RDF-star profile "functional opaque"]]
+* RDF-star semantics:
+  * [[RDF-star "baseline"]]
   * [[RDF‐star examples of profiles]]
 * [[systems and acronyms]]
 * [[Task forces]]
