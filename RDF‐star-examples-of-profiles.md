@@ -168,8 +168,4 @@ entails
 does not entail
     << :e | ':s1 :p1 _:x' >> :p :o .
 
-    << :e | ':s1 :p1 :o1' >> :p :o .
-    << :e | ':s2 :p2 :o2' >> :p :o .
-entails
-    << :f | ':s3 :p3 :o3' >> :p4 :o4 .
 ```
