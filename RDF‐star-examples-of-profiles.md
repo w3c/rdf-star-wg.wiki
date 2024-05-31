@@ -2,7 +2,7 @@
 
 In a concrete syntax (Turtle, in this document) there is the need to specify whether a reifier macro refers to a _transparent triple_ or to an _opaque triple_. Here, we write a triple term within quotes to specify a reifier referring to an _opaque triple_, and a triple term without quotes to specify a reifier referring to a _transparent triple_. We assume RDF semantics.
 
-### 1. Example of functional opaque triples (encoding and extending a Neo4j LPG)
+### 1. Example of opaque triples (encoding and extending a Neo4j LPG)
 ```turtle
 PREFIX schema: <https://schema.org/>
 PREFIX fraud: <http://example.org/ns/fraud/>
@@ -42,7 +42,7 @@ _:h owl:sameAs :richard .
 << _:w1 | :richard :married :liz >> a :Marriage ; :ends 1974 .
 ```
 
-### 3. Example of functional opaque triples
+### 3. Example of opaque triples
 ```turtle
 _:x owl:sameAs _:y , :richard .
 
@@ -58,7 +58,7 @@ _:x owl:sameAs _:y , :richard .
     :on-date "2020-03-13Z"^^xsd:date .
 ```
 
-### 4. Why example 3 needs the functional opaque triples?
+### 4. Why example 3 needs opaque triples?
 ```turtle
 _:x owl:sameAs _:y , :richard .
 
@@ -97,7 +97,7 @@ _:h owl:sameAs :richard .
 << _:w3 | :42nd-potus :husband :1st-female-NY-senator >> :starts 1975 .
 ```
 
-### 7. Example of mixed functional opaque and transparent triples
+### 7. Example of mixed opaque and transparent triples
 ```turtle
 PREFIX lvn: <https://lasvegasnevada.gov/resource/>
 
@@ -135,7 +135,7 @@ lvn:c3 :printed-on "2021-03-12Z"^^xsd:date .
             :starts 1955 >> .
 ```
 
-### 9. Why the functional opaque triples does not work for data integration (P.-A. Champin)
+### 9. Why opaque triples do not work for data integration (P.-A. Champin)
 ```turtle
 a. Alice publishes the following graph as <alice.ttl>
 
