@@ -30,7 +30,7 @@ An RDF simple interpretation `I` is a structure <`IR`, `IP`, `IS`, `IL`, `IEXT`<
 4. A partial mapping `IL` from _literal_ into `IR`, called the _interpretation_ of literals.
 5. A mapping `IEXT` from `IP` into `2`<sup>`IR x IR`</sup>, called the _extension_ of properties.
 6. ⏩ <span style="color:blue;">An injective function `RE` from `IR x IP x IR` into `IR`, called the _denotation_ of transparent triple terms.</span> ⏪
-7. ⏩ <span style="color:blue;">An injective function `SRE` from _opaqueTripleTerm_ into _literal_, called the _syntactic denotation_ of transparent triple terms.</span> ⏪ <br/>
+7. ⏩ <span style="color:blue;">An injective function `SRE` from _opaqueTripleTerm_ into _literal_, called the _syntactic denotation_ of opaque triple terms.</span> ⏪ <br/>
 
 `A` is a mapping from _BlankNode_ to `IR`.
 
