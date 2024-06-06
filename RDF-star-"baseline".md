@@ -1,4 +1,4 @@
-# RDF-star "baseline" (DRAFT 2024.05.31)
+# RDF-star "baseline" (DRAFT 2024.06.06)
 
 ## ABSTRACT SYNTAX
 
