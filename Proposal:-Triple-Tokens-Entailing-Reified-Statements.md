@@ -215,17 +215,61 @@ Informal and varied in use. No explicit distinction between provenance and quali
 
 Example from [UniProt](https://www.uniprot.org):
 ```turtle
-base <http://purl.uniprot.org/uniprot/>
+PREFIX citation: <http://purl.uniprot.org/citations/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX up: <http://purl.uniprot.org/core/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+BASE <http://purl.uniprot.org/uniprot/>
 
-<#_A0A497J299-citation-SIP4BBB8AACCB71F9A8> a rdf:Statement ;
-  up:attribution <A0A497J299#attribution-4988E00BE14DA48B3901A433D86A713A> ;
-  up:scope "NUCLEOTIDE SEQUENCE [LARGE SCALE GENOMIC DNA]"^^xsd:string ;
-  up:context <A0A497J299#context-MD532058D60F506E995629A186BBE1050DA> .
+<A0A061BIM8> rdf:type up:Protein ;
+  up:reviewed false ;
+  up:created "2014-09-03"^^xsd:date ;
+  up:modified "2023-02-22"^^xsd:date ;
+  up:version 14 ;
+  up:mnemonic "A0A061BIM8_METSM" ;
+  up:citation citation:SIPE7CD2C7B4D8C83BF {|
+        rdf:type up:Citation_Statement ;
+        up:scope "NUCLEOTIDE SEQUENCE" ;
+        up:context <A0A061BIM8#context-MD5E40A3C77564C3539D926817D108BA7B1> {|
+              up:attribution <A0A061BIM8#attribution-34FA41A4C6F67DE85C64505553BF3980> |} ,
+          <A0A061BIM8#context-MD5EBAC47BD2B565E1ED63069403184D0D6> {|
+              up:attribution <A0A061BIM8#attribution-A5C4A5E9D76685B2E93425CE1CEE7601> |} ,
+          <A0A061BIM8#context-MD5105BBC48BC029A921160A789F6A9A7DC> {|
+              up:attribution <A0A061BIM8#attribution-6517DA94802D53CE69A9E803A1036BC0> |} ;
+        up:attribution <A0A061BIM8#attribution-6517DA94802D53CE69A9E803A1036BC0>
+      |} ,
+    citation:SIPCFDCFBC556A62197 {|
+        # ...
+      |} ,
+    citation:SIPCC14A32A2041B19F {|
+        # ...
+      |} ;
+  # ...
+  .
 
-<#_A0A497J3A8-citation-SIP4BBB8AACCB71F9A8> a rdf:Statement ;
-  up:attribution <A0A497J3A8#attribution-4988E00BE14DA48B3901A433D86A713A> ;
-  up:scope "NUCLEOTIDE SEQUENCE [LARGE SCALE GENOMIC DNA]"^^xsd:string ;
-  up:context <A0A497J3A8#context-MD532058D60F506E995629A186BBE1050DA> .
+<A0A061BIM8#attribution-34FA41A4C6F67DE85C64505553BF3980> up:evidence ECO:0000313 ;
+  up:source <http://purl.uniprot.org/embl-cds/CDR50051.1> .
+
+<A0A061BIM8#attribution-A5C4A5E9D76685B2E93425CE1CEE7601> up:evidence ECO:0000313 ;
+  up:source <http://purl.uniprot.org/embl-cds/CDR50048.1> .
+
+<A0A061BIM8#attribution-6517DA94802D53CE69A9E803A1036BC0> up:evidence ECO:0000313 ;
+  up:source <http://purl.uniprot.org/embl-cds/CDR50049.1> .
+
+<A0A061BIM8#context-MD5EBAC47BD2B565E1ED63069403184D0D6> rdf:type up:Strain ;
+  rdfs:label "N27" .
+
+<A0A061BIM8#context-MD5105BBC48BC029A921160A789F6A9A7DC> rdf:type up:Strain ;
+  rdfs:label "N63" .
+
+<A0A061BIM8#context-MD5E40A3C77564C3539D926817D108BA7B1> rdf:type up:Strain ;
+  rdfs:label "ACE6" .
+
+citation:SIPE7CD2C7B4D8C83BF rdf:type up:Submission_Citation ;
+  up:author "Urmite Genomes U." ;
+  up:date "2014-05"^^xsd:gYearMonth ;
+  up:submittedTo "EMBL/GenBank/DDBJ" .
 ```
 
 ### PROV Ontology
