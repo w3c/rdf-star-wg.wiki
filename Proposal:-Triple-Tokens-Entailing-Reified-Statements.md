@@ -160,13 +160,13 @@ rdfs:qualifiedBy a owl:ObjectProperty ;
 #### Reifiying Statements by Qualifiying Tokens
 Given:
 ```turtle
-:s :p :o {| rdf:qualifiedBy <reifier> |} .
+:s :p :o {| rdfs:qualifiedBy <reifier> |} .
 ```
 which is short for:
 ```turtle
 :s :p :o .
 
-_:x rdf:tokenOf <<' :s :p :o '>> .
+_:x rdfs:tokenOf <<' :s :p :o '>> .
 _:x rdfs:qualifiedBy <reifier> .
 ```
 And entailing, through statement entailment:
@@ -185,7 +185,7 @@ That is thus a variant of saying:
 That token is "throw-away" here, but can be used to further annotate provenance or other details pertinent to the triple token itself.
 
 ```turtle
-:s :p :o {| rdf:qualifiedBy [ a :Event ; :date "1876" ] ;
+:s :p :o {| rdfs:qualifiedBy [ a :Event ; :date "1876" ] ;
             :date "2024-06-04" ;
             :source <stream23> |} .
 ```
@@ -195,7 +195,7 @@ That token is "throw-away" here, but can be used to further annotate provenance 
 Sub-property chain axioms can also be defined for "shorthands", omitting the explicit reifier:
 ```turtle
 :happenedWhen rdfs:domain :DataPoint ;
-    owl:propertyChainAxiom (rdf:qualifiedBy :date) .
+    owl:propertyChainAxiom (rdfs:qualifiedBy :date) .
 
 :s :p :o {| :happenedWhen "1876" ;
             :date "2024-06-04" ;
@@ -358,10 +358,10 @@ PREFIX tk: <http://example.org/tokens#>
     |} .
 
 <#uspbl> a :PublicationEvent ;
-  :location <NewYork> ;
+  :location <NewYork> .
 
 <#ukpbl> a :PublicationEvent ;
-  :location <London> ;
+  :location <London> .
 
 ```
 
