@@ -91,7 +91,7 @@ A _RDF interpretation_ `I` is a _RDF model_ of a graph `g` &nbsp; if and only if
 * `∃ A . [I+A](g) = TRUE` &nbsp; and
 * all the RDF 1.1 metamodelling crap &nbsp; and
 * all the RDF 1.1 axiomatic triples crap &nbsp; ⏩ <span style="color:blue;">and</span>
-* <span style="color:blue;">`∀ x1,x2,y . (x1,y) ∈ IEXT(IS(rdf:hasAnnotation)) ⋀ (x2,y) ∈ IEXT(IS(rdf:hasAnnotation)) → x1=x2` &nbsp; and </span>
+* <span style="color:blue;">`∀ x,y1,y2 . (x,y1) ∈ IEXT(IS(rdf:isAnnotationOf)) ⋀ (x,y2) ∈ IEXT(IS(rdf:isAnnotationOf)) → y1=y2` &nbsp; and </span>
 * <span style="color:blue;">more metamodelling crap &nbsp; and </span>
 * <span style="color:blue;">more axiomatic triples crap </span>⏪️
 
