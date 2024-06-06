@@ -64,9 +64,9 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
     graph                 ::= triple*
     triple                ::= ( subject predicate object ) | 
                               ( reifier rdf:reifies transparentTripleTerm ) |
-                              ( opaqueTripleTerm rdf:hasAnnotation annotation )
+                              ( annotation rdf:isAnnotationOf opaqueTripleTerm )
     subject               ::= noLiteralAtomicTerm
-    predicate             ::= iri_but_rdf:reifies_or_rdf:hasAnnotation 
+    predicate             ::= iri_but_rdf:reifies_or_rdf:isAnnotationOf
     object                ::= atomicTerm
     noLiteralAtomicTerm   ::= iri | BlankNode
     atomicTerm            ::= noLiteralAtomicTerm | literal
