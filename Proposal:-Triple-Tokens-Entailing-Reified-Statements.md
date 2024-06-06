@@ -1,10 +1,10 @@
 Alternative to proposed [baseline](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22baseline%22) by Enrico; and stealing a lot from it.
 
-This:
-* Adds triple terms, defined as opaque *literal-like* objects by be used with the *functional* predicate `rdf:tokenOf` to describe *tokens*. Tokens of triples have a many-to-one-relationship to RDF triples.
-* Defines a *statement entailment* to entail that tokens of these triples *also* reifiy statements; forming a bridge to classic RDF reification.
+This is a reduced approach, extending RDF 1.1 by:
+* Adding triple terms, defined as opaque *literal-like* objects, to be used with the new well-formed *functional* predicate `rdf:tokenOf` to describe *tokens*. Tokens of triples have a many-to-one-relationship to RDF triples.
+* Defining a *statement entailment* to entail that tokens of these triples *also* reifiy statements; forming a bridge to classic RDF reification.
 
-Upon this, a basic vocabulary is defined to relate *qualifications* ("real reifiers") to the *meaning* of these tokens.
+Relying on that, two informative properties are also defined to relate *qualifications* ("real reifiers") to the *meaning* of these tokens.
 
 An analysis of use cases follows, then a means of "unstarring" this.
 
@@ -337,8 +337,53 @@ With RDF-star, this can instead be annotated on the direct relationships:
 ### Wikidata
 Uses explicit provenance (references ans ranks) and qualification (qualifiers), designed as an alternative form of classic reification mixing in components of the PROV vocabulary.
 
-> [!WARNING]
-> TODO: examples from <https://en.wikibooks.org/wiki/SPARQL/WIKIDATA_Qualifiers,_References_and_Ranks>.
+A [simplified version](https://github.com/Kungbib/wikidatalab/) of what can be found would look like:
+```turtle
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX sdo: <https://schema.org/>
+PREFIX : <https://kungbib.github.io/wd2rdbl/ns/>
+BASE <http://www.wikidata.org/entity/>
+
+<Q59166653> a sdo:Person ;
+  rdfs:label "Malgorzata Domino"@en ;
+  sdo:description "Polish veterinary scientist (animal reproduction)"@en ;
+  sdo:alumniOf <Q681> {|
+      :reference [ :statedIn_P248 <Q110411020> ;
+          :referenceUrl_P854 <https://pub.orcid.org/v3.0/0000-0001-9436-1074/education/6610842> ;
+          :retrieved_P813 "+2021-11-05T00:00:00Z"^^xsd:dateTime ] ;
+      rdfs:qualifiedBy [ :academicDegree_P512 <Q1862897> ;
+          sdo:startDate "+2005-10-01T00:00:00Z"^^xsd:dateTime ;
+          sdo:endDate "+2011-02-28T00:00:00Z"^^xsd:dateTime ] |} ,
+    <Q681> {|
+      :reference [ :statedIn_P248 <Q110411020> ;
+          :referenceUrl_P854 <https://pub.orcid.org/v3.0/0000-0001-9436-1074/education/6610859> ;
+          :retrieved_P813 "+2021-11-05T00:00:00Z"^^xsd:dateTime ] ;
+      rdfs:qualifiedBy [ :academicDegree_P512 <Q950900> ;
+          sdo:startDate "+2011-10-01T00:00:00Z"^^xsd:dateTime ;
+          sdo:endDate "+2012-11-08T00:00:00Z"^^xsd:dateTime ] |} ,
+    <Q681> {|
+      :reference [ :statedIn_P248 <Q110411020> ;
+          :referenceUrl_P854 <https://pub.orcid.org/v3.0/0000-0001-9436-1074/education/6610892> ;
+          :retrieved_P813 "+2021-11-05T00:00:00Z"^^xsd:dateTime ] ;
+      rdfs:qualifiedBy [ :academicDegree_P512 <Q752297> ;
+          sdo:startDate "+2011-03-08T00:00:00Z"^^xsd:dateTime ;
+          sdo:endDate "+2015-04-22T00:00:00Z"^^xsd:dateTime ] |} .
+
+<Q681> rdfs:label "Warsaw University of Life Sciences"@en .
+```
+Here, we have three tokens of a single triple (`<Q59166653> sdo:alumniOf <Q681>`), one per source of the simple fact that this person was educated at this institution, and each further qualified with detailed information about the education period (taken from the more detailed source behind each token).
+
+> [!NOTE]
+> There are *a lot* of such many-to-many particulars in Wikidata. This is an example query for uses of the education property alone:
+> ```sparql
+> SELECT DISTINCT ?s {
+>      ?s p:P69 ?stmt1, ?stmt2 .
+>      FILTER(?stmt1 != ?stmt2)
+>      ?edu ^ps:P69 ?stmt1, ?stmt2 .
+> } LIMIT 20
+> ```
+> See more detailed information and example queries at <https://en.wikibooks.org/wiki/SPARQL/WIKIDATA_Qualifiers,_References_and_Ranks>.
 
 ### N-ary Relations
 Conceptually different from Classic Reification, closer to qualification ("hubs" of multiple relationships).
