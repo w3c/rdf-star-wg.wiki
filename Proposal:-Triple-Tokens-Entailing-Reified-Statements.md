@@ -32,6 +32,7 @@ Notes:
     subject               ::= iri | BlankNode
     predicate             ::= iri
     object                ::= iri | BlankNode | literal
+    tripleTerm            ::= triple
 
 Syntactic condition: A graph MUST NOT have two triples with the same subject and different triple terms.
 
@@ -366,7 +367,7 @@ PREFIX tk: <http://example.org/tokens#>
 
 ### Bridging Different Designs
 
-#### The Book and its Publication
+#### The Book and its Publications
 
 Note that with a model like:
 ```turtle
