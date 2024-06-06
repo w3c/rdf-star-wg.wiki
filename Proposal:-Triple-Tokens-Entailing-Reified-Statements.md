@@ -110,7 +110,7 @@ _:x rdf:tripleOf <<' :q :p :o '>> .
 
 > [!NOTE]
 > Is is important to realize that while RDF statements are abstract relationships, `rdf:Statement` instances are defined as *tokens* of these, such as in concrete serializations (or data streams, utterances, etc.). So classic reifications of statements are *decidedly* tokens.
-> 
+>
 > This formalizes that, but improves upon it by capturing the token representation, and *then* the interpretation, so that the token corresponds to the triple itself, as an opaque literal. It still *means* something in the graph, which is why its interpreted constituents are entailed.
 
 ## RDF Vocabulary
@@ -230,8 +230,10 @@ base <http://purl.uniprot.org/uniprot/>
 ### PROV Ontology
 Conceptually rooted in Classic Reification, but explicitly designed as qualification (the meaning of the token).
 
-PROV defines qualified forms for its direct relationships. Examples from the [spec](https://www.w3.org/TR/prov-o/>):
+PROV defines qualified forms for its direct relationships. Examples from the [spec](https://www.w3.org/TR/prov-o/):
 ```turtle
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
 ## Example 8:
 <illustration_activity> a prov:Activity;
   prov:usageQualification <use_of_aggregated_data> ;
@@ -252,14 +254,14 @@ PROV defines qualified forms for its direct relationships. Examples from the [sp
       prov:hadUsage      <use_of_aggregated_data>;
       prov:hadGeneration <generation_of_bar_chart>
     ] .
-    
+
 <use_of_aggregated_data> a prov:Usage;
 prov:entity <aggregated_by_regions>;
 prov:atTime "2011-07-14T03:03:03Z"^^xsd:dateTime .
 
 <generation_of_bar_chart> a prov:Generation;
 prov:activity <illustration_activity>;
-prov:atTime "2011-07-14T15:52:14Z"^^xsd:dateTime .    
+prov:atTime "2011-07-14T15:52:14Z"^^xsd:dateTime .
 ```
 
 With RDF-star, this can instead be annotated on the direct relationships:
@@ -267,7 +269,7 @@ With RDF-star, this can instead be annotated on the direct relationships:
 ## Example 8:
 <illustration_activity> a prov:Activity;
   prov:used <aggregated_by_regions> {|
-      rdfs:qualifiedBy <use_of_aggregated_data> |} ;
+      prov:specializationOf <use_of_aggregated_data> |} ;
   ## Example 9:
   prov:wasAssociatedWith <derek> {|
       prov:hadRole <illustrationist>;
@@ -277,7 +279,7 @@ With RDF-star, this can instead be annotated on the direct relationships:
 ## Example 10:
 <bar_chart> a prov:Entity;
   prov:wasGeneratedBy <illustration_activity> {|
-      rdfs:qualifiedBy <generation_of_bar_chart> |} ;
+      prov:specializationOf <generation_of_bar_chart> |} ;
   # Example 11:
   prov:wasDerivedFrom <aggregated_by_regions> {|
       prov:hadActivity <aggregating_activity>;
@@ -285,6 +287,7 @@ With RDF-star, this can instead be annotated on the direct relationships:
       prov:hadGeneration <generation_of_bar_chart>
     |} .
 ```
+(Here `prov:specializationOf` is used instead of `rdfs:qualifiedBy`, showing that this is a pattern whose details depend upon the chosen ontologies.)
 
 ### Wikidata
 Uses explicit provenance (references ans ranks) and qualification (qualifiers), designed as an alternative form of classic reification mixing in components of the PROV vocabulary.
@@ -328,8 +331,8 @@ Designed as "relationship instances", so each edge is unique. Can be seen as "qu
 
 Example:
 ```turtle
-prefix : <https://schema.org/>
-prefix tk: <http://example.org/tokens#>
+PREFIX : <https://schema.org/>
+PREFIX tk: <http://example.org/tokens#>
 
 <book> a :Book ;
   :datePublished 2023 {|
@@ -363,11 +366,13 @@ prefix tk: <http://example.org/tokens#>
 
 ### Bridging Different Designs
 
+#### The Book and its Publication
+
 Note that with a model like:
 ```turtle
 :publication owl:propertyChainAxiom (
         [ owl:inverseOf rdf:subject ]
-        [ rdfs:subPropertyOf rdf:qualification ; rdf:range :PublicationEvent ]
+        [ rdfs:subPropertyOf rdfs:qualifiedBy ; rdf:range :PublicationEvent ]
     ) .
 :publisher owl:propertyChainAxiom (:publication :agent) .
 :datePublished owl:propertyChainAxiom (:publication :startDate) .
@@ -382,8 +387,11 @@ The above can be connected to a fully explicit PublicationEvent event design, wh
   :agent <Bloomsbury> ;  # implies :publisher for <book>
   :startDate 2023 . # implies :datePublished for <book>
 ```
+This implies that there are simpler `:publisher` and `:datePublished` shorthand statements, and tokens thereof, "in the middle" of the book and the publication event (the event being their "truth-maker").
 
-Thus, by relying the entailed interpretaion of a token, it is possible to model vocabularies to facilitate integration of, for instance, token-designs and N-ary designs.
+Thus, by relying on the entailed interpretaion of a token, it is possible to model vocabularies to facilitate integration of, for instance, token-designs and N-ary designs.
+
+#### The Model and its Part Specifications
 
 Given the above LPG example, by declaring this:
 ```turtle
