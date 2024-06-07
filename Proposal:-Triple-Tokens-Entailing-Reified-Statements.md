@@ -1,1 +1,1 @@
-MOVED [Proposal: Triple Tokens Entailing Reified Statements](https://github.com/w3c/rdf-star-wg/wiki/Strawman-Proposal:-Triple-Tokens-Entailing-Reified-Statements).
+MOVED to [Strawman Proposal: Triple Tokens Entailing Reified Statements](https://github.com/w3c/rdf-star-wg/wiki/Strawman-Proposal:-Triple-Tokens-Entailing-Reified-Statements).
