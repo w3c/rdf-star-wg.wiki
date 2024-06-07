@@ -3,7 +3,7 @@ Alternative to [proposed baseline](https://github.com/w3c/rdf-star-wg/wiki/RDF-s
 > [!WARNING]
 >Status: [WITHDRAWN](https://lists.w3.org/Archives/Public/public-rdf-star-wg/2024Jun/0034.html).
 >
-> Left as an example (and until the use case analysis contained below has been performed against the new baseline, when agreed upon.)
+> Left as an example (and until the [use case analysis contained below](#compatibility-with-existing-use-cases) has been performed against the new baseline, when agreed upon.)
 
 This is a reduced approach, extending RDF 1.1 by:
 * Adding triple terms, defined as opaque *literal-like* objects, to be used with the new well-formed *functional* predicate `rdf:tokenOf` to describe *tokens*. Tokens of triples have a many-to-one-relationship to RDF triples.
