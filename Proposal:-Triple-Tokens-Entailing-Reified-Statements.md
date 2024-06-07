@@ -38,15 +38,17 @@ Syntactic condition: A graph MUST NOT have two triples with the same subject and
 
 ## Semantics
 
+### Simple Semantics
+
 Based on RDF 1.1 simple semantics, with the addition of:
 
 * An injective function `SRE` from `tripleTerm` into `literal`, called the syntactic denotation of triple terms.
 * The function `[I+A](.)` is extended with:
   - `[I+A](r) = IL(SRE(r))` if `r` is a `tripleTerm`.
 
-### Well-Formed Semantics
+### RDF Semantics
 
-Defined upon the well-formed subset, with the addition of:
+Defined upon the *well-formed* abstract syntax, with the addition of:
 
 #### Many-to-One Tokens
 
