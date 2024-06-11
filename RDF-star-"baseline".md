@@ -73,7 +73,7 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
     noLiteralTerm         ::= noLiteralAtomicTerm | tripleTerm
     term                  ::= noLiteralTerm | literal
     reifier               ::= subject  
-    annotation            ::= object  
+    annotation            ::= subject  
     tripleTerm            ::= transparentTripleTerm | opaqueTripleTerm
     transparentTripleTerm ::= triple
     opaqueTripleTerm      ::= triple
