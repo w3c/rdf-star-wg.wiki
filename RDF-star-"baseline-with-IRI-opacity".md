@@ -1,4 +1,4 @@
-# RDF-star "baseline" with IRI opacity (DRAFT 2024.06.11)
+# RDF-star "baseline" with IRI opacity (DRAFT 2024.06.14)
 
 ## ABSTRACT SYNTAX
 
