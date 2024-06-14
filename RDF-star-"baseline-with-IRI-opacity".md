@@ -48,6 +48,7 @@ Given `I` and `A`, the function `[I+A](.)` is defined over _terms_, _triples_, a
 
 * ⏩ <span style="color:blue;">`[[I+A]](r) = ISo(r)`    &nbsp; if `r` is a _iri_</span> ⏪
 * ⏩ <span style="color:blue;">`[[I+A]](r) = IL(r)`    &nbsp; if `r` is a _literal_</span> ⏪
+* ⏩ <span style="color:blue;">`[I+A](r) = RE([[I+A]](r.s), [[I+A]](r.p), [[I+A]](r.o))`    &nbsp; if `r` is a _tripleTerm_ </span> ⏪️
 * ⏩ <span style="color:blue;">`[[I+A]](r) = A(r)`     &nbsp; if `r` is a _BlankNode_</span> ⏪
 
 <p/>
