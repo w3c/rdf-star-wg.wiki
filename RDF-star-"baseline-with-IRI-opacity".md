@@ -84,8 +84,8 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
     transparentTripleTerm ::= triple
     opaqueTripleTerm      ::= triple
 
-**Non context-free syntactic condition:** 
-A graph can not have two triples with the same annotation and distinct opaque triple terms.
+#### Notes:
+* Observe that RDF 1.1 is always well formed.
 
 ## RDF SEMANTICS
 
@@ -95,10 +95,10 @@ RDF semantics restricts interpretations as follows:
 A _RDF interpretation_ `I` is a _RDF model_ of a graph `g` &nbsp; if and only if
 
 * `∃ A . [I+A](g) = TRUE` &nbsp; and
-* all the RDF 1.1 metamodelling crap &nbsp; and
-* all the RDF 1.1 axiomatic triples crap &nbsp; and
-* ⏩ <span style="color:blue;">more metamodelling crap &nbsp; </span> ⏪️ and 
-* ⏩ <span style="color:blue;">more axiomatic triples crap </span> ⏪️
+* all the RDF 1.1 metamodelling stuff &nbsp; and
+* all the RDF 1.1 axiomatic triples stuff &nbsp; and
+* ⏩ <span style="color:blue;">metamodelling characterising reification </span> ⏪️ &nbsp; and 
+* ⏩ <span style="color:blue;">axiomatic triples characterising reification </span> ⏪️
 
 The set of all RDF models of a graph `g` is called `rdf-models(g)`.
 
@@ -106,9 +106,6 @@ RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-m
 
 #### Notes:
 * RDF 1.1 RDF semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
-* Observe that RDF 1.1 is always well formed.
-
-
 
 
 
