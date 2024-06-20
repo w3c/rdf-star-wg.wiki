@@ -67,6 +67,11 @@ Note in the case of a subject replacement of a _named node expression_, this def
 :namedNode :p1 :o1 ; :p2 o2 ; ... ; :p :o .
 ```
 
+# Composition
+
+A named node expression can be composed within another named expression. For instance,
+
+
 
 
 
