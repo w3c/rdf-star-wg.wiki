@@ -71,7 +71,7 @@ Similarly,
 ```
 Person:JaneDoe Person:hasName [_:JaneDoeBirthName => Name:firstName "Jane" ; Name:lastName "Doe" ; a Name: ]. 
 ```
-resolves to
+resolves (expands) to
 ```
 Person:JaneDoe Person:hasName _:JaneDoeBirthName .
  _:JaneDoeBirthName Name:firstName "Jane" .
@@ -80,22 +80,7 @@ Person:JaneDoe Person:hasName _:JaneDoeBirthName .
 ```
 where _:JaneDoeBirthName is a named node identifier that is also a blank node. 
 
-
-
-
-The expression
-```
-[:namedNode => :p1 :o1 ; :p2 :o2 ; ...] .
- ```
-is a named Node expression that evaluates to the single node :namedNode. 
-
-```
-:namedNode :p1 :o1 .
-:namedNode :p2 :o2 .
-...
-```
-
-Such an expression can be used in either the subject, predicate or object position as follows:
+While the behavior of such named node expressions is the same, their effect are best shown if they are given as objects, predicates and subjects.
 
 ## As object:
 ```
@@ -116,7 +101,7 @@ As given above, the following named brace expression can be written as follows:
 Person:JaneDoe Person:hasName [Name:JaneDoeName => Name:firstName "Jane" ; Name:lastName "Doe"].
 Name:JaneDoeName a Name; Entity:dateStart "1998-03-07" ; Entity:dateEnd "2021-11-05".
 ```
-This creates a named node called `Name:JaneDoeName` bound with the first name and last name. This is then referenced in another set of triples indicating a range. This is equivalent to the RDF:
+This creates a named node identifier `Name:JaneDoeName` bound with the first name and last name. This is then referenced in another set of triples indicating a range. This expands to the RDF as:
 
 ```
 Person:JaneDoe Person:hasName Name:JaneDoeName .
@@ -124,19 +109,6 @@ Name:JaneDoeName Name:firstName "Jane" ; Name:lastName "Doe".
 Name:JaneDoeName a Name; Entity:dateStart "1998-03-07" ; Entity:dateEnd "2021-11-05".
 ```
 
-## As predicate:
-```
-:s [:namedNode => :p1 :o1 ; :p2 o2 ; ...] :o .
-```
-
-This evaluates to 
-
-```
-:s :namedNode :o .
-:namedNode :p1 :o1 .
-:namedNode ;p2 :o2 .
-...
-```
 ## As subject:
 ```
 [:namedNode => :p1 :o1 ; :p2 o2 ; ...] :p :o .
@@ -150,18 +122,48 @@ This evaluates to
 :namedNode ;p2 :o2 .
 ...
 ```
-Note in the case of a subject replacement of a _named node expression_, this defaults to the expression:
+**Note:** in the case of a subject replacement of a _named node expression_, this defaults to the expression:
 
 ```
 :namedNode :p1 :o1 ; :p2 o2 ; ... ; :p :o .
 ```
+## As predicate:
+```
+:s [:namedNode => :p1 :o1 ; :p2 o2 ; ...] :o .
+```
 
-# Composition
+This evaluates to 
+
+```
+:s :namedNode :o .
+:namedNode :p1 :o1 .
+:namedNode ;p2 :o2 .
+...
+```
+### Example
+```
+Person:JaneDoe [_:hasBigCoIdentifier => rdfs:subPropertyOf Person:hasEmployeeIdentifier; Identifier:hasAuthority Org:BigCo] "JD12345"^^xsd:string.
+```
+This expands to:
+```
+Person:JaneDoe _:hasBigCoIdentifier "JD12345"^^xsd:string .
+_:hasBigCoIdentifier rdfs:subPropertyOf Person:hasEmployeeIdentifier .
+_:hasBigCoIdentifier  Identifier:hasAuthority Org:BigCo .
+```
+**Note:** This syntactical form makes it possible to define local properties, which moves Turtle-Star into alignment with OpenCypher Create Constructs. See the Use Cases section below for more details.
+
+# Named Brace Expression Composition
 
 A named node expression can be composed within another named expression. For instance,
+```
+Actor:ElijahWood Actor:playedCharacter [ Character:Frodo => Character:inMovieSeries [MovieSeries:LordOfTheRings => MovieSeries:directedBy Director:PeterJackson]].
+```
+This expands to the RDF:
+```
+Actor:ElijahWood Actor:playedCharacter Character:Frodo .
+Character:Frodo Character:inMovieSeries MovieSeries:LordOfTheRings .
+MovieSeries:LordOfTheRings MovieSeries:directedBy Director:PeterJackson .
+```
+**Note:** This notation is similar to OpenCypher CREATE notation.
 
-
-
-
-
-
+--------
