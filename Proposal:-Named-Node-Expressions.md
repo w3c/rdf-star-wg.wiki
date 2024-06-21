@@ -352,16 +352,17 @@ Liz married several times over the years, including one person (Richard) twice.
 :liz
     :born "1945"; :died: "2014"; 
     :hasMarriages [(% :LizMarriages =>
-    [:LizJohnMarriage1 => :marriedTo :John; :from "1965"; :to "1974"; :endedBy :Divorce],
-    [:LizRichardMarriage1 => :marriedTo :Richard; :from "1975"; :to "1984"; :endedBy :Divorce 
-        :hasAnnotation :RichardAndLiz],
+    [:LizJohnMarriage1 => :marriedTo :John; :from "1965"; :to "1974"; :endedBy :Divorce;
+         :hasAnnotation [ :LizJohnQuestion => :hasComment "They separated in 1973, but the divorce
+         wasn't finalized until much later."]],
+    [:LizRichardMarriage1 => :marriedTo :Richard; :from "1975"; :to "1984"; :endedBy :Divorce ; 
+        :hasAnnotation [:RichardAndLiz => :title "Richard and Liz"; :by :HeddyLaHopper :published "1996"]],
     [:LizThomasMarriage1 => :marriedTo :Thomas; :from "1985"; :to "1994"; :endedBy :SpouseDeath],
-    [:LizRichardMarriage1 => :marriedTo :Richard; :from "1995"; :to "2004"; :endedBy :SpouseDeath, 
+    [:LizRichardMarriage1 => :marriedTo :Richard; :from "1995"; :to "2004"; :endedBy :SpouseDeath ; 
         :hasAnnotation :RichardAndLiz],
-    [:LizJamesMarriage1 => :marriedTo :James; :from "2005"; :to "2014"; :endedBy :Death]%) =>
+    [:LizJamesMarriage1 => :marriedTo :James; :from "2005"; :to "2014"; :endedBy :Death;]%) =>
        :hasAnnotations 
            [ :TheMerryMenOfLiz => :title "The Merry Men of Liz"; :by :VirginiaDeWolfe; :published "2015" ] .
-:RichardAndLiz "title "Richard and Liz"; :by :HeddyLaHopper :published "1996".
 ```
 This expands to the following RDF:
 ```
@@ -384,6 +385,14 @@ This expands to the following RDF:
 ```
 ## Comments
 This has become one of the testbed use cases for the RDF-Star working group, as it shows a number of different issues - How do you model a sequence of events, how do you annotate specific entries, and what are the links between reifications and assertions.
+
+Annotations are worth discussing first. An annotation is usually an external description or clarification of a given object. There are three annotation references in the above example, one talking about the set of all marriages of Liz, the second talking specifically about the marriages of Liz and Richard, and third raising a question about a date. In general, annotations apply to objects or much more rarely properties, not literal values, as an annotation is usually qualifying an event during which a state change occurred. 
+
+The use cases for reification here are considerably fewer than for using named node expressions and a generalized annotation ontology, and usually have to do with deep-level modelling. 
+
+Data modelling matters as well, here. There are a number of different ways that this could be modelled, but not all of them are unambiguous. 
+
+
 
 
 
