@@ -13,7 +13,7 @@ A **named node identifier ** is either a URI or blank node used by a named node 
 
 
 # Definition: Named Node Expression
-A **named node expression ** is a mechanism in Turtle to assign a named node identifier to an anonymous node, where the name can be either a fully qualified IRI or a named blank node, when the Turtle is parsed. 
+A **named node expression** is a mechanism in Turtle to assign a named node identifier to an anonymous node, where the name can be either a fully qualified IRI or a named blank node, when the Turtle is parsed. 
 
 ```
 ## BNF Notation
