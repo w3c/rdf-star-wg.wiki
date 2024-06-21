@@ -65,8 +65,11 @@ This evaluates to
 ...
 ```
 ### Example:
-
-
+As given above, the following named brace expression 
+```
+Person:JaneDoe Person:hasName [Name:JaneDoeName => Name:firstName "Jane" ; Name:lastName "Doe" ; a Name: ].
+Name:JaneDoeName a Name; Entity:dateStart "1998-03-07" ; Entity:dateEnd "2021-11-05".
+```
 
 ## As predicate:
 ```
