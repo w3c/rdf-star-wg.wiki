@@ -8,16 +8,24 @@ An **anonymous node** is a node in a graph that is created via notational means 
 # Definition: Named Blank Node
 A **named blank node** is a node in a graph that uses bnode notation to define a name that only has scope within a given Turtle file depiction of a graph, and that typically assigned as a bnode URI by the parser when the Turtle file is parsed. In this respect, named blank nodes are locally scoped. An anonymous node is not synonymous with a named blank node, as anonymous nodes, though most anonymous nodes are representable as blank nodes. An anonymous node is not referenceable at all within Turtle from outside the data structure, while a named blank node can be, so long as it is within the scope of a graph when encoded in Turtle.
 
+# Definition: Named Node Identifier
+A **named node identifier ** is either a URI or blank node used by a named node expression :
+
+
 # Definition: Named Node Expression
-A **named node expression ** is a mechanism in Turtle to assign a "name" to an anonymous node, where the name can be either a fully qualified IRI or a named blank node in the EBNF form:
+A **named node expression ** is a mechanism in Turtle to assign a named node identifier to an anonymous node, where the name can be either a fully qualified IRI or a named blank node, when the Turtle is parsed. 
 
 ```
-:namedNodeExpression: ::= :op: :namedNode: "=>" :partialExpression: :endOp: 
-:op: ::= "[" | "(" | "<<" | "{"
-:namedNode: ::= :iri" | "blankNode"
-:partialExpression ::= # Expression dependent upon :op:, see below
-:endOp: ::= "]", ")", ">>", "}" 
+## BNF Notation
+<namedNodeExpression> ::= <op> <namedNode> "=>" <partialExpression> <endOp> 
+<op> ::= "[" | "(" | "<<" | "{"
+<namedNode> ::= <iri> | <blankNode>
+; :partialExpression is an expression dependent upon :op:, see below
+<endOp> ::= "]" | ")" | ">>" | "}" 
 ```
+
+# Definition: Expansion
+An **expansion** is a translation from a Turtle-star form to an RDF form, in which all anonymous nodes have either been named or assigned bnode identifiers by the system if un-named (the default behavior in the absence of named node identifier).
 
 
 
