@@ -65,9 +65,16 @@ This evaluates to
 ...
 ```
 ### Example:
-As given above, the following named brace expression 
+As given above, the following named brace expression can be written as follows: 
 ```
-Person:JaneDoe Person:hasName [Name:JaneDoeName => Name:firstName "Jane" ; Name:lastName "Doe" ; a Name: ].
+Person:JaneDoe Person:hasName [Name:JaneDoeName => Name:firstName "Jane" ; Name:lastName "Doe"].
+Name:JaneDoeName a Name; Entity:dateStart "1998-03-07" ; Entity:dateEnd "2021-11-05".
+```
+This creates a named node called `Name:JaneDoeName` bound with the first name and last name. This is then referenced in another set of triples indicating a range. This is equivalent to the RDF:
+
+```
+Person:JaneDoe Person:hasName Name:JaneDoeName .
+Name:JaneDoeName Name:firstName "Jane" ; Name:lastName "Doe".
 Name:JaneDoeName a Name; Entity:dateStart "1998-03-07" ; Entity:dateEnd "2021-11-05".
 ```
 
