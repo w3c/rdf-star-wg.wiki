@@ -353,9 +353,11 @@ Liz married several times over the years, including one person (Richard) twice.
     :born "1945"; :died: "2014"; 
     :hasMarriages [(% :LizMarriages =>
     [:LizJohnMarriage1 => :marriedTo :John; :from "1965"; :to "1974"; :endedBy :Divorce],
-    [:LizRichardMarriage1 => :marriedTo :Richard; :from "1975"; :to "1984"; :endedBy :Divorce :hasAnnotation :RichardAndLiz],
+    [:LizRichardMarriage1 => :marriedTo :Richard; :from "1975"; :to "1984"; :endedBy :Divorce 
+        :hasAnnotation :RichardAndLiz],
     [:LizThomasMarriage1 => :marriedTo :Thomas; :from "1985"; :to "1994"; :endedBy :SpouseDeath],
-    [:LizRichardMarriage1 => :marriedTo :Richard; :from "1995"; :to "2004"; :endedBy :SpouseDeath, :hasAnnotation :RichardAndLiz],
+    [:LizRichardMarriage1 => :marriedTo :Richard; :from "1995"; :to "2004"; :endedBy :SpouseDeath, 
+        :hasAnnotation :RichardAndLiz],
     [:LizJamesMarriage1 => :marriedTo :James; :from "2005"; :to "2014"; :endedBy :Death]%) =>
        :hasAnnotations 
            [ :TheMerryMenOfLiz => :title "The Merry Men of Liz"; :by :VirginiaDeWolfe; :published "2015" ] .
