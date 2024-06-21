@@ -153,7 +153,7 @@ _:hasBigCoIdentifier  Identifier:hasAuthority Org:BigCo .
 ```
 **Note:** This syntactical form makes it possible to define local properties, which moves Turtle-Star into alignment with OpenCypher Create Constructs. See the Use Cases section below for more details.
 
-# Named Brace Expression Composition
+## Named Brace Expression Composition
 
 A named node expression can be composed within another named expression. For instance,
 ```
@@ -168,4 +168,224 @@ MovieSeries:LordOfTheRings MovieSeries:directedBy Director:PeterJackson .
 ```
 **Note:** This notation is similar to OpenCypher CREATE notation.
 
+# Definition: Named Parenthetical Expression
+
+A **Named Parenthetical Expression** is a way to name a linked list structure, frequently used for actions such as passing positional parameters in Turtle.
+
+## Syntax
+```
+:s :p ( :key1 => :item1, :key2 => :item2, :key3 => :item3 ...) .
+```
+This expands to:
+```
+:s :p :key1 .
+:key1 rdf:first :item1 .
+:key1 rdf:rest :key2 .
+:key2 rdf:first :item2 .
+:key2 rdf:rest :key3 .
+:key3 rdf:first :item3 .
+:key3 rdf:rest rdf:nil .
+```
+This creates a sequential linked list, with referenceable items. :key1 in this case also becomes the name of the linked list structure in toto.
+
+## Example
+```
+Book:TheFellowshipOfTheRing Book:hasChapters (
+:FOTRChapter1 => "A Long-expected Party",
+:FOTRChapter2 => "The Shadow of the Past",
+:FOTRChapter3 => "Three is Company",
+:FOTRChapter4 => "A Short Cut to Mushrooms")
+```
+This expands to
+```
+Book:TheFellowshipOfTheRing Book:hasChapters :FOTRChapter1 .
+:FOTRChapter1 rdf:first "A Long-expected Party".
+:FOTRChapter1 rdf:rest :FOTRChapter2 .
+:FOTRChapter2 rdf:first "The Shadow of the Past".
+:FOTRChapter2 rdf:rest :FOTRChapter3 .
+:FOTRChapter3 rdf:first "Three is Company",
+:FOTRChapter3 rdf:rest :FOTRChapter4 .
+:FOTRChapter4 rdf:first "A Short Cut to Mushrooms",
+:FOTRChapter4 rdf:rest :rdf:nil .
+```
+The most significant point to note here is that this is a linked list structure with named node identifiers, not a set. This means that it follows the same traversal pattern of any linked list. 
+
+Additionally, the objects of the rdf:first statement could themselves be bracket expressions:
+```
+Book:TheFellowshipOfTheRing Book:hasChapters (
+:FOTRChapter1 => [rdfs:label "A Long-expected Party"],
+:FOTRChapter2 => [rdfs:label "The Shadow of the Past"],
+:FOTRChapter3 => [rdfs:label "Three is Company"],
+:FOTRChapter4 => [rdfs:label "A Short Cut to Mushrooms"])
+```
+Equally, the older anonymous parenthetical expressions could be used, with bracketed expressions containing the identifier:
+```
+Book:TheFellowshipOfTheRing Book:hasChapters (
+[:FOTRChapter1 => rdfs:label "A Long-expected Party"]
+[:FOTRChapter1 => rdfs:label "The Shadow of the Past"]
+[:FOTRChapter1 => rdfs:label "Three is Company"]
+[:FOTRChapter1 => rdfs:label "A Short Cut to Mushrooms"])
+```
+**Editor's Note:** I'm uncertain about whether a comma, semi-colon, or space should be used to divide named parenthetical expressions. I'm leaning towards commas, because it makes the expressions look more like JSON, but arguments can be made for any of them.
+
+# Definition: Named Set Expressions
+
+A **Named Set Expression** is a way to name a set structure. Sets are somewhat invisible in RDF, but they have significant utility in Turtle. It uses the (* and *) notation, 
+
+## Syntax
+```
+:s :p (* namedNode => :item1,:item2,:item,... *)
+```
+This expands to:
+```
+:s :p :namedNode .
+:namedNode rdf:member :item1,:item2,:item3 .
+```
+## Example
+```
+:JaneDoe :hiredBand (* :Beatles => :John,:Paul,:George,:Ringo *).
+```
+expands to:
+```
+:JaneDoe :engagedBand :Beatles .
+:Beatles :rdf:member :John, :Paul, :George :Ringo .
+```
+**Note:** This scenario also illustrates how you can use composition to pass through an identifier:
+```
+:JaneDoe :hiredBand [(* :Beatles => :John,:Paul,:George,:Ringo *) => a RockBand:].
+```
+which expands as:
+```
+:JaneDoe :hiredBand :Beatles.
+:Beatles rdf:member :John,:Paul,:George,:Ringo .
+:Beatles a RockBand: .
+```
+Here, The named node `:Beatles` from the Named Set Expression then gets passed back in as the named node for the brace expression. 
+
+# Definition: Named Ordered Set Expressions
+
+A **Named Ordered Set Expression** is similar to a named set expression, except that instead of using the predicate rdf:member, it uses the predicates rdf:1,rdf:2,rdf:3, etc, where rdf:N is a subproperty of rdf:member. This is frequently an easier way of creating an ordered set, if there's no explicit need for insertion into the list.
+
+## Syntax
+```
+:s :p (% namedNode => :item1,:item2,:item3 %)
+```
+This expands to:
+```
+:s :p :namedNode .
+:namedNode rdf:1 :item1 ;
+           rdf:2 :item2 ;
+           rdf:3 :item3 .
+```
+## Example
+```
+Book:TheFellowshipOfTheRing Book:hasChapters (% :FOTRChapters =>
+"A Long-expected Party",
+"The Shadow of the Past",
+"Three is Company",
+"A Short Cut to Mushrooms" %).
+```
+This expands to:
+```
+Book:TheFellowshipOfTheRing Book:hasChapters :FOTRChapters .
+:FOTRChapters 
+    rdf:1 "A Long-expected Party" ;
+    rdf:2 "The Shadow of the Past" ;
+    rdf:3 "Three is Company" ;
+    rdf:4 "A Short Cut to Mushrooms" .
+```
+**Note:** This is especially useful for work with SPARQL, as it's easy to extract the number portion of each property, then sort it with the ORDER by property. This is often considerably more efficient than trying to walk a linked list. THe following will list the chapters in order:
+```
+SELECT ?chapterTitles where {
+    values {?book Book:FellowshipOfTheRing}
+    ?book Book:hasChapters ?chapter .
+    ?chapter ?prop ?chapterTitle .
+    bind(xs:integer(strafter(?prop,str(rdfs:))) as ?index.
+} order by ?index.
+```
+
+# Definition: Named Reified Expressions
+A **reification** is a data structure that gives the subject, predicate, object, and (optionally) graph of a given triple. A reification is not, itself, a triple.
+
+## Syntax
+### Anonymous reification:
+```
+:s :p << :s1 :p1 :o1 :g>> #similarly for subject and predicate positions
+```
+which expands to:
+```
+:s :p _:a1234 .
+_:a1234 rdf:s :s1 .
+_:a1234 rdf:p :p1 .
+_:a1234 rdf:o :o1 .
+_:a1234 rdf:g :g .
+```
+
+# Definition: Named graph expressions
+A named graph expression provides the same named node nomenclature to graph collections.
+## Syntax
+```
+:s :p {:graphName => :s1 :p1 :o1. :s2 :p2 :o2. ...}
+ #similarly for subject and predicate positions
+
+```
+This maps to Trig (Turtle + Graphs)
+```
+:s :p :graphName .
+:graphName {
+   :s1 :p1 :o1 . 
+   :s2 :p2 :o2. 
+   ... }
+```
+**Note:** This is something of an edge case, but is useful when graphs are used extensively and you are looking to annotate each graph entry. 
+
 --------
+# Use Cases
+The following give various use cases and their resolution using Named Node Expressions
+
+## Use Case: The Many Marriages of Liz
+### Illustrates: Serial or Overlapping Events and Annotation
+### Description
+Liz married several times over the years, including one person (Richard) twice.
+### Model
+```
+:liz
+    :born "1945"; :died: "2014"; 
+    :hasMarriages [(% :LizMarriages =>
+    [:LizJohnMarriage1 => :marriedTo :John; :from "1965"; :to "1974"; :endedBy :Divorce],
+    [:LizRichardMarriage1 => :marriedTo :Richard; :from "1975"; :to "1984"; :endedBy :Divorce :hasAnnotation :RichardAndLiz],
+    [:LizThomasMarriage1 => :marriedTo :Thomas; :from "1985"; :to "1994"; :endedBy :SpouseDeath],
+    [:LizRichardMarriage1 => :marriedTo :Richard; :from "1995"; :to "2004"; :endedBy :SpouseDeath, :hasAnnotation :RichardAndLiz],
+    [:LizJamesMarriage1 => :marriedTo :James; :from "2005"; :to "2014"; :endedBy :Death]%) =>
+       :hasAnnotations 
+           [ :TheMerryMenOfLiz => :title "The Merry Men of Liz"; :by :VirginiaDeWolfe; :published "2015" ] .
+:RichardAndLiz "title "Richard and Liz"; :by :HeddyLaHopper :published "1996".
+```
+This expands to the following RDF:
+```
+:Liz :hasMarriages :LizMarriages.
+:lizMarriages rdf:1 :LizJohnMarriage1 .
+:lizMarriages rdf:2 :LizRichardMarriage1 .
+:lizMarriages rdf:3 :LizThomasMarriage1.
+:lizMarriages rdf:4 :LizRichardMarriage2.
+:lizMarriages rdf:5 :LizJamesdMarriage1.
+:LizJohnMarriage1 :marriedTo :John; :from "1965"; :to "1974"; :endedBy :Divorce .
+:LizRichardMarriage1 :marriedTo :Richard; :from "1975"; :to "1984"; :endedBy :Divorce ; 
+     :hasAnnotation :RichardAndLiz .
+:LizThomasMarriage1 :marriedTo :Thomas; :from "1985"; :to "1994"; :endedBy :SpouseDeath .
+:LizRichardMarriage2 :marriedTo :Richard; :from "1995"; :to "2004"; :endedBy :SpouseDeath; 
+     :hasAnnotation :RichardAndLiz  .
+:LizJamesMarriage1 :marriedTo :James; :from "2005"; :to "2014"; :endedBy :Death.
+:LisMarriages :hasAnnotation :theMerryMenOfLiz .
+:theMerryMenOfLiz :title "The Merry Men of Liz"; :by :VirginiaDeWolfe; :published "2015".
+:RichardAndLiz "title "Richard and Liz"; :by :HeddyLaHopper :published "1996".
+```
+## Comments
+This has become one of the testbed use cases for the RDF-Star working group, as it shows a number of different issues - How do you model a sequence of events, how do you annotate specific entries, and what are the links between reifications and assertions.
+
+
+
+
+
+
+
