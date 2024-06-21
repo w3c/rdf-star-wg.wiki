@@ -20,15 +20,12 @@ A **named node expression** is a mechanism in Turtle to assign a named node iden
 <namedNodeExpression> ::= <op> <namedNode> "=>" <partialExpression> <endOp> 
 <op> ::= "[" | "(" | "<<" | "{"
 <namedNode> ::= <iri> | <blankNode>
-; :partialExpression is an expression dependent upon :op:, see below
+; :partialExpression is an expression dependent upon <op>, see below
 <endOp> ::= "]" | ")" | ">>" | "}" 
 ```
 
 # Definition: Expansion
-An **expansion** is a translation from a Turtle-star form to an RDF form, in which all anonymous nodes have either been named or assigned bnode identifiers by the system if un-named (the default behavior in the absence of named node identifier).
-
-
-
+An **expansion** is a translation from a Turtle-star form to an RDF form, in which all anonymous nodes have either been named or assigned node identifiers by the system if un-named (the default behaviour in the absence of named node identifier).
 
 # Definition
 
