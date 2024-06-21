@@ -9,7 +9,7 @@ An **anonymous node** is a node in a graph that is created via notational means 
 A **named blank node** is a node in a graph that uses bnode notation to define a name that only has scope within a given Turtle file depiction of a graph, and that typically assigned as a bnode URI by the parser when the Turtle file is parsed. In this respect, named blank nodes are locally scoped. An anonymous node is not synonymous with a named blank node, as anonymous nodes, though most anonymous nodes are representable as blank nodes. An anonymous node is not referenceable at all within Turtle from outside the data structure, while a named blank node can be, so long as it is within the scope of a graph when encoded in Turtle.
 
 # Definition: Named Node Identifier
-A **named node identifier ** is either a URI or blank node used by a named node expression :
+A **named node identifier** is either a URI or blank node used by a named node expression :
 
 
 # Definition: Named Node Expression
