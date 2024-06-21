@@ -142,7 +142,8 @@ This evaluates to
 ```
 ### Example
 ```
-Person:JaneDoe [_:hasBigCoIdentifier => rdfs:subPropertyOf Person:hasEmployeeIdentifier; Identifier:hasAuthority Org:BigCo] "JD12345"^^xsd:string.
+Person:JaneDoe [_:hasBigCoIdentifier => rdfs:subPropertyOf Person:hasEmployeeIdentifier; 
+     Identifier:hasAuthority Org:BigCo] "JD12345"^^xsd:string.
 ```
 This expands to:
 ```
@@ -156,7 +157,8 @@ _:hasBigCoIdentifier  Identifier:hasAuthority Org:BigCo .
 
 A named node expression can be composed within another named expression. For instance,
 ```
-Actor:ElijahWood Actor:playedCharacter [ Character:Frodo => Character:inMovieSeries [MovieSeries:LordOfTheRings => MovieSeries:directedBy Director:PeterJackson]].
+Actor:ElijahWood Actor:playedCharacter [ Character:Frodo => Character:inMovieSeries 
+      [MovieSeries:LordOfTheRings => MovieSeries:directedBy Director:PeterJackson]].
 ```
 This expands to the RDF:
 ```
