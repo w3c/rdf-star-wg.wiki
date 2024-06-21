@@ -53,7 +53,7 @@ Such an expression can be used in either the subject, predicate or object positi
 
 ## As object:
 ```
-:s :p [:namedNode :p1 :o1 ; :p2 o2 ; ...] .
+:s :p [:namedNode => :p1 :o1 ; :p2 o2 ; ...] .
 ```
 
 This evaluates to 
@@ -70,7 +70,7 @@ This evaluates to
 
 ## As predicate:
 ```
-:s [:namedNode :p1 :o1 ; :p2 o2 ; ...] :o .
+:s [:namedNode => :p1 :o1 ; :p2 o2 ; ...] :o .
 ```
 
 This evaluates to 
@@ -83,7 +83,7 @@ This evaluates to
 ```
 ## As subject:
 ```
-[:namedNode :p1 :o1 ; :p2 o2 ; ...] :p :o .
+[:namedNode => :p1 :o1 ; :p2 o2 ; ...] :p :o .
 ```
 
 This evaluates to 
