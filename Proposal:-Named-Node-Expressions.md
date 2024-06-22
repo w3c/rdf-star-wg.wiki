@@ -414,7 +414,7 @@ One other key distinction, The primary difference between the RDF and OpenCyper 
 When this gets parsed, `_:lizRichardMarriage1` and `_:lizRichardMarriage2` get resolved to system assigned URIs, but because they still have a common property label, they can still be queried from sparql as if they had the "same" property. This provides equivalence between the two models.
 
 
-## Use Case: 
+## Use Case: Color of the Sky
 ### Illustrates: Quoting Assertions
 ### Description
 Statements may exist without a guarantee that they are valid, and as such should not be with the graph, but should be available for reference. 
