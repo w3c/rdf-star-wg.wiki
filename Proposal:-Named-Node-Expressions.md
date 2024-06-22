@@ -392,8 +392,25 @@ The use cases for reification here are considerably fewer than for using named n
 
 Data modelling matters as well, here. There are a number of different ways that this could be modelled, but not all of them are unambiguous. 
 
+## Use Case: Hooray for Hollywood
+### Illustrates: OpenCypher Transformation and Composition
+### Description
+OpenCypher is the largest competitor to the RDF tool stack. 
+### Model
+[:ElijahWood => a Actor:] :playedCharacter [ [:Frodo => a Character:] => :inMovieSeries 
+      [[:LordOfTheRings => a MovieSeries: ] => :directedBy [ :PeterJackson => a Director:]]]]]
+      :born "1981-01-28".
 
+### Comments
+The notation that OpenCypher uses for CREATE statements (roughly the analog to Turtle in the RDF stack), makes extensive use of a similar named node expression format, though more limited in some respects. The composition aspect is doable without named nodes, but the named nodes often make it much easier to create effective labels on data structures.
 
+One other key distinction, The primary difference between the RDF and OpenCyper model has to do with way that labels are specified. Each edge in OpenCypher has an internal unique identifier, with the "label" of the link being a separate property. This way, edges are able to hold literal properties as well as have common "labels", because they store the subject and object node as identifiers in their model. Thus, in Open Cypher, Liz Marries Richard can be entered twice to refer to two distinct marriages, because "Marries" is just a label on a graph where you have two distinct edges. With named nodes, this can be expressed as follows:
+
+```
+:Liz [_:lizRichardMarriage1 => :label "Marries" ; :from "1975"; :to "1984"; :endedBy :Divorce] :Richard.
+:Liz [_:lizRichardMarriage2 => :label "Marries" ; :from "1995"; :to "2004"; :endedBy :SpouseDeath] :Richard.
+```
+When this gets parsed, `_:lizRichardMarriage1` and `_:lizRichardMarriage2` get resolved to system assigned URIs, but because they still have a common property label, they can still be referenced within the Turtle file. This provides equivalence between the two models.
 
 
 
