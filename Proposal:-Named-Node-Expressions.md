@@ -451,7 +451,7 @@ insert {
    ?r rdf:validatedAs ?isValid.
    filter(?isValue)
    }
-
+```
 This will then create the triple
 ```
 :EarthSky :hasColor :Blue .
