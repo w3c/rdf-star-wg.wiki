@@ -397,10 +397,11 @@ Data modelling matters as well, here. There are a number of different ways that 
 ### Description
 OpenCypher is the largest competitor to the RDF tool stack. 
 ### Model
+```
 [:ElijahWood => a Actor:] :playedCharacter [ [:Frodo => a Character:] => :inMovieSeries 
       [[:LordOfTheRings => a MovieSeries: ] => :directedBy [ :PeterJackson => a Director:]]]]]
       :born "1981-01-28".
-
+```
 ### Comments
 The notation that OpenCypher uses for CREATE statements (roughly the analog to Turtle in the RDF stack), makes extensive use of a similar named node expression format, though more limited in some respects. The composition aspect is doable without named nodes, but the named nodes often make it much easier to create effective labels on data structures.
 
@@ -410,8 +411,57 @@ One other key distinction, The primary difference between the RDF and OpenCyper 
 :Liz [_:lizRichardMarriage1 => :label "Marries" ; :from "1975"; :to "1984"; :endedBy :Divorce] :Richard.
 :Liz [_:lizRichardMarriage2 => :label "Marries" ; :from "1995"; :to "2004"; :endedBy :SpouseDeath] :Richard.
 ```
-When this gets parsed, `_:lizRichardMarriage1` and `_:lizRichardMarriage2` get resolved to system assigned URIs, but because they still have a common property label, they can still be referenced within the Turtle file. This provides equivalence between the two models.
+When this gets parsed, `_:lizRichardMarriage1` and `_:lizRichardMarriage2` get resolved to system assigned URIs, but because they still have a common property label, they can still be queried from sparql as if they had the "same" property. This provides equivalence between the two models.
 
+
+## Use Case: 
+### Illustrates: Quoting Assertions
+### Description
+Statements may exist without a guarantee that they are valid, and as such should not be with the graph, but should be available for reference. 
+### Model
+```
+<<:SkyIsGreen => :EarthSky :hasColor :Green>> :statedBy :john.
+<<:SkyIsBlue => :EarthSky :hasColor :Blue>> :statedBy :john.
+:SkyIsGreen :validatedAs false .
+:SkyIsBlue :validatedAs true .
+```
+These statements are equivalent to:
+```
+:SkyIsGreen rdf:s :EarthSky .
+:SkyIsGreen rdf:p :hasColor .
+:SkyIsGreen rdf:o :Green .
+:SkyIsGreen a rdf:Reification.
+:SkyIsGreen :validatedAs false .
+:SkyIsBlue rdf:s :EarthSky .
+:SkyIsBlue rdf:p :hasColor .
+:SkyIsBlue rdf:o :Blue.
+:SkyIsBlue :validatedAs true .
+:SkyIsBlue a rdf:Reification.
+```
+The validation statements may actually be added later, after some kind of process determines whether the statements are true or false. SPARQL Update can then be used to insert the statements AS triples, but only if they are properly validated:
+
+```
+insert {
+    ?s ?p o.
+} WHERE {
+   ?r a rdf:Reification .
+   ?r rdf:s ?s .
+   ?r rdf:p ?p .
+   ?r rdf:o ?o .
+   ?r rdf:validatedAs ?isValid.
+   filter(?isValue)
+   }
+
+This will then create the triple
+```
+:EarthSky :hasColor :Blue .
+```
+but not 
+```
+:EarthSky :hasColor :Green .
+```
+### Comments
+This is a simple use case but an important one because many knowledge graphs pull information from multiple data streams, and have to be validated before they are entered into a canonical graph. Reification represents one way of performing such validation.
 
 
 
