@@ -337,7 +337,9 @@ This maps to Trig (Turtle + Graphs)
    :s2 :p2 :o2. 
    ... }
 ```
-**Note:** This is something of an edge case, but is useful when graphs are used extensively and you are looking to annotate each graph entry. 
+
+__Note:__ This is something of an edge case, but is useful when graphs are used extensively and you are looking to annotate each graph entry. 
+
 --------
 # Use Cases
 The following give various use cases and their resolution using Named Node Expressions
