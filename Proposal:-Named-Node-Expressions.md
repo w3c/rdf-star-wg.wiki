@@ -338,24 +338,6 @@ This maps to Trig (Turtle + Graphs)
    ... }
 ```
 **Note:** This is something of an edge case, but is useful when graphs are used extensively and you are looking to annotate each graph entry. 
-
-# Definition: rdf:name
-In the absence of a named node expression syntax, an alternative formulation of this would be to create a syntax rdf:name that creates a name for an anonymous node, albeit at the RDF rather than Turtle level. 
-## Syntax
-```
-:s :p [rdf:name :someName ; :p1 :o1, :p2 :o2] .
-```
-This maps to:
-```
-:s :p _:b1 .
-_:b1 rdf:name :someName.
-_:b1 :p1 :o1 .
-_:b1 :p2 :o2 .
-```
-Note that this indicates that `_:b1` can be indirectly referred to as `:someName` .
-
-**Comment**: This is not ideal, in that you need to dereference the "named" node to get the corresponding anonymous node, but it does provide a way to retrieve this node. 
-
 --------
 # Use Cases
 The following give various use cases and their resolution using Named Node Expressions
