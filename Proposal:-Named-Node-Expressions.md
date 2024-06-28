@@ -356,24 +356,6 @@ Note that this indicates that `_:b1` can be indirectly referred to as `:someName
 
 **Comment**: This is not ideal, in that you need to dereference the "named" node to get the corresponding anonymous node, but it does provide a way to retrieve this node. 
 
-
-
-
-
- #similarly for subject and predicate positions
-
-```
-This maps to Trig (Turtle + Graphs)
-```
-:s :p :graphName .
-:graphName {
-   :s1 :p1 :o1 . 
-   :s2 :p2 :o2. 
-   ... }
-```
-**Note:** This is something of an edge case, but is useful when graphs are used extensively and you are looking to annotate each graph entry. 
-
-
 --------
 # Use Cases
 The following give various use cases and their resolution using Named Node Expressions
