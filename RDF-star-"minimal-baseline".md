@@ -1,21 +1,24 @@
-# RDF-star profile "transparent" - aka minimal baseline (DRAFT 2024.05.01)
+# RDF-star profile "transparent" - aka minimal baseline (DRAFT 2024.06.28)
 
 ## ABSTRACT SYNTAX
 
-    graph      ::= ( triple | reifier rdf:reifies tripleTerm )*
-    triple     ::= subject predicate object
-    subject    ::= iri | BlankNode
-    predicate  ::= iri_but_rdf:reifies 
-    object     ::= iri | BlankNode | literal
-    reifier    ::= iri | BlankNode  
-    tripleTerm ::= triple
+    graph                 ::= triple*
+    triple                ::= subject predicate object
+    subject               ::= NoLiteralTerm
+    predicate             ::= iri 
+    object                ::= term
+    NoLiteralAtomicTerm   ::= iri | BlankNode
+    atomicTerm            ::= NoLiteralAtomicTerm | literal
+    NoLiteralTerm         ::= NoLiteralAtomicTerm | tripleTerm
+    term                  ::= NoLiteralTerm | literal
+    tripleTerm            ::= triple
 
 #### Notes:
-* RDF 1.1 syntax is the above without the _tripleTerm_ category.
+* RDF 1.1 syntax is the above without the _tripleTerm_ category and its dependents.
 * A _term_ is denoted by `r`, a _triple_ by `t`, and a _graph_ by `g`.
 * Given a _triple_ `t`, we denote the subject, predicate, object of `t` as `t.s`, `t.p`, `t.o`, respectively.
 
-## SEMANTICS
+## SIMPLE SEMANTICS
 
 An RDF simple interpretation `I` is a structure <`IR`, `IP`, `IS`, `IL`, `IEXT`<span style="color:blue;">, `RE`</span>> consisting of:
 
@@ -30,7 +33,7 @@ An RDF simple interpretation `I` is a structure <`IR`, `IP`, `IS`, `IL`, `IEXT`<
 
 <p/>
 
-Given `I` and `A`, the function `[I+A](.)` is defined over _terms_, _triples_, and _graphs_ as follows.
+Given `I` and `A`, the function `[I+A](.)` is defined over _terms_, _triples_, and _graphs_, and the function `[[I+A]](.)` is defined over _terms_, as follows.
 
 * `[I+A](r) = IS(r)`    &nbsp; if `r` is a _iri_
 * `[I+A](r) = IL(r)`    &nbsp; if `r` is a _literal_
@@ -43,12 +46,55 @@ Given `I` and `A`, the function `[I+A](.)` is defined over _terms_, _triples_, a
   
 * `[I+A](g) = TRUE` &nbsp; if and only if &nbsp; ` ∀ t ∈ g . [I+A](t) = TRUE`
 
-An interpretation `I` is a _model_ of a graph `g` &nbsp; if and only if &nbsp; `∃ A . [I+A](g) = TRUE`.
+A _simple interpretation_ `I` is a _model_ of a graph `g` &nbsp; if and only if &nbsp; `∃ A . [I+A](g) = TRUE`.
 
 The set of all models of a graph `g` is called `models(g)`.
 
 Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models(g')`.
 
 #### Notes:
-* RDF 1.1 semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks, involving the _tripleTerm_ category.
+* RDF 1.1 simple semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
+
+## ABSTRACT SYNTAX OF WELL FORMED RDF
+
+    graph                 ::= triple*
+    triple                ::= ( subject predicate object ) | 
+                              ( reifier rdf:reifies transparentTripleTerm )
+    subject               ::= noLiteralAtomicTerm
+    predicate             ::= iri_but_rdf:reifies
+    object                ::= atomicTerm
+    noLiteralAtomicTerm   ::= iri | BlankNode
+    atomicTerm            ::= noLiteralAtomicTerm | literal
+    noLiteralTerm         ::= noLiteralAtomicTerm | tripleTerm
+    term                  ::= noLiteralTerm | literal
+    reifier               ::= subject  
+    annotation            ::= object  
+    tripleTerm            ::= triple
+
+#### Notes:
+* Observe that RDF 1.1 is always well formed.
+
+## RDF SEMANTICS
+
+RDF semantics is defined over the _well formed_ fragment of RDF.<br/>
+RDF semantics restricts interpretations as follows:
+
+A _RDF interpretation_ `I` is a _RDF model_ of a graph `g` &nbsp; if and only if
+
+* `∃ A . [I+A](g) = TRUE` &nbsp; and
+* all the RDF 1.1 metamodelling stuff &nbsp; and
+* all the RDF 1.1 axiomatic triples stuff &nbsp; and
+* ⏩ <span style="color:blue;">metamodelling characterising reification </span> ⏪️ &nbsp; and 
+* ⏩ <span style="color:blue;">axiomatic triples characterising reification </span> ⏪️
+
+The set of all RDF models of a graph `g` is called `rdf-models(g)`.
+
+RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-models(g')`.
+
+#### Notes:
+* RDF 1.1 RDF semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
+
+
+
+
 
