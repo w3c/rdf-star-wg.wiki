@@ -326,7 +326,7 @@ A named graph expression provides the same named node nomenclature to graph coll
 ## Syntax
 ```
 :s :p {:graphName => :s1 :p1 :o1. :s2 :p2 :o2. ...}
- #similarly for subject and predicate positions
+similarly for subject and predicate positions
 
 ```
 This maps to Trig (Turtle + Graphs)
