@@ -59,7 +59,7 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 
     graph                 ::= triple*
     triple                ::= ( subject predicate object ) | 
-                              ( reifier rdf:reifies transparentTripleTerm )
+                              ( reifier rdf:reifies tripleTerm )
     subject               ::= noLiteralAtomicTerm
     predicate             ::= iri_but_rdf:reifies
     object                ::= atomicTerm
@@ -68,7 +68,6 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
     noLiteralTerm         ::= noLiteralAtomicTerm | tripleTerm
     term                  ::= noLiteralTerm | literal
     reifier               ::= subject  
-    annotation            ::= object  
     tripleTerm            ::= triple
 
 #### Notes:
