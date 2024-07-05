@@ -58,10 +58,11 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 ## ABSTRACT SYNTAX OF WELL FORMED RDF
 
     graph                 ::= triple*
-    triple                ::= ( subject predicate object ) | 
+    triple                ::= ( subject atomicPredicate object ) | 
                               ( reifier rdf:reifies tripleTerm )
     subject               ::= noLiteralAtomicTerm
-    predicate             ::= iri_but_rdf:reifies
+    atomicPredicate       ::= iri_but_rdf:reifies
+    predicate             ::= atomicPredicate | rdf:reifies
     object                ::= atomicTerm
     noLiteralAtomicTerm   ::= iri | BlankNode
     atomicTerm            ::= noLiteralAtomicTerm | literal
