@@ -9,8 +9,7 @@ In a pseudo-BNF where:
 Regular:
 
     graph                 ::= triple*
-    triple                ::= subject IRI object
-    subject               ::= namedNode
+    triple                ::= namedNode IRI object
     object                ::= namedNode | Literal
     namedNode             ::= IRI | BlankNode
 
@@ -37,9 +36,8 @@ Allows triples as objects (called triple terms).
 Well-formed  (*normative*):
 
     graph                 ::= triple*
-    triple                ::= ( subject regularPredicate object ) |
-                              ( subject rdf:reifies triple )
-    subject               ::= namedNode
+    triple                ::= ( namedNode regularPredicate object ) |
+                              ( namedNode rdf:reifies triple )
     regularPredicate      ::= IRI ≠ rdf:reifies
     object                ::= namedNode | Literal
     namedNode             ::= IRI | BlankNode
@@ -60,10 +58,9 @@ Generalized (*non-normative*; may be used to represent results of entailment):
 Well-formed including type-well-formed (*non-normative*):
 
     graph                 ::= triple*
-    triple                ::= ( subject regularPredicate object ) |
-                              ( subject rdf:type namedNode ) |
-                              ( subject rdf:reifies triple )
-    subject               ::= namedNode
+    triple                ::= ( namedNode regularPredicate object ) |
+                              ( namedNode rdf:type namedNode ) |
+                              ( namedNode rdf:reifies triple )
     regularPredicate      ::= IRI ∉ {rdf:type, rdf:reifies}
     object                ::= namedNode | Literal
     namedNode             ::= IRI | BlankNode
@@ -73,12 +70,11 @@ Prohibits literals as types.
 Well-formed including type-well-formed (*non-normative*) and list-well-formed (*non-normative*):
 
     graph                 ::= triple*
-    triple                ::= ( subject regularPredicate object ) |
-                              ( subject rdf:type namedNode ) |
+    triple                ::= ( namedNode regularPredicate object ) |
+                              ( namedNode rdf:type namedNode ) |
                               ( BlankNode rdf:first object ) |
                               ( BlankNode rdf:rest object ) |
-                              ( subject rdf:reifies triple )
-    subject               ::= namedNode
+                              ( namedNode rdf:reifies triple )
     regularPredicate      ::= IRI ∉ {rdf:type, rdf:reifies, rdf:first, rdf:rest}
     object                ::= namedNode | Literal
     namedNode             ::= IRI | BlankNode
