@@ -59,9 +59,9 @@ Well-formed including type-well-formed (*non-normative*):
 
     graph                 ::= triple*
     triple                ::= ( namedNode regularPredicate object ) |
-                              ( namedNode rdf:type namedNode ) |
-                              ( namedNode rdf:reifies triple )
-    regularPredicate      ::= IRI ∉ {rdf:type, rdf:reifies}
+                              ( namedNode rdf:reifies triple ) |
+                              ( namedNode rdf:type namedNode )
+    regularPredicate      ::= IRI ∉ {rdf:reifies, rdf:type}
     object                ::= namedNode | Literal
     namedNode             ::= IRI | BlankNode
 
@@ -71,11 +71,11 @@ Well-formed including type-well-formed (*non-normative*) and list-well-formed (*
 
     graph                 ::= triple*
     triple                ::= ( namedNode regularPredicate object ) |
+                              ( namedNode rdf:reifies triple ) |
                               ( namedNode rdf:type namedNode ) |
                               ( BlankNode rdf:first object ) |
-                              ( BlankNode rdf:rest object ) |
-                              ( namedNode rdf:reifies triple )
-    regularPredicate      ::= IRI ∉ {rdf:type, rdf:reifies, rdf:first, rdf:rest}
+                              ( BlankNode rdf:rest object )
+    regularPredicate      ::= IRI ∉ {rdf:reifies, rdf:type, rdf:first, rdf:rest}
     object                ::= namedNode | Literal
     namedNode             ::= IRI | BlankNode
 
