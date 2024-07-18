@@ -1,5 +1,8 @@
 # Versions of The RDF Abstract Syntax [DRAFT]
 
+> [!Warning]
+> This is a basis for discussion, and does not represent the current [baseline](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22minimal-baseline%22).
+
 In a pseudo-BNF where:
 * Terminals begin with an upper-case character.
 * Exclusions are allowed (using `≠` or `∉`).
@@ -21,17 +24,26 @@ Generalized (*non-normative*; may be used to represent results of entailment):
 
 ## RDF 1.2
 
-Basis (allows ill-formed; normative but incomplete?):
+Agreed baseline (allows ill-formed; normative but incomplete?):
 
     graph                 ::= triple*
-    triple                ::= namedNode IRI object
+    triple                ::= namedOrTriple IRI object
     object                ::= namedNode | Literal | triple
+    namedOrTriple         ::= namedNode | triple
     namedNode             ::= IRI | BlankNode
 
-Allows triples as objects (called triple terms).
+Allows triples as subjects and objects (called triple terms).
 
 > [!Note]
-> *Rationale*: This adds complexity, due to the now recursive definition of a triple. Triples as objects are deemed necessary to have a fixed point *reference* to the relationship it denotes. Only add as little as is necessary, since taking away what is added is a breaking change.
+> *Opinion* (held by: @niklasl): This adds complexity, due to the now recursive definition of a triple. Triples as objects are deemed necessary to have a fixed point *reference* to the relationship it denotes. We should only add that. *Rationale*: Only add as little as is necessary, since taking away what is added is a breaking change. That would make for a more minimal addition:
+> ```
+>    graph                 ::= triple*
+>    triple                ::= namedNode IRI object
+>    object                ::= namedNode | Literal | triple
+>    namedNode             ::= IRI | BlankNode
+> ```
+
+Allows triples as objects (called triple terms).
 
 Well-formed  (*normative*):
 
