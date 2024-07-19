@@ -1,4 +1,4 @@
-# RDF-star profile "transparent" - aka minimal baseline (DRAFT 2024.06.28)
+# RDF-star profile "transparent" - aka minimal baseline (VOTED 2024.07.19)
 
 ## ABSTRACT SYNTAX
 
