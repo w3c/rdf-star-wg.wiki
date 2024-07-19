@@ -53,4 +53,20 @@ which introduces a new edge identifier _:g1 for the existing edge originally ide
 
 Note that the above entailments are the only ones involving bnodes as edge identifiers, so that a bnode denoting an edge identifier will never be associated to any other edge. Therefore, "functionality" of rdf:reifies is always implicitly satisfied in this scenario.
 
-Finally, the LPG data encoded in RDF as above can be extended, without changing the base encoding, by adding more RDFS, SHACL, OWL schema information.
+Finally, the LPG data encoded in RDF as above can be extended, without changing the base encoding, by adding more RDF, RDFS, SHACL, OWL schema information.
+For example we can add any or all of the following:
+
+    :e1 a :transaction .
+    :e2 a :transaction .
+    
+    :e1 :sourceOfTransaction :a1 .
+    :e1 :targetOfTransaction :a2.
+    :e2 :sourceOfTransaction :a2 .
+    :e2 :targetOfTransaction :a3.
+    
+    :a1 :TRANSACTION :a2 .
+    :a2 :TRANSACTION :a3 .
+    
+    :a1 :hasTransactionOn "2002-09-24Z"^^xsd:date .
+    
+    etc
