@@ -1,4 +1,4 @@
-# RDF-star and LPGs (DRAFT 2024.06.28)
+# RDF-star and LPGs (DRAFT 2024.07.19)
 
     CREATE (a1:Account {accountNumber: 1})
     CREATE (a2:Account {accountNumber: 2})
@@ -16,12 +16,12 @@
     :a3 a :Account ;
       :accountNumber 3 .
     
-    << :e1 | :a1 :TRANSACTION :a2 >> ;
+    << :e1 | :a1 :TRANSACTION :a2 >>
       :amount 1000 ;
       :currency "gbp" ;
       :date "2002-09-24Z"^^xsd:date .
       
-    << :e2 | :a2 :TRANSACTION :a3 >> ;
+    << :e2 | :a2 :TRANSACTION :a3 >>
       :amount 900 ;
       :currency "gbp" ;
       :date "2002-10-03Z"^^xsd:date .
