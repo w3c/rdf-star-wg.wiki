@@ -1,72 +1,97 @@
-# RDF-star and LPGs (DRAFT 2024.07.19)
+# RDF-star baseline (WORKING DRAFT 2024.07.22)
 
-    CREATE (a1:Account {accountNumber: 1})
-    CREATE (a2:Account {accountNumber: 2})
-    CREATE (a3:Account {accountNumber: 3})
-    
-    CREATE (a1)-[:TRANSACTION {amount: 1000, currency: "gbp", date: "2002-09-24Z"}]->(a2)
-    CREATE (a2)-[:TRANSACTION {amount: 900, currency: "gbp", date: "2002-10-03Z"}]->(a3)
+## ABSTRACT SYNTAX
 
-<-->
+    graph                 ::= triple*
+    triple                ::= tripleStructure
+    tripleStructure       ::= subject predicate object
+    subject               ::= NoLiteralTerm
+    predicate             ::= iri 
+    object                ::= term
+    NoLiteralAtomicTerm   ::= iri | BlankNode
+    atomicTerm            ::= NoLiteralAtomicTerm | literal
+    NoLiteralTerm         ::= NoLiteralAtomicTerm | tripleTerm
+    term                  ::= NoLiteralTerm | literal
+    tripleTerm            ::= tripleStructure
 
-    :a1 a :Account ; 
-      :accountNumber 1 .
-    :a2 a :Account ;
-      :accountNumber 2 .
-    :a3 a :Account ;
-      :accountNumber 3 .
-    
-    << :e1 | :a1 :TRANSACTION :a2 >>
-      :amount 1000 ;
-      :currency "gbp" ;
-      :date "2002-09-24Z"^^xsd:date .
-      
-    << :e2 | :a2 :TRANSACTION :a3 >>
-      :amount 900 ;
-      :currency "gbp" ;
-      :date "2002-10-03Z"^^xsd:date .
+#### Notes:
+* RDF 1.1 syntax is the above without the _tripleTerm_ category and its dependents.
+* A _term_ is denoted by `r`, a _triple_ by `t`, and a _graph_ by `g`.
+* Given a _triple structure_ `s`, we denote the subject, predicate, object of `s` as `s.s`, `s.p`, `s.o`, respectively.
+
+## SIMPLE SEMANTICS
+
+An RDF simple interpretation `I` is a structure <`IR`, `IP`, `IS`, `IL`, `IEXT`<span style="color:blue;">, `RE`</span>> consisting of:
+
+1. A non-empty set `IR` of _resources_, called the domain or universe of `I`.
+2. A set `IP`, called the set of _properties_ of `I`.
+3. A mapping `IS` from IRIs into `IR ⋃ IP`, called the _interpretation_ of IRIs.
+4. A partial mapping `IL` from _literal_ into `IR`, called the _interpretation_ of literals.
+5. A mapping `IEXT` from `IP` into `2`<sup>`IR x IR`</sup>, called the _extension_ of properties.
+6. ⏩ <span style="color:blue;">An injective function `RE` from `IR x IP x IR` into `IR`, called the _denotation_ of triple terms.</span> ⏪
+
+`A` is a mapping from _BlankNode_ to `IR`.
+
+<p/>
+
+Given `I` and `A`, the function `[I+A](.)` is defined over _terms_, _triples_, and _graphs_, and the function `[[I+A]](.)` is defined over _terms_, as follows.
+
+* `[I+A](r) = IS(r)`    &nbsp; if `r` is a _iri_
+* `[I+A](r) = IL(r)`    &nbsp; if `r` is a _literal_
+* ⏩ <span style="color:blue;">`[I+A](r) = RE([I+A](r.s), [I+A](r.p), [I+A](r.o))`    &nbsp; if `r` is a _tripleTerm_ </span> ⏪️
+* `[I+A](r) = A(r)`     &nbsp; if `r` is a _BlankNode_
+
+<p/>
+
+* `[I+A](t) = TRUE` &nbsp; if and only if &nbsp; `<[I+A](t.s), [I+A](t.o)> ∈ IEXT([I+A](t.p))` <span style="color:red;">
   
+* `[I+A](g) = TRUE` &nbsp; if and only if &nbsp; ` ∀ t ∈ g . [I+A](t) = TRUE`
 
-### OBSERVATIONS:
+A _simple interpretation_ `I` is a _model_ of a graph `g` &nbsp; if and only if &nbsp; `∃ A . [I+A](g) = TRUE`.
 
-- Node identifiers, node labels, edge identifiers, and edge labels are denoted by IRIs.
-- Keys are denoted by IRIs, and values are denoted by literals.
+The set of all models of a graph `g` is called `models(g)`.
 
-- Triple terms have transparent semantics.
-- Triple terms involve node identifiers as subject and object and an edge label as property.
-- Reifiers denote edge identifiers.
+Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models(g')`.
 
-IN THIS SCENARIO, the ONLY simple entailments involving triple terms are due to the bnode abstraction rule of simple entailment.
-E.g., the following is entailed:
+#### Notes:
+* RDF 1.1 simple semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
 
-    :e1 rdf:reifies <<(_:n1 :TRANSACTION _:n2)>> .
-    :e1 :amount _:v1 ;
+## ABSTRACT SYNTAX OF WELL FORMED RDF
 
-These entailments can be considered as harmless in this scenario; e.g., by discarding any triple with a triple term involving bnodes.
+    graph                 ::= triple*
+    triple                ::= tripleStructure
+    tripleStructure       ::= ( subject atomicPredicate object ) | 
+                              ( reifier rdf:reifies tripleTerm )
+    subject               ::= noLiteralAtomicTerm
+    atomicPredicate       ::= iri_but_rdf:reifies
+    predicate             ::= atomicPredicate | rdf:reifies
+    object                ::= atomicTerm
+    noLiteralAtomicTerm   ::= iri | BlankNode
+    atomicTerm            ::= noLiteralAtomicTerm | literal
+    noLiteralTerm         ::= noLiteralAtomicTerm | tripleTerm
+    term                  ::= noLiteralTerm | literal
+    reifier               ::= subject  
+    tripleTerm            ::= tripleStructure
 
-Another case would be the entailment:
+#### Notes:
+* Observe that RDF 1.1 is always well formed.
 
-    _:g1 rdf:reifies <<(:a1 :TRANSACTION :a2)>> .
-    _:g1 :amount 900 ;
+## RDF SEMANTICS
 
-which introduces a new edge identifier _:g1 for the existing edge originally identified by :e1. Note that all the entailments in which the new edge identifier _:g1 is involved are exactly the same the ones in which the original edge identifier :e1 is involved. These entailments can be considered as harmless in this scenario; e.g., by discarding all the duplicate triples with bnodes.
+RDF semantics is defined over the _well formed_ fragment of RDF.<br/>
+RDF semantics restricts interpretations as follows:
 
-Note that the above entailments are the only ones involving bnodes as edge identifiers, so that a bnode denoting an edge identifier will never be associated to any other edge. Therefore, "functionality" of rdf:reifies is always implicitly satisfied in this scenario.
+A _RDF interpretation_ `I` is a _RDF model_ of a graph `g` &nbsp; if and only if
 
-Finally, the LPG data encoded in RDF as above can be extended, without changing the base encoding, by adding more RDF, RDFS, SHACL, OWL schema information.
-For example we can add any or all of the following:
+* `∃ A . [I+A](g) = TRUE` &nbsp; and
+* all the RDF 1.1 metamodelling stuff &nbsp; and
+* all the RDF 1.1 axiomatic triples stuff &nbsp; and
+* ⏩ <span style="color:blue;">metamodelling characterising reification </span> ⏪️ &nbsp; and 
+* ⏩ <span style="color:blue;">axiomatic triples characterising reification </span> ⏪️
 
-    :e1 a :transaction .
-    :e2 a :transaction .
-    
-    :e1 :sourceOfTransaction :a1 .
-    :e1 :targetOfTransaction :a2.
-    :e2 :sourceOfTransaction :a2 .
-    :e2 :targetOfTransaction :a3.
-    
-    :a1 :TRANSACTION :a2 .
-    :a2 :TRANSACTION :a3 .
-    
-    :a1 :hasTransactionOn "2002-09-24Z"^^xsd:date .
-    
-    etc
+The set of all RDF models of a graph `g` is called `rdf-models(g)`.
+
+RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-models(g')`.
+
+#### Notes:
+* RDF 1.1 RDF semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
