@@ -3,7 +3,8 @@
 ## ABSTRACT SYNTAX
 
     graph                 ::= triple*
-    triple                ::= subject predicate object
+    triple                ::= tripleStructure
+    tripleStructure       ::= subject predicate object
     subject               ::= NoLiteralTerm
     predicate             ::= iri 
     object                ::= term
@@ -11,7 +12,7 @@
     atomicTerm            ::= NoLiteralAtomicTerm | literal
     NoLiteralTerm         ::= NoLiteralAtomicTerm | tripleTerm
     term                  ::= NoLiteralTerm | literal
-    tripleTerm            ::= triple
+    tripleTerm            ::= tripleStructure
 
 #### Notes:
 * RDF 1.1 syntax is the above without the _tripleTerm_ category and its dependents.
@@ -58,7 +59,8 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 ## ABSTRACT SYNTAX OF WELL FORMED RDF
 
     graph                 ::= triple*
-    triple                ::= ( subject atomicPredicate object ) | 
+    triple                ::= tripleStructure
+    tripleStructure       ::= ( subject atomicPredicate object ) | 
                               ( reifier rdf:reifies tripleTerm )
     subject               ::= noLiteralAtomicTerm
     atomicPredicate       ::= iri_but_rdf:reifies
@@ -69,7 +71,7 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
     noLiteralTerm         ::= noLiteralAtomicTerm | tripleTerm
     term                  ::= noLiteralTerm | literal
     reifier               ::= subject  
-    tripleTerm            ::= triple
+    tripleTerm            ::= tripleStructure
 
 #### Notes:
 * Observe that RDF 1.1 is always well formed.
