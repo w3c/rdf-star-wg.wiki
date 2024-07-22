@@ -16,8 +16,8 @@
 
 #### Notes:
 * RDF 1.1 syntax is the above without the _tripleTerm_ category and its dependents.
-* A _term_ is denoted by `r`, a _triple_ or a _triple term_ by `t`, and a _graph_ by `g`.
-* Given a _triple_ or a _triple term_ `t`, we denote the subject, predicate, object of `t` as `t.s`, `t.p`, `t.o`, respectively.
+* A _term_ is denoted by `r`, a _triple_ by `t`, and a _graph_ by `g`.
+* Given a _triple structure_ `s`, we denote the subject, predicate, object of `s` as `s.s`, `s.p`, `s.o`, respectively.
 
 ## SIMPLE SEMANTICS
 
@@ -95,3 +95,8 @@ RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-m
 
 #### Notes:
 * RDF 1.1 RDF semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
+
+
+
+
+
