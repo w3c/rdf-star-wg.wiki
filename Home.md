@@ -5,11 +5,9 @@ Welcome to the RDF-star working group wiki!
 * [[RDF terminology]]
 * [[Scribes]]
 * RDF-star syntax and semantics:
-  * [[RDF-star "baseline"]]
-  * [[RDF-star "baseline with IRI opacity"]]
-  * [[RDF-star "minimal baseline"]]
-  * [[RDF‐star examples of profiles]]
+  * [[RDF-star "minimal baseline"]] (VOTED 2024.07.18)
   * [[RDF-star and LPGs]]
+  * [[RDF‐star examples of profiles]] (old)
 * [[systems and acronyms]]
 * [[Task forces]]
 * [[Text Direction considerations]]
