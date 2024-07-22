@@ -95,8 +95,3 @@ RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-m
 
 #### Notes:
 * RDF 1.1 RDF semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
-
-
-
-
-
