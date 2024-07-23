@@ -1,8 +1,8 @@
 # RDF-star and LPGs (DRAFT 2024.07.23)
 
-    CREATE (a1:Account {accountNumber: 1})
-    CREATE (a2:Account {accountNumber: 2})
-    CREATE (a3:Account {accountNumber: 3})
+    CREATE (a1:Account:FinancialOperation {accountNumber: 1})
+    CREATE (a2:Account:FinancialOperation {accountNumber: 2})
+    CREATE (a3:Account:FinancialOperation {accountNumber: 3})
     
     CREATE (a1)-[:TRANSACTION {amount: 1000, currency: "gbp", date: "2002-09-24Z"}]->(a2)
     CREATE (a1)-[:TRANSACTION {amount: 500, currency: "eur", date: "2003-10-24Z"}]->(a2)
@@ -10,11 +10,11 @@
 
 <-->
 
-    :a1 a :Account ; 
+    :a1 a :Account , FinancialOperation ; 
       :accountNumber 1 .
-    :a2 a :Account ;
+    :a2 a :Account , FinancialOperation ;
       :accountNumber 2 .
-    :a3 a :Account ;
+    :a3 a :Account , FinancialOperation ;
       :accountNumber 3 .
     
     << :e1 | :a1 :TRANSACTION :a2 >>
