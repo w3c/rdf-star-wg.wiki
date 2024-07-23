@@ -8,6 +8,7 @@ Welcome to the RDF-star working group wiki!
   * [[RDF-star "minimal baseline"]] (VOTED 2024.07.18 - frozen)
   * [[RDF-star "working baseline"]] (working version)
   * [[RDF-star and LPGs]]
+  * [[RDF‐star baseline examples]]
   * [[RDF‐star examples of profiles]] (old)
 * [[systems and acronyms]]
 * [[Task forces]]
