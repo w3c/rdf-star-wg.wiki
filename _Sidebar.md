@@ -1,4 +1,4 @@
-Welcome to the RDF-star working group wiki!
+Summary of the RDF-star WG wiki.
 
 * [[Editor's guide]]
 * [[Meeting minutes]]
