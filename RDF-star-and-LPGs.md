@@ -79,5 +79,7 @@ For example we can add any or all of the following:
     :a2 :TRANSACTION :a3 .
     
     :a1 :hasTransactionOn "2002-09-24Z"^^xsd:date .
+    :a1 :hasTransactionOn "2003-10-24Z"^^xsd:date .
+    :a2 :hasTransactionOn "2002-10-03Z"^^xsd:date .
     
     etc
