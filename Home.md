@@ -9,7 +9,6 @@ Welcome to the RDF-star working group wiki!
   * [[RDF-star "working baseline"]] (working version)
   * [[RDF-star and LPGs]]
   * [[RDF‐star baseline examples]]
-  * [[RDF‐star examples of profiles]] (old)
 * [[systems and acronyms]]
 * [[Task forces]]
 * [[Text Direction considerations]]
