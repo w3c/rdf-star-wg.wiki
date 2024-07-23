@@ -1,4 +1,4 @@
-# RDF-star and LPGs (DRAFT 2024.07.22)
+# RDF-star and LPGs (DRAFT 2024.07.23)
 
     CREATE (a1:Account {accountNumber: 1})
     CREATE (a2:Account {accountNumber: 2})
