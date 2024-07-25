@@ -4,6 +4,7 @@ Summary of the RDF-star WG wiki.
 * [[Meeting minutes]]
 * [[RDF terminology]]
 * [[Scribes]]
+* [[Use Cases collection]](https://github.com/w3c/rdf-ucr/wiki/Summary)
 * RDF-star syntax and semantics:
   * [[RDF-star "minimal baseline"]] (VOTED 2024.07.18 - frozen)
   * [[RDF-star "working baseline"]] (working version)
