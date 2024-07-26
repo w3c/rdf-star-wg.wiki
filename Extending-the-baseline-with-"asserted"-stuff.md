@@ -1,6 +1,7 @@
 # Proposal to have "asserted" stuff (DRAFT 2024.07.26)
 
-Let's call 
+Let's keep the name rdf:reifies for what has been called also _annotation_.
+And let's add a new property rdf:instantiates for what has been called also _qualification_, _edge_, etc
 
 You can enrich the well-formed syntax as follows:
 
