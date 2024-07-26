@@ -4,7 +4,7 @@ Let's keep the name rdf:reifies for what has been called also _annotation_.
 
 And let's add a new property rdf:instantiates for what has been called also _qualification_, _edge_, etc
 
-You can enrich the well-formed syntax as follows:
+You can extend the well-formed syntax as follows:
 
     triple           ::=  ... | ( reifier rdf:instantiates tripleTerm )
     atomicPredicate  ::=  iri_but_rdf:reifies_and_rdf:instantiates
