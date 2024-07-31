@@ -1,15 +1,28 @@
-# Proposal to have "asserted" stuff (DRAFT 2024.07.26)
+# Proposal to have "asserted/stated" stuff (DRAFT 2024.07.31)
 
-Let's keep the name rdf:reifies for what has been called also _annotation_.
+We extend the syntax and semantics of the baseline by adding a new property `rdf:asserts`, which has been called also `rdf:states`. 
 
-And let's add a new property rdf:instantiates for what has been called also _qualification_, _edge_, etc
+Along this line, somebody proposes to change the name of `rdf:reifies` to `rdf:describes`, but by now we assume not to change the name in the baseline.
 
-You can extend the well-formed syntax as follows:
+We extend the well-formed syntax as follows:
 
-    triple           ::=  ... | ( reifier rdf:instantiates tripleTerm )
-    atomicPredicate  ::=  iri_but_rdf:reifies_and_rdf:instantiates
+    triple           ::=  ... | ( reifier rdf:asserts tripleTerm )
 
-and extend the interpretation of a triple if the predicate is rdf:instantiates to enforce the "assertion" of the triple term (sorry about the sloppy terminology, but the definition below is unambiguous) as follows:
+and extend the interpretation of a triple if the predicate is rdf:asserts to enforce the truth of the triple associated to the triple term as follows:
 
     [I+A](t) = TRUE   iff   <[I+A](t.s), [I+A](t.o)> ∈ IEXT([I+A](t.p)) and
-                            [I+A](t.o) = TRUE    if   t.p = rdf:instantiates
+                            [I+A](t.o) = TRUE    if   t.p = rdf:asserts
+
+### Observations
+
+    :a rdf:asserts <<(:s :p :o)>> .
+      always entails
+    :s :p :o .
+    
+    :a rdf:asserts <<(:s :p :o)>> .
+      is equivalent to
+    :a rdf:asserts <<(:s :p :o)>> .
+    :s :p :o .
+
+This extension may be more suitable to extend RDFS and not RDF, since reasoning is needed to complete the graph.
+
