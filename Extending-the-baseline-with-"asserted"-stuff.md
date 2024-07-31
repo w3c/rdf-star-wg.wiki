@@ -8,7 +8,7 @@ We extend the _well-formed syntax_ as follows:
 
     tripleStructure  ::=  ... | ( reifier rdf:asserts tripleTerm )
 
-and extend the interpretation of a triple if the predicate is `rdf:asserts` to enforce the truth of the triple associated to the triple term as follows:
+and extend the interpretation of a triple if the predicate is `rdf:asserts`, in order to enforce the truth of the triple associated to the triple term as follows:
 
     [I+A](t) = TRUE   iff   <[I+A](t.s), [I+A](t.o)> ∈ IEXT([I+A](t.p)) and
                             [I+A](t.o) = TRUE    if   t.p = rdf:asserts
