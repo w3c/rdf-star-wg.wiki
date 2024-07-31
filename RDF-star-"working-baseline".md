@@ -1,4 +1,4 @@
-# RDF-star baseline (WORKING DRAFT 2024.07.22)
+# RDF-star baseline (WORKING DRAFT 2024.07.31)
 
 ## ABSTRACT SYNTAX
 
@@ -60,11 +60,10 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 
     graph                 ::= triple*
     triple                ::= tripleStructure
-    tripleStructure       ::= ( subject atomicPredicate object ) | 
+    tripleStructure       ::= ( subject predicate object ) | 
                               ( reifier rdf:reifies tripleTerm )
     subject               ::= noLiteralAtomicTerm
-    atomicPredicate       ::= iri_but_rdf:reifies
-    predicate             ::= atomicPredicate | rdf:reifies
+    predicate             ::= iri
     object                ::= atomicTerm
     noLiteralAtomicTerm   ::= iri | BlankNode
     atomicTerm            ::= noLiteralAtomicTerm | literal
