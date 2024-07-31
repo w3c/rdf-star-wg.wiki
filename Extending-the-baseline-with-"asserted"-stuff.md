@@ -16,7 +16,7 @@ and extend the interpretation of a triple if the predicate is rdf:asserts to enf
 ### Observations
 
     :a rdf:asserts <<(:s :p :o)>> .
-      always entails
+      entails
     :s :p :o .
     
     :a rdf:asserts <<(:s :p :o)>> .
