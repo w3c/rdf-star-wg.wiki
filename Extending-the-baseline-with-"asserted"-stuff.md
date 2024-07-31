@@ -1,4 +1,4 @@
-# Proposal to have "asserted/stated" stuff (DRAFT 2024.07.31)
+# Extending the baseline with "asserted" stuff (DRAFT 2024.07.31)
 
 We extend the syntax and semantics of the baseline by adding a new property `rdf:asserts`, which has been called also `rdf:states`. 
 
