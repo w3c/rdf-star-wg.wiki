@@ -2,13 +2,13 @@
 
 We extend the syntax and semantics of the baseline by adding a new property `rdf:asserts`, which has been called also `rdf:states`. 
 
-Along this line, somebody proposes to change the name of `rdf:reifies` to `rdf:describes`, but by now we assume not to change the name in the baseline.
+Along this line, somebody proposes to change the name of `rdf:reifies` to `rdf:describes`, but by now we assume not to change the name in the baseline; a discussion about names in this extension may be necessary.
 
-We extend the well-formed syntax as follows:
+We extend the _well-formed syntax_ as follows:
 
-    triple           ::=  ... | ( reifier rdf:asserts tripleTerm )
+    tripleStructure  ::=  ... | ( reifier rdf:asserts tripleTerm )
 
-and extend the interpretation of a triple if the predicate is rdf:asserts to enforce the truth of the triple associated to the triple term as follows:
+and extend the interpretation of a triple if the predicate is `rdf:asserts` to enforce the truth of the triple associated to the triple term as follows:
 
     [I+A](t) = TRUE   iff   <[I+A](t.s), [I+A](t.o)> ∈ IEXT([I+A](t.p)) and
                             [I+A](t.o) = TRUE    if   t.p = rdf:asserts
