@@ -10,6 +10,7 @@ Summary of the RDF-star WG wiki.
   * [[RDF-star "working baseline"]] (working version)
   * [[RDF‐star baseline examples]]
   * [[RDF-star and LPGs]]
+  * [[Extending the baseline with "asserted" stuff]]
 * [[systems and acronyms]]
 * [[Task forces]]
 * [[Text Direction considerations]]
