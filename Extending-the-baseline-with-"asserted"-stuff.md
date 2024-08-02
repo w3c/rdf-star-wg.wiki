@@ -24,8 +24,8 @@ and extend the interpretation of a triple if the predicate is `rdf:asserts`, in 
     :a rdf:asserts <<(:s :p :o)>> .
     :s :p :o .
 
-It has been suggested that this extension could be more suitable to extend RDFS and not RDF, since reasoning is needed to complete the graph.
-
 It has been suggested that the mapping between [RDF-star and LPGs](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-and-LPGs) should use `rdf:asserts` instead `rdf:reifies`.
+
+It has been suggested that this extension could be more suitable to extend RDFS and not RDF, since reasoning is needed to complete the graph.
 
 It has been suggested that `rdf:asserts rdfs:subPropertyOf rdf:reifies` should hold in RDFS.
