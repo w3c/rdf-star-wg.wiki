@@ -24,8 +24,17 @@ and extend the interpretation of a triple if the predicate is `rdf:states`, in o
     :a rdf:states <<(:s :p :o)>> .
     :s :p :o .
 
-It has been suggested that the mapping between [RDF-star and LPGs](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-and-LPGs) should use `rdf:states` instead `rdf:reifies`.
+° It has been suggested that this extension could be more suitable to extend RDFS and not RDF, since reasoning similar to `rdfs:subClassOf` is needed to complete the graph.
 
-It has been suggested that this extension could be more suitable to extend RDFS and not RDF, since reasoning is needed to complete the graph.
+° It has been suggested that `rdf:states rdfs:subPropertyOf rdf:reifies` should hold in RDFS.
 
-It has been suggested that `rdf:states rdfs:subPropertyOf rdf:reifies` should hold in RDFS.
+° It has been suggested that the mapping between [RDF-star and LPGs](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-and-LPGs) should use `rdf:states` instead `rdf:reifies`; but this introduces the possibly incomprehensible behaviour that distinct edges with the same label (type) between the same node identifiers will correspond to a unique triple in the edge, e.g.,
+
+    :e111 rdf:states <<( :john :worksFor :A )>>.
+    :e222 rdf:states <<( :john :worksFor :A )>>.
+    :e111 :sal 100K.
+    :e222 :sal 200K.
+
+will induce the _unique_ triple in the graph:
+
+    :john :worksFor :A.
