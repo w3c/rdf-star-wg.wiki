@@ -24,7 +24,7 @@ and extend the interpretation of a triple if the predicate is `rdf:states`, in o
     :a rdf:states <<(:s :p :o)>> .
     :s :p :o .
 
-° It has been suggested that this extension could be more suitable to extend RDFS and not RDF, since reasoning similar to `rdfs:subClassOf` is needed to complete the graph.
+° It has been suggested that this extension could be more suitable to extend RDFS and not RDF, since reasoning similar to `rdfs:subClassOf` is needed to complete the graph and to support the entailment regime.
 
 ° It has been suggested that `rdf:states rdfs:subPropertyOf rdf:reifies` should hold in RDFS.
 
