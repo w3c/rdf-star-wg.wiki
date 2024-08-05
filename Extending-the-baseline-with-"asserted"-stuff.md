@@ -15,17 +15,17 @@ and extend the interpretation of a triple if the predicate is `rdf:states`, in o
 
 ### Observations
 
-    :a rdf:asserts <<(:s :p :o)>> .
+    :a rdf:states <<(:s :p :o)>> .
       entails
     :s :p :o .
     
-    :a rdf:asserts <<(:s :p :o)>> .
+    :a rdf:states <<(:s :p :o)>> .
       is equivalent to
-    :a rdf:asserts <<(:s :p :o)>> .
+    :a rdf:states <<(:s :p :o)>> .
     :s :p :o .
 
-It has been suggested that the mapping between [RDF-star and LPGs](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-and-LPGs) should use `rdf:asserts` instead `rdf:reifies`.
+It has been suggested that the mapping between [RDF-star and LPGs](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-and-LPGs) should use `rdf:states` instead `rdf:reifies`.
 
 It has been suggested that this extension could be more suitable to extend RDFS and not RDF, since reasoning is needed to complete the graph.
 
-It has been suggested that `rdf:asserts rdfs:subPropertyOf rdf:reifies` should hold in RDFS.
+It has been suggested that `rdf:states rdfs:subPropertyOf rdf:reifies` should hold in RDFS.
