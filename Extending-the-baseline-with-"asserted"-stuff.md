@@ -38,3 +38,6 @@ and extend the interpretation of a triple if the predicate is `rdf:states`, in o
 will induce the _unique_ triple in the graph:
 
     :john :worksFor :A.
+
+° It has been suggested that the _annotation_ syntax in Turtle could be mapped into `rdf:states` instead of `rdf:reifies`.
+ 
