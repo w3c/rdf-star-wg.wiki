@@ -1,4 +1,4 @@
-# Extending the baseline with "asserted" stuff (DRAFT 2024.08.02)
+# Extending the baseline with "asserted" stuff (DRAFT 2024.08.05)
 
 We can extend the syntax and semantics of the [baseline](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22working-baseline%22) by adding a new property `rdf:states`, which has been called also `rdf:asserts`. 
 
