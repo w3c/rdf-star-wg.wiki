@@ -1,4 +1,4 @@
-# RDF-star baseline examples (DRAFT 2024.07.23)
+# RDF-star baseline examples (DRAFT 2024.08.06)
 
 Refer to the [[RDF-star "working baseline"]] document to understand the syntax and the semantics of the examples below.
 
