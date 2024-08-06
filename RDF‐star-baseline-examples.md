@@ -3,7 +3,7 @@
 Refer to the [[RDF-star "working baseline"]] document to understand the syntax and the semantics of the examples below.
 
 ### 1. Labelled Property Graphs
-See [[RDF-star and LPGs]].
+See the [[RDF-star and LPGs]] document.
 
 ### 2. Example of multi-edge
 ```turtle
