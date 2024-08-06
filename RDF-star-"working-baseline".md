@@ -94,3 +94,23 @@ RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-m
 
 #### Notes:
 * RDF 1.1 RDF semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
+
+## TURTLE SYNTAX
+
+A triple term is represented in Turtle as follows:
+
+    <<( s p o )>>
+
+The following shortcut for a term (a _triple term reifier_) is added to Turtle, which can be used in arbitrary subject or object position:
+
+    << e | s p o >>
+
+which translates as follows:
+
+    << e | s p o >> :p1 :o1 .   ==>   e rdf:reifies <<( s p o )>> . :e p1 :o1 .
+    :p1 :o1 << e | s p o >> .   ==>   e rdf:reifies <<( s p o )>> . :p1 :o1 e .
+   
+
+#### Notes:
+
+* A Turtle graph without triple terms but with triple term reifiers is always well-formed.
