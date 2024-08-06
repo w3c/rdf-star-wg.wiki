@@ -90,12 +90,14 @@ lvn:c3 :printed-on "2021-03-12Z"^^xsd:date .
 << _:s2 | :paul :loves :mary >> a :Fact ; :confuted-by :paul .
 
 :john :believes
-      << _:s1 | << [] | :liz :spouse :richard >>
-                  :starts 1964 >> .
+  << _:s1 | 
+    << [] | :liz :spouse :richard >>
+      :starts 1964 >> .
 :s1 :certified-by :us-census .
 
 :paul :believes
-  << _:s2 | << [] | :liz :spouse :richard >>
-            :starts 1955 >> .
+  << _:s2 | 
+    << [] | :liz :spouse :richard >>
+      :starts 1955 >> .
 ```
 
