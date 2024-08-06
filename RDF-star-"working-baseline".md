@@ -113,4 +113,4 @@ which translates in Turtle as follows:
 
 #### Notes:
 
-* A Turtle graph with triple term reifiers but without triple terms is always well-formed, and a well-formed graph can always be expressed as a Turtle graph without triple terms but with triple term reifiers.
+* A Turtle graph with triple term reifiers and without triple terms is always well-formed, and a well-formed graph can always be expressed as a Turtle graph without triple terms but possibly with triple term reifiers.
