@@ -1,4 +1,4 @@
-# Extending the baseline with "asserted" stuff (DRAFT 2024.08.05)
+# Extending the baseline with "asserted" stuff (DRAFT 2024.08.06)
 
 We can extend the syntax and semantics of the [baseline](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22working-baseline%22) by adding a new property `rdf:states`, which has been called also `rdf:asserts`. 
 
@@ -35,7 +35,7 @@ and extend the interpretation of a triple if the predicate is `rdf:states`, in o
     :e111 :sal 100K.
     :e222 :sal 200K.
 
-will induce the _unique_ triple in the graph:
+will entail the _unique_ triple in the graph:
 
     :john :worksFor :A.
 
