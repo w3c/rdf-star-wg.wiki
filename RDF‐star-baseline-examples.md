@@ -1,6 +1,6 @@
 # RDF-star baseline examples (DRAFT 2024.07.23)
 
-In a concrete syntax (Turtle, in this document) there is the need to specify whether a reifier macro refers to a _transparent triple_ or to an _opaque triple_. Here, we write a triple term within quotes to specify a reifier referring to an _opaque triple_, and a triple term without quotes to specify a reifier referring to a _transparent triple_. We assume RDF semantics.
+Refer to the [[RDF-star "working baseline"]] document to understand the syntax and the semantics of the examples below.
 
 ### 1. Labelled Property Graphs
 See [[RDF-star and LPGs]].
