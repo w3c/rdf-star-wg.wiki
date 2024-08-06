@@ -105,12 +105,12 @@ The following shortcut for a term (a _triple term reifier_) is added to Turtle, 
 
     << e | s p o >>
 
-which translates as follows:
+which translates in Turtle as follows:
 
-    << e | s p o >> :p1 :o1 .   ==>   e rdf:reifies <<( s p o )>> . :e p1 :o1 .
-    :p1 :o1 << e | s p o >> .   ==>   e rdf:reifies <<( s p o )>> . :p1 :o1 e .
+    << e | s p o >> p1 o1 .   ==>   e rdf:reifies <<( s p o )>> .  e p1 o1 .
+    p1 o1 << e | s p o >> .   ==>   e rdf:reifies <<( s p o )>> .  p1 o1 e .
    
 
 #### Notes:
 
-* A Turtle graph without triple terms but with triple term reifiers is always well-formed.
+* A Turtle graph without triple terms but with triple term reifiers is always well-formed, and a well-formed graph can always be expressed as a Turtle graph without triple terms but with triple term reifiers.
