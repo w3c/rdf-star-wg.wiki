@@ -108,7 +108,7 @@ The following shortcut for a term (a _triple term reifier_) is added to Turtle, 
 which translates in Turtle as follows:
 
     << e | s p o >> p1 o1 .   ==>   e rdf:reifies <<( s p o )>> .  e p1 o1 .
-    s1 o1 << e | s p o >> .   ==>   e rdf:reifies <<( s p o )>> .  s1 o1 e .
+    s1 p1 << e | s p o >> .   ==>   e rdf:reifies <<( s p o )>> .  s1 p1 e .
    
 
 #### Notes:
