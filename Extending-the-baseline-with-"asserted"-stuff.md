@@ -34,13 +34,13 @@ the SPARQL query
     SELECT *
     WHERE {?s ?p ?o}
 
-does not include in its answer the two assignments
+does not include the following two assignments in its answer:
 
     ?s    ?p            ?o
     :s1   :p1           :o1
     :s2   :p2           :o2
 
-while, under the appropriate entailment regime, it includes in its answer the assignment
+while, under the appropriate entailment regime, it includes following the assignment in its answer:
 
     ?s    ?p            ?o
     :s2   :p2           :o2
