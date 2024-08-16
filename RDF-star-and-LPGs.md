@@ -110,7 +110,7 @@ On the other hand, by rejecting
     :e  rdf:reifies  <<( :s1 :p1 :o1 )>> .
     :e  rdf:reifies  <<( :s2 :p2 :o2 )>> .
     
-then the following entailment holds
+then at least one of the following entailment holds
 
     :s1 owl:differentFrom :s2 .
     OR
