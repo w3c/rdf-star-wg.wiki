@@ -1,4 +1,8 @@
-# RDF-star and LPGs (DRAFT 2024.07.23)
+# RDF-star and LPGs (DRAFT 2024.08.16)
+
+We assume the [baseline](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22working-baseline%22) semantics for `rdf:reifies`.
+
+The following labelled property graph:
 
     CREATE (a1:Account:FinancialOperation {accountNumber: 1})
     CREATE (a2:Account:FinancialOperation {accountNumber: 2})
@@ -8,7 +12,7 @@
     CREATE (a1)-[:TRANSACTION {amount: 500, currency: "eur", date: "2003-10-24Z"}]->(a2)
     CREATE (a2)-[:TRANSACTION {amount: 900, currency: "gbp", date: "2002-10-03Z"}]->(a3)
 
-<-->
+is equivalent to the following RDF graph:
 
     :a1  a               :Account ,
                          FinancialOperation ;
@@ -41,18 +45,20 @@
 - Node identifiers, node labels, edge identifiers, and edge labels are denoted by IRIs.
 - Keys are denoted by IRIs, and values are denoted by literals.
 
-- Triple terms have transparent semantics.
+- Triple terms have semantics from the [baseline](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22working-baseline%22).
 - Triple terms involve node identifiers as subject and object and an edge label as property.
 - Reifiers denote edge identifiers.
 
-IN THIS SCENARIO, the ONLY simple entailments involving triple terms are due to the bnode abstraction rule of simple entailment, e.g., the following is entailed:
+IN THIS SCENARIO, the ONLY simple entailments involving triple terms are due to the bnode abstraction rule of simple entailment.
+
+In one case, the following is entailed:
 
     :e1  rdf:reifies  <<( _:n1  :TRANSACTION  _:n2 )>> .
     :e1  :amount      _:v1 .
 
 These entailments can be considered as harmless in this scenario, e.g., by discarding any triple with a triple term involving bnodes.
 
-Another case would be the entailment:
+In the other case, the following is entailed:
 
     _:g1  rdf:reifies  <<( :a1  :TRANSACTION  :a2 )>> .
     _:g1  :amount      1000 .
@@ -85,3 +91,32 @@ For example we can add any or all of the following:
     :a2  :hasTransactionOn     "2002-10-03Z"^^xsd:date .
     
 etc.
+
+### A PROFILE ENFORCING FUNCTIONALITY OF RDF:REIFIES:
+
+In a profile enforcing functionality of `rdf:reifies`, by accepting
+
+    :e  rdf:reifies  <<( :s1 :p1 :o1 )>> .
+    :e  rdf:reifies  <<( :s2 :p2 :o2 )>> .
+    
+then the following entailment holds
+
+    :s1 owl:sameAs :s2 .
+    :p1 owl:sameAs :p2 .
+    :o1 owl:sameAs :o2 .
+    
+On the other hand, by rejecting
+
+    :e  rdf:reifies  <<( :s1 :p1 :o1 )>> .
+    :e  rdf:reifies  <<( :s2 :p2 :o2 )>> .
+    
+then the following entailment holds
+
+    :s1 owl:differentFrom :s2 .
+    OR
+    :p1 owl:differentFrom :p2 .
+    OR
+    :o1 owl:differentFrom :o2 .
+    
+
+
