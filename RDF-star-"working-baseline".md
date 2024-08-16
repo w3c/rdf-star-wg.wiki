@@ -8,11 +8,10 @@
     subject               ::= NoLiteralTerm
     predicate             ::= iri 
     object                ::= term
-    NoLiteralAtomicTerm   ::= iri | BlankNode
-    atomicTerm            ::= NoLiteralAtomicTerm | literal
     NoLiteralTerm         ::= NoLiteralAtomicTerm | tripleTerm
-    term                  ::= NoLiteralTerm | literal
+    NoLiteralAtomicTerm   ::= iri | BlankNode
     tripleTerm            ::= tripleStructure
+    term                  ::= NoLiteralTerm | literal
 
 #### Notes:
 * RDF 1.1 syntax is the above without the _tripleTerm_ category and its dependents.
