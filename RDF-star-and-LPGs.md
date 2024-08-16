@@ -94,7 +94,7 @@ etc.
 
 ### A PROFILE ENFORCING FUNCTIONALITY OF RDF:REIFIES:
 
-In a profile enforcing functionality of `rdf:reifies`, by accepting
+In a profile enforcing functionality of `rdf:reifies` in the semantics, by accepting
 
     :e  rdf:reifies  <<( :s1 :p1 :o1 )>> .
     :e  rdf:reifies  <<( :s2 :p2 :o2 )>> .
