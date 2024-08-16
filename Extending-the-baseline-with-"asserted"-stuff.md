@@ -34,17 +34,18 @@ the SPARQL query
     SELECT *
     WHERE {?s ?p ?o}
 
-does not include the following two assignments in its answer:
+returns:
 
     ?s    ?p            ?o
-    :s1   :p1           :o1
-    :s2   :p2           :o2
+    :a1   rdf:reifies   <<(:s1 :p1 :o1)>>
+    :a2   rdf:states    <<(:s2 :p2 :o2)>>
 
-while, under the appropriate entailment regime, it includes the following assignment in its answer:
+while, under the appropriate entailment regime, it returns:
 
     ?s    ?p            ?o
+    :a1   rdf:reifies   <<(:s1 :p1 :o1)>>
+    :a2   rdf:states    <<(:s2 :p2 :o2)>>
     :s2   :p2           :o2
-    
 
 ### Observations
 
