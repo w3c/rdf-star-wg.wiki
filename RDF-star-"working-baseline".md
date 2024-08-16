@@ -1,4 +1,4 @@
-# RDF-star baseline (WORKING DRAFT 2024.08.08)
+# RDF-star baseline (WORKING DRAFT 2024.08.16)
 
 ## ABSTRACT SYNTAX
 
@@ -34,7 +34,7 @@ An RDF simple interpretation `I` is a structure <`IR`, `IP`, `IS`, `IL`, `IEXT`<
 
 <p/>
 
-Given `I` and `A`, the function `[I+A](.)` is defined over _terms_, _triples_, and _graphs_, and the function `[[I+A]](.)` is defined over _terms_, as follows.
+Given `I` and `A`, the function `[I+A](.)` is defined over _terms_, _triples_, and _graphs_ as follows.
 
 * `[I+A](r) = IS(r)`    &nbsp; if `r` is a _iri_
 * `[I+A](r) = IL(r)`    &nbsp; if `r` is a _literal_
