@@ -40,7 +40,7 @@ does not include the following two assignments in its answer:
     :s1   :p1           :o1
     :s2   :p2           :o2
 
-while, under the appropriate entailment regime, it includes following the assignment in its answer:
+while, under the appropriate entailment regime, it includes the following assignment in its answer:
 
     ?s    ?p            ?o
     :s2   :p2           :o2
