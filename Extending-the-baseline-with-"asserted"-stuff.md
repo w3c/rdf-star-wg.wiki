@@ -1,4 +1,4 @@
-# Extending the baseline with "asserted" stuff (DRAFT 2024.08.06)
+# Extending the baseline with "asserted" stuff (DRAFT 2024.08.16)
 
 We can extend the syntax and semantics of the [baseline](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22working-baseline%22) by adding a new property `rdf:states`, which has been called also `rdf:asserts`. 
 
@@ -13,7 +13,7 @@ and extend the interpretation of a triple if the predicate is `rdf:states`, in o
     [I+A](t) = TRUE   iff   <[I+A](t.s), [I+A](t.o)> ∈ IEXT([I+A](t.p)) and
                             [I+A](t.o) = TRUE    if   t.p = rdf:states
 
-### Observations
+### Facts
 
     :a rdf:states <<(:s :p :o)>> .
       entails
@@ -23,6 +23,30 @@ and extend the interpretation of a triple if the predicate is `rdf:states`, in o
       is equivalent to
     :a rdf:states <<(:s :p :o)>> .
     :s :p :o .
+
+Given the graph:
+
+    :a1 rdf:reifies <<(:s1 :p1 :o1)>> .
+    :a2 rdf:states <<(:s2 :p2 :o2)>> .
+
+the SPARQL query
+
+    SELECT *
+    WHERE {?s ?p ?o}
+
+does not include in its answer the two assignments
+
+    ?s    ?p            ?o
+    :s1   :p1           :o1
+    :s2   :p2           :o2
+
+while, under the appropriate entailment regime, it includes in its answer the assignment
+
+    ?s    ?p            ?o
+    :s2   :p2           :o2
+    
+
+### Observations
 
 ° It has been suggested that this extension could be more suitable to extend RDFS and not RDF, since reasoning similar to `rdfs:subClassOf` is needed to complete the graph and to support the entailment regime.
 
