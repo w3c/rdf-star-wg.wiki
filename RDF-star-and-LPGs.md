@@ -94,10 +94,10 @@ etc.
 
 ### A PROFILE ENFORCING FUNCTIONALITY OF RDF:REIFIES:
 
-In a profile enforcing functionality of `rdf:reifies` in the semantics, by accepting
+In a profile enforcing functionality of `rdf:reifies-fun` in the semantics, by accepting
 
-    :e  rdf:reifies  <<( :s1 :p1 :o1 )>> .
-    :e  rdf:reifies  <<( :s2 :p2 :o2 )>> .
+    :e  rdf:reifies-fun  <<( :s1 :p1 :o1 )>> .
+    :e  rdf:reifies-fun  <<( :s2 :p2 :o2 )>> .
     
 then the following entailment holds
 
@@ -107,8 +107,8 @@ then the following entailment holds
     
 On the other hand, by rejecting
 
-    :e  rdf:reifies  <<( :s1 :p1 :o1 )>> .
-    :e  rdf:reifies  <<( :s2 :p2 :o2 )>> .
+    :e  rdf:reifies-fun  <<( :s1 :p1 :o1 )>> .
+    :e  rdf:reifies-fun  <<( :s2 :p2 :o2 )>> .
     
 then at least one of the following entailment holds
 
