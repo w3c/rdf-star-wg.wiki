@@ -55,34 +55,9 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 #### Notes:
 * RDF 1.1 simple semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
 
-<!-- 
-## ABSTRACT SYNTAX OF WELL FORMED RDF
-
-    graph                 ::= triple*
-    triple                ::= tripleStructure
-    tripleStructure       ::= ( subject predicate object ) | 
-                              ( reifier rdf:reifies tripleTerm )
-    subject               ::= noLiteralAtomicTerm
-    predicate             ::= iri
-    object                ::= atomicTerm
-    noLiteralAtomicTerm   ::= iri | BlankNode
-    atomicTerm            ::= noLiteralAtomicTerm | literal
-    noLiteralTerm         ::= noLiteralAtomicTerm | tripleTerm
-    term                  ::= noLiteralTerm | literal
-    reifier               ::= subject  
-    tripleTerm            ::= tripleStructure
-
-#### Notes:
-* Observe that RDF 1.1 is always well formed.
- -->
-
-
 
 ## RDF SEMANTICS
 
-<!-- 
-RDF semantics is defined over the _well formed_ fragment of RDF.<br/>
- -->
 RDF semantics restricts the function `[I+A](.)` with the following additional condition:
 
 ⏩ <span style="color:blue;">
@@ -128,7 +103,3 @@ which expands in Turtle as follows:
     << e | s p o >> p1 o1 .   ==>   e rdf:reifies <<( s p o )>> .  e p1 o1 .
     s1 p1 << e | s p o >> .   ==>   e rdf:reifies <<( s p o )>> .  s1 p1 e .
    
-
-#### Notes:
-
-* A Turtle graph with triple term reifiers and without triple terms is always well-formed, and a well-formed graph can always be expressed as a Turtle graph without triple terms but possibly with triple term reifiers.
