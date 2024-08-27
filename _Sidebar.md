@@ -8,6 +8,7 @@ Summary of the RDF-star WG wiki.
 * RDF-star syntax and semantics:
   * [[RDF-star "minimal baseline"]] (VOTED 2024.07.18 - frozen)
   * [[RDF-star "working baseline"]] (working version)
+  * [[RDF-star "alternative baseline"]] (working version)
   * [[RDF‐star baseline examples]]
   * [[RDF-star and LPGs]]
   * [[Extending the baseline with "asserted" stuff]]
