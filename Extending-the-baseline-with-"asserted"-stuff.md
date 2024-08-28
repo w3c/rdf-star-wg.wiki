@@ -6,6 +6,7 @@ We extend the RDFS interpretation of a triple if the predicate is `rdfs:states`,
 
     [I+A](t) = TRUE   iff   <[I+A](t.s), [I+A](t.o)> ∈ IEXT([I+A](t.p))  and
                             ([I+A](tt) = TRUE  if  (t.p = rdfs:states  and 
+                                                    t.o is a triple term  and
                                                     tt is the triple corresponding to the triple term t.o))
 
 ### Facts
