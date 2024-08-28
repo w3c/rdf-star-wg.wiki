@@ -40,7 +40,7 @@ while, under the RDFS entailment regime, it returns:
 
     ?s    ?p            ?o
     :a1   rdf:reifies   <<(:s1 :p1 :o1)>>
-    :a2   rdfs:states    <<(:s2 :p2 :o2)>>
+    :a2   rdfs:states   <<(:s2 :p2 :o2)>>
     :s2   :p2           :o2
 
 ### Observations
