@@ -58,14 +58,30 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 
 ## RDF SEMANTICS
 
-RDF semantics restricts the function `[I+A](.)` with the following additional condition:
+RDF semantics restricts the function `[I+A](.)` with the following additional conditions:
+
+⏩ <span style="color:blue;">
+`[I+A](t) = TRUE` &nbsp; implies 
+<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; `<[I+A](t.s), [I+A](rdf:tripleTerm)> ∈ IEXT([I+A](rdf:type))`
+<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `t.s` is a _triple term_
+</span> ⏪️
+
+⏩ <span style="color:blue;">
+`[I+A](t) = TRUE` &nbsp; implies 
+<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; `<[I+A](t.o), [I+A](rdf:tripleTerm)> ∈ IEXT([I+A](rdf:type))`
+<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `t.o` is a _triple term_
+</span> ⏪️
 
 ⏩ <span style="color:blue;">
 `[I+A](t) = TRUE` &nbsp; implies 
 <br />
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; `<[I+A](t.p), [I+A](rdf:reificationProperty)> ∈ IEXT([I+A](rdf:type))`
 <br />
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `t.o` is a _triple term_
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `<[I+A](t.o), [I+A](rdf:tripleTerm)> ∈ IEXT([I+A](rdf:type))`
 </span> ⏪️
 
 A _RDF interpretation_ `I` is a _RDF model_ of a graph `g` &nbsp; if and only if &nbsp; `∃ A . [I+A](g) = TRUE`.
