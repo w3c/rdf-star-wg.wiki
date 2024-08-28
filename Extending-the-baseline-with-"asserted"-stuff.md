@@ -4,10 +4,10 @@ We can extend the [baseline](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%2
 
 We extend the RDFS interpretation of a triple if the predicate is `rdfs:states`, in order to enforce the truth of the triple associated to the triple term as follows:
 
-    [I+A](t) = TRUE   iff   <[I+A](t.s), [I+A](t.o)> ∈ IEXT([I+A](t.p))  and
-                            ([I+A](tt) = TRUE  if  (t.p = rdfs:states  and 
-                                                    t.o is a triple term  and
-                                                    tt is the triple corresponding to the triple term t.o))
+    [I+A](t) = TRUE   iff   (<[I+A](t.s), [I+A](t.o)> ∈ IEXT([I+A](t.p))  and
+                             ([I+A](tt) = TRUE  if  (t.p = rdfs:states  and 
+                                                     t.o is a triple term  and
+                                                     tt is the triple corresponding to the triple term t.o)))
 
 ### Facts
 
