@@ -112,10 +112,10 @@ A triple term is represented in Turtle as follows:
 
 The following shortcut for a term (a _triple term reifier_) is added to Turtle, which can be used in arbitrary subject or object position:
 
-    << e | s p o >>
+    << s p o ~ e >>
 
 which expands in Turtle as follows:
 
-    << e | s p o >> p1 o1 .   ==>   e rdf:reifies <<( s p o )>> .  e p1 o1 .
-    s1 p1 << e | s p o >> .   ==>   e rdf:reifies <<( s p o )>> .  s1 p1 e .
+    << s p o ~ e >> p1 o1 .   ==>   e rdf:reifies <<( s p o )>> .  e p1 o1 .
+    s1 p1 << s p o ~ e >> .   ==>   e rdf:reifies <<( s p o )>> .  s1 p1 e .
    
