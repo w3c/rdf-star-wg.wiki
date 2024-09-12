@@ -79,7 +79,7 @@ RDF semantics restricts the function `[I+A](.)` with the following additional co
 ⏩ <span style="color:blue;">
 `[I+A](t) = TRUE` &nbsp; implies 
 <br />
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; `<[I+A](t.p), [I+A](rdf:reificationProperty)> ∈ IEXT([I+A](rdf:type))`
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; `<[I+A](t.p), [I+A](rdf:ReificationProperty)> ∈ IEXT([I+A](rdf:type))`
 <br />
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `<[I+A](t.o), [I+A](rdf:tripleTerm)> ∈ IEXT([I+A](rdf:type))`
 </span> ⏪️
@@ -97,12 +97,12 @@ RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-m
 
 | | if S contains | then S RDF entails |
 | --- | --- | --- |
-| ***rdfstar*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> . | aaa <span style="color:red;">rdf:type rdf:reificationProperty</span> . |
+| ***rdfstar*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> . | aaa <span style="color:red;">rdf:type rdf:ReificationProperty</span> . |
 
 
 |  RDF axiomatic triples |
 | --- |
-| <span style="color:red;"> rdf:reifies rdf:type rdf:reificationProperty .</span> |
+| <span style="color:red;"> rdf:reifies rdf:type rdf:ReificationProperty .</span> |
 
 ## TURTLE SYNTAX
 
