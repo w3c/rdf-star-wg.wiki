@@ -2,7 +2,7 @@ Minutes: https://www.w3.org/2024/09/13-rdf-star-minutes.html
 
 Discussion topic: `rdf:ReificationProperty`
 
-Issue for discussing the text on this wiki page:
+Issue for discussing the text on this wiki page: [rdf-star-wg/issues/127](https://github.com/w3c/rdf-star-wg/issues/127)
 
 Enrico's "alternative-baseline" defines `rdf:ReificationProperty` -- https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22alternative-baseline%22#metamodelling-entailment-patterns-and-axiomatic-triples
 
