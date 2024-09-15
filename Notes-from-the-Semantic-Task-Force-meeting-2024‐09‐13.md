@@ -19,3 +19,11 @@ Notes:
 | RDF Concepts |
 | :----------- |
 | Every [triple](https://www.w3.org/TR/rdf12-concepts/#dfn-rdf-triple) with a [triple term](https://www.w3.org/TR/rdf12-concepts/#dfn-triple-term) as its object SHOULD use http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies (rdf:reifies) as its [predicate](https://www.w3.org/TR/rdf12-concepts/#dfn-predicate). Every [triple](https://www.w3.org/TR/rdf12-concepts/#dfn-rdf-triple) whose [object](https://www.w3.org/TR/rdf12-concepts/#dfn-object) is not a [triple term](https://www.w3.org/TR/rdf12-concepts/#dfn-triple-term) SHOULD NOT use http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies (rdf:reifies) as its [predicate](https://www.w3.org/TR/rdf12-concepts/#dfn-predicate).|
+
+---
+
+**Links** newest first:
+
+- [RDF-star alternative baseline](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22alternative-baseline%22#metamodelling-entailment-patterns-and-axiomatic-triples)
+- [RDF star "minimal baseline"](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22minimal-baseline%22)
+
