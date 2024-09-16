@@ -12,7 +12,7 @@ Notes:
 
 1. There seem to be only two general approaches to `rdf:reifies`. 
    1. We allow for other properties and use the [metamodel proposal](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22alternative-baseline%22#metamodelling-entailment-patterns-and-axiomatic-triples) defining `rdf:ReificationProperty`.
-   1. `rdf:reifies` must be used when the object is a triple term. `rdf:reifies` is a distinguished in some way. One way is to have a fixed set of properties in class `rdf:ReificationProperty`.
+   1. `rdf:reifies` must be used when the object is a triple term. `rdf:reifies` is a distinguished property in some way. This could be extended to fixed set of properties in class `rdf:ReificationProperty`.
 
 1. [RDF Concepts, section "Triples"](https://www.w3.org/TR/rdf12-concepts/#section-triples) currently [has a text note](https://www.w3.org/TR/rdf12-concepts/#h-note-2):
 
