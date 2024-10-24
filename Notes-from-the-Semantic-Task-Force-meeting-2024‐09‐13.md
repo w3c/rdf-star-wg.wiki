@@ -24,6 +24,6 @@ Notes:
 
 **Links** newest first:
 
-- [RDF-star alternative baseline](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22alternative-baseline%22#metamodelling-entailment-patterns-and-axiomatic-triples)
+- [RDF-star "alternative baseline"](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22alternative-baseline%22#metamodelling-entailment-patterns-and-axiomatic-triples)
 - [RDF star "minimal baseline"](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22minimal-baseline%22)
 
