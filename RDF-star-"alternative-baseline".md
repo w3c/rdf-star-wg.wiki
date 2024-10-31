@@ -1,4 +1,4 @@
-# RDF-star alternative baseline (WORKING DRAFT 2024.08.27)
+# RDF-star alternative baseline (WORKING DRAFT 2024.10.31)
 
 ## ABSTRACT SYNTAX
 
