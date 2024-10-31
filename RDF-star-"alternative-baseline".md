@@ -97,7 +97,9 @@ RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-m
 
 | | if S contains | then S RDF entails |
 | --- | --- | --- |
-| ***rdfstar*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> . | aaa <span style="color:red;">rdf:type rdf:ReificationProperty</span> . |
+| ***reif*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> . | aaa <span style="color:red;">rdf:type rdf:ReificationProperty</span> . |
+| ***triple1*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> . | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdf:tripleTerm</span> . |
+| ***triple2*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo . | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdf:tripleTerm</span> . |
 
 
 |  RDF axiomatic triples |
