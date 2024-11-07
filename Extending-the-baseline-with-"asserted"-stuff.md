@@ -58,5 +58,5 @@ will entail the _unique_ triple in the graph:
 
     :john :worksFor :A.
 
-° It has been suggested that the _annotation_ syntax in Turtle could be mapped into `rdfs:states` instead of `rdf:reifies`.
+° It has been suggested that the _annotation_ syntax in Turtle could be mapped into `rdfs:states` instead of `rdf:reifies`. **REJECTED BY A WG STRAW-POLL**.
  
