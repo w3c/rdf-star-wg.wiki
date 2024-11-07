@@ -125,7 +125,7 @@ A triple term is represented in Turtle as follows:
 
     <<( s p o )>>
 
-The following shortcut for a term (a _triple term reifier_) is added to Turtle, which can be used in arbitrary subject or object position:
+The following *temporary* shortcut for a term (a _triple term reifier_) is added to Turtle, which can be used in arbitrary subject or object position:
 
     << s p o ~ e >>
 
