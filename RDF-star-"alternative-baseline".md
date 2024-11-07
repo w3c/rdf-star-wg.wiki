@@ -1,4 +1,4 @@
-# RDF-star alternative baseline (WORKING DRAFT 2024.10.31)
+# RDF-star alternative baseline (WORKING DRAFT 2024.11.07)
 
 ## ABSTRACT SYNTAX
 
@@ -84,6 +84,14 @@ RDF semantics restricts the function `[I+A](.)` with the following additional co
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `<[I+A](t.o), [I+A](rdf:tripleTerm)> ∈ IEXT([I+A](rdf:type))`
 </span> ⏪️
 
+⏩ <span style="color:blue;">
+`[I+A](t) = TRUE` &nbsp; implies 
+<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; `<[I+A](t.p), [I+A](rdf:InverseReificationProperty)> ∈ IEXT([I+A](rdf:type))`
+<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `<[I+A](t.s), [I+A](rdf:tripleTerm)> ∈ IEXT([I+A](rdf:type))`
+</span> ⏪️
+
 A _RDF interpretation_ `I` is a _RDF model_ of a graph `g` &nbsp; if and only if &nbsp; `∃ A . [I+A](g) = TRUE`.
 
 The set of all RDF models of a graph `g` is called `rdf-models(g)`.
@@ -97,7 +105,8 @@ RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-m
 
 | | if S contains | then S RDF entails |
 | --- | --- | --- |
-| ***reif*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> . | aaa <span style="color:red;">rdf:type rdf:ReificationProperty</span> . |
+| ***reif1*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> . | aaa <span style="color:red;">rdf:type rdf:ReificationProperty</span> . |
+| ***reif2*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo . | aaa <span style="color:red;">rdf:type rdf:InverseReificationProperty</span> . |
 | ***triple1*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> . | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdf:tripleTerm</span> . |
 | ***triple2*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo . | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdf:tripleTerm</span> . |
 
@@ -105,6 +114,10 @@ RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-m
 |  RDF axiomatic triples |
 | --- |
 | <span style="color:red;"> rdf:reifies rdf:type rdf:ReificationProperty .</span> |
+
+## BEST PRACTICE (informative)  -- *to be expanded...*
+
+Triple terms SHOULD appear only in object position.
 
 ## TURTLE SYNTAX
 
@@ -116,7 +129,7 @@ The following shortcut for a term (a _triple term reifier_) is added to Turtle, 
 
     << s p o ~ e >>
 
-which expands in Turtle as follows:
+which expands in Turtle, following the best practice, as follows:
 
     << s p o ~ e >> p1 o1 .   ==>   e rdf:reifies <<( s p o )>> .  e p1 o1 .
     s1 p1 << s p o ~ e >> .   ==>   e rdf:reifies <<( s p o )>> .  s1 p1 e .
