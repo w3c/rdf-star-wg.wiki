@@ -117,7 +117,7 @@ RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-m
 
 ## BEST PRACTICE (informative)  -- *to be expanded...*
 
-Strengthen the [RDF 1.2 Concepts and Abstract Syntax](https://w3c.github.io/rdf-concepts/spec/) document in the following part, to reflect that triple terms SHOULD appear only in object position: 
+Let the WG decide in the [RDF 1.2 Concepts and Abstract Syntax](https://w3c.github.io/rdf-concepts/spec/) document to reflect that triple terms SHOULD or MUST appear only in object position: 
 
 A [triple term](https://w3c.github.io/rdf-concepts/spec/#dfn-triple-term) is an [RDF term](https://w3c.github.io/rdf-concepts/spec/#dfn-rdf-term) with the components of an [RDF triple](https://w3c.github.io/rdf-concepts/spec/#dfn-rdf-triple), which can be used as the [object](https://w3c.github.io/rdf-concepts/spec/#dfn-object) of another triple.
 
