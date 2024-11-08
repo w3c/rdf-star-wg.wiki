@@ -117,11 +117,7 @@ RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-m
 
 ## BEST PRACTICE (informative)  -- *to be expanded...*
 
-Let the WG decide in the [RDF 1.2 Concepts and Abstract Syntax](https://w3c.github.io/rdf-concepts/spec/) document to reflect that triple terms SHOULD or MUST appear only in object position: 
-
-A [triple term](https://w3c.github.io/rdf-concepts/spec/#dfn-triple-term) is an [RDF term](https://w3c.github.io/rdf-concepts/spec/#dfn-rdf-term) with the components of an [RDF triple](https://w3c.github.io/rdf-concepts/spec/#dfn-rdf-triple), which can be used as the [object](https://w3c.github.io/rdf-concepts/spec/#dfn-object) of another triple.
-
-and weaken or expand the following, to reflect that we can use alternative reification properties:
+The [RDF 1.2 Concepts and Abstract Syntax](https://w3c.github.io/rdf-concepts/spec/) document should be weakened or expanded, to reflect that we can use alternative reification properties:
 
 Every [triple](https://w3c.github.io/rdf-concepts/spec/#dfn-rdf-triple) with a [triple term](https://w3c.github.io/rdf-concepts/spec/#dfn-triple-term) as its object SHOULD use http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies (rdf:reifies) as its [predicate](https://w3c.github.io/rdf-concepts/spec/#dfn-predicate). Every [triple](https://w3c.github.io/rdf-concepts/spec/#dfn-rdf-triple) whose [object](https://w3c.github.io/rdf-concepts/spec/#dfn-object) is not a [triple term](https://w3c.github.io/rdf-concepts/spec/#dfn-triple-term) SHOULD NOT use http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies (rdf:reifies) as its [predicate](https://w3c.github.io/rdf-concepts/spec/#dfn-predicate).
 
