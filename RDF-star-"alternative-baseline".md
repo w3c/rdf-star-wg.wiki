@@ -63,7 +63,7 @@ RDF semantics restricts the function `[I+A](.)` with the following additional co
 ⏩ <span style="color:blue;">
 `[I+A](t) = TRUE` &nbsp; implies 
 <br />
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; `<[I+A](t.s), [I+A](rdf:tripleTerm)> ∈ IEXT([I+A](rdf:type))`
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; `<[I+A](t.s), [I+A](rdf:TripleTerm)> ∈ IEXT([I+A](rdf:type))`
 <br />
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `t.s` is a _triple term_
 </span> ⏪️
