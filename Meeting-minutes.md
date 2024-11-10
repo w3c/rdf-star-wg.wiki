@@ -2,6 +2,10 @@ This list is manually curated, the auto-updated, always recent version can be fo
 
 # 2024
 
+## November
+
+* https://www.w3.org/2024/11/07-rdf-star-minutes.html
+
 ## October
 
 * https://www.w3.org/2024/10/31-rdf-star-minutes.html
