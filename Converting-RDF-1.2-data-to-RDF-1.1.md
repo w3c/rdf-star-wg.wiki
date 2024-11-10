@@ -50,7 +50,7 @@ WHERE {
 ```
 
 > [!IMPORTANT]
-> The above solution does not work for embedded triple terms unless the query is repeated until the triple count becomes stable, or similar condition.
+> The above solution does not work for triple terms nested in other triple terms, unless the query is repeated until the triple count becomes stable (or similar condition).
 
 ## Literals with language and direction
 
