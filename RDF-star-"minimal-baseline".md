@@ -1,4 +1,4 @@
-# RDF-star profile "transparent" - aka minimal baseline (VOTED 2024.07.18)
+# RDF-star profile "transparent" - aka minimal baseline <br>(VOTED 2024.07.18, replaced by [https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22alternative-baseline%22](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22alternative-baseline%22))
 
 ## ABSTRACT SYNTAX
 
