@@ -24,6 +24,13 @@ INSERT {
 }
 WHERE {
   ?s ?rel <<( ?tts ?ttp ?tto )>> .
+  OPTIONAL {
+    ?existing_tt a rdf:TripleTerm ;
+      rdf:tripleTermSubject ?tts ;
+      rdf:tripleTermPredicate ?ttp ;
+      rdf:tripleTermObject ?tto .
+  }
+  BIND(COALESCE(?existing_tt, BNODE()) as ?tt)
 }
 ```
 And conversely to "upgrade" again:
@@ -117,6 +124,13 @@ WHERE {
   BIND(STR(?strlangdir) as ?lexical)
   BIND(LANG(?strlangdir) as ?lang)
   BIND(LANGDIR(?strlangdir) as ?langdir)
+  OPTIONAL {
+    ?existing_litnode a rdf:dirLangString ;
+      rdf:value ?lexical ;
+      rdf:language ?lang ;
+      rdf:direction ?langdir .
+  }
+  BIND(COALESCE(?existing_litnode, BNODE()) as ?litnode)
 }
 ```
 And back to literal with language and direction again:
