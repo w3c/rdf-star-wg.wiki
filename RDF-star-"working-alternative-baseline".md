@@ -81,7 +81,9 @@ RDF semantics restricts the function `[I+A](.)` with the following additional co
 <br />
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; `<[I+A](t.p), [I+A](rdf:ReificationProperty)> ∈ IEXT([I+A](rdf:type))`
 <br />
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `<[I+A](t.o), [I+A](rdf:TripleTerm)> ∈ IEXT([I+A](rdf:type))`
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `<[I+A](t.o), [I+A](rdf:TripleTerm)> ∈ IEXT([I+A](rdf:type))` and
+<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; `t.p ≠ rdf:type`
 </span> ⏪️
 
 ⏩ <span style="color:blue;">
@@ -89,7 +91,9 @@ RDF semantics restricts the function `[I+A](.)` with the following additional co
 <br />
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; `<[I+A](t.p), [I+A](rdf:InverseReificationProperty)> ∈ IEXT([I+A](rdf:type))`
 <br />
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `<[I+A](t.s), [I+A](rdf:TripleTerm)> ∈ IEXT([I+A](rdf:type))`
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `<[I+A](t.s), [I+A](rdf:TripleTerm)> ∈ IEXT([I+A](rdf:type))` and
+<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; `t.p ≠ rdf:type`
 </span> ⏪️
 
 A _RDF interpretation_ `I` is a _RDF model_ of a graph `g` &nbsp; if and only if &nbsp; `∃ A . [I+A](g) = TRUE`.
