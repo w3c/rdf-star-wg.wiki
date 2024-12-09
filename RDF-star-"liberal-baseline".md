@@ -56,7 +56,7 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 * RDF 1.1 simple semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
 
 
-## RDF SEMANTICS
+## RDF SEMANTICS (to be discussed)
 
 RDF Interpretations adds the following new IRIs with the namespace prefix rdf: `rdf:TripleTerm`, `rdf:reifies`, `rdf:Proposition`.
 
@@ -108,7 +108,7 @@ RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-m
 | --- |
 | |
 
-## BEST PRACTICE (informative)  -- *to be expanded...*
+## BEST PRACTICE (informative)  (to be discussed)
 
 The [RDF 1.2 Concepts and Abstract Syntax](https://w3c.github.io/rdf-concepts/spec/) document should be weakened or expanded, to reflect that we can use alternative reification properties:
 
