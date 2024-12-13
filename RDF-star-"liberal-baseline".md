@@ -109,7 +109,8 @@ OPEN: axiomatic triples about `rdf:Proposition`?
 
 ## BEST PRACTICE (informative)
 
-The RDF-concepts and RDF-primer documents should be conveying the right message 😊
+The RDF-concepts and RDF-primer documents should be conveying the right message 😊, namely reification is sanctioned only if it makes use of the property `rdf:reifies` or any of its subproperties; the subject of `rdf:reifies` is called a reifier and the object is called a proposition.
+
 
 <!-- 
 The [RDF 1.2 Concepts and Abstract Syntax](https://w3c.github.io/rdf-concepts/spec/) document should be weakened or expanded, to reflect that we can use alternative reification properties:
