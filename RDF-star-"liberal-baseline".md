@@ -104,6 +104,8 @@ RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-m
 | ***reif2*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo . | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdf:Proposition</span> . |
 | ***reif3*** | sss <span style="color:red;">rdf:reifies</span> ooo . | ooo <span style="color:red;">rdf:type rdf:Proposition</span> . |
 
+OPEN: axiomatic triples about `rdf:Proposition`?
+
 #### Notes:
 * The above entailment pattern are valid only for generalised RDF; for RDF, we have to use a restricted set of sound and incomplete entailment patterns.
 
