@@ -92,11 +92,7 @@ The set of all RDF models of a graph `g` is called `rdf-models(g)`.
 
 RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-models(g')`.
 
-#### Notes:
-* RDF 1.1 RDF semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
-
-
-### Metamodelling: sound and complete entailment patterns
+#### ⏩ <span style="color:blue;">Additional metamodelling sound and complete entailment patterns:</span> ⏪
 
 | | if S contains | then S RDF entails |
 | --- | --- | --- |
@@ -107,6 +103,7 @@ RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-m
 OPEN: axiomatic triples about `rdf:Proposition`?
 
 #### Notes:
+* RDF 1.1 RDF semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
 * The above entailment pattern are valid only for generalised RDF; for RDF, we have to use a restricted set of sound and incomplete entailment patterns.
 
 
