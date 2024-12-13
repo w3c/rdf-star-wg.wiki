@@ -1,4 +1,4 @@
-# RDF-star liberal baseline<br>(2024.12.09)
+# RDF-star liberal baseline (2024.12.13)
 
 ## ABSTRACT SYNTAX
 
@@ -56,16 +56,16 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 * RDF 1.1 simple semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
 
 
-## RDF SEMANTICS _(to be discussed)_
+## RDF SEMANTICS
 
-RDF Interpretations adds the following new IRIs with the namespace prefix rdf: `rdf:TripleTerm`, `rdf:reifies`, `rdf:Proposition`.
+RDF Interpretations add the following new IRIs with the namespace prefix rdf: `rdf:reifies`, `rdf:Proposition`.
 
-RDF semantics restricts the function `[I+A](.)` with the following additional conditions:
+RDF semantics restricts the function `[I+A](.)` only with the following additional _metamodelling_ conditions:
 
 ⏩ <span style="color:blue;">
 `[I+A](t) = TRUE` &nbsp; implies 
 <br />
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; `<[I+A](t.s), [I+A](rdf:TripleTerm)> ∈ IEXT([I+A](rdf:type))`
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; `<[I+A](t.s), [I+A](rdf:Proposition)> ∈ IEXT([I+A](rdf:type))`
 <br />
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `t.s` is a _triple term_
 </span> ⏪️
@@ -73,7 +73,7 @@ RDF semantics restricts the function `[I+A](.)` with the following additional co
 ⏩ <span style="color:blue;">
 `[I+A](t) = TRUE` &nbsp; implies 
 <br />
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; `<[I+A](t.o), [I+A](rdf:TripleTerm)> ∈ IEXT([I+A](rdf:type))`
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; `<[I+A](t.o), [I+A](rdf:Proposition)> ∈ IEXT([I+A](rdf:type))`
 <br />
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `t.o` is a _triple term_
 </span> ⏪️
@@ -95,26 +95,30 @@ RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-m
 #### Notes:
 * RDF 1.1 RDF semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
 
-### Metamodelling: entailment patterns and axiomatic triples
+
+### Metamodelling: sound and complete entailment patterns
 
 | | if S contains | then S RDF entails |
 | --- | --- | --- |
-| ***triple1*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> . | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdf:TripleTerm</span> . |
-| ***triple2*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo . | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdf:TripleTerm</span> . |
-| ***reif1*** | sss <span style="color:red;">rdf:reifies</span> ooo. | ooo <span style="color:red;">rdf:type rdf:Proposition</span> . |
+| ***reif1*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> . | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdf:Proposition</span> . |
+| ***reif2*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo . | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdf:Proposition</span> . |
+| ***reif3*** | sss <span style="color:red;">rdf:reifies</span> ooo . | ooo <span style="color:red;">rdf:type rdf:Proposition</span> . |
+
+#### Notes:
+* The above entailment pattern are valid only for generalised RDF; for RDF, we have to use a restricted set of sound and incomplete entailment patterns.
 
 
-|  RDF axiomatic triples |
-| --- |
-| |
+## BEST PRACTICE (informative)
 
-## BEST PRACTICE (informative)  _(to be discussed)_
+The RDF-concepts and RDF-primer documents should be conveying the right message 😊
 
+<!-- 
 The [RDF 1.2 Concepts and Abstract Syntax](https://w3c.github.io/rdf-concepts/spec/) document should be weakened or expanded, to reflect that we can use alternative reification properties:
 
 |RDF 1.2 Concepts and Abstract Syntax|
 | :-----------------------------------|
 | _In order to capture reification, every [triple](https://w3c.github.io/rdf-concepts/spec/#dfn-rdf-triple) with a [triple term](https://w3c.github.io/rdf-concepts/spec/#dfn-triple-term) as its object MUST use http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies (rdf:reifies) or any subproperties of it as its [predicate](https://w3c.github.io/rdf-concepts/spec/#dfn-predicate). In order to capture reification, every [triple](https://w3c.github.io/rdf-concepts/spec/#dfn-rdf-triple) whose [object](https://w3c.github.io/rdf-concepts/spec/#dfn-object) is not a [triple term](https://w3c.github.io/rdf-concepts/spec/#dfn-triple-term) SHOULD NOT use http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies (rdf:reifies) as its [predicate](https://w3c.github.io/rdf-concepts/spec/#dfn-predicate)._ |
+ -->
 
 ## TURTLE SYNTAX (informative)
 
