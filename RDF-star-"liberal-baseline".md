@@ -63,8 +63,7 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 RDF semantics restricts the function `[I+A](.)` only with the following additional _metamodelling_ condition:
 
 * ⏩ <span style="color:blue;">
-`<x, [I+A](rdf:Proposition)> ∈ IEXT([I+A](rdf:type))`
-<br />
+`<x, [I+A](rdf:Proposition)> ∈ IEXT([I+A](rdf:type))` <br/>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `x ∈ dom(RE)` or <br/>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ y . <y,x> ∈ IEXT([I+A](rdf:reifies))`
 </span> ⏪️
