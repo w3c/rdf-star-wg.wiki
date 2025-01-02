@@ -1,4 +1,4 @@
-# RDF-star liberal baseline (2024.12.13)
+# RDF-star liberal baseline (2025.01.02)
 
 ## ABSTRACT SYNTAX
 
@@ -27,7 +27,7 @@ An RDF simple interpretation `I` is a structure <`IR`, `IP`, `IS`, `IL`, `IEXT`<
 3. A mapping `IS` from IRIs into `IR ⋃ IP`, called the _interpretation_ of IRIs.
 4. A partial mapping `IL` from _literal_ into `IR`, called the _interpretation_ of literals.
 5. A mapping `IEXT` from `IP` into `2`<sup>`IR x IR`</sup>, called the _extension_ of properties.
-6. ⏩ <span style="color:blue;">An injective function `RE` from `IR x IP x IR` into `IR`, called the _denotation_ of triple terms.</span> ⏪
+6. ⏩ <span style="color:blue;">A partial injective function `RE` from `IR x IP x IR` into `IR`, called the _denotation_ of triple terms.</span> ⏪
 
 `A` is a mapping from _BlankNode_ to `IR`.
 
@@ -58,32 +58,15 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 
 ## RDF SEMANTICS
 
-RDF Interpretations add the following new IRIs with the namespace prefix rdf: `rdf:reifies`, `rdf:Proposition`.
+⏩<span style="color:blue;"> RDF Interpretations add the following new IRIs with the namespace prefix rdf: `rdf:reifies`, `rdf:Proposition`. </span>⏪️
 
-RDF semantics restricts the function `[I+A](.)` only with the following additional _metamodelling_ conditions:
+RDF semantics restricts the function `[I+A](.)` only with the following additional _metamodelling_ condition:
 
-⏩ <span style="color:blue;">
-`[I+A](t) = TRUE` &nbsp; implies 
+* ⏩ <span style="color:blue;">
+`<x, [I+A](rdf:Proposition)> ∈ IEXT([I+A](rdf:type))`
 <br />
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; `<[I+A](t.s), [I+A](rdf:Proposition)> ∈ IEXT([I+A](rdf:type))`
-<br />
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `t.s` is a _triple term_
-</span> ⏪️
-
-⏩ <span style="color:blue;">
-`[I+A](t) = TRUE` &nbsp; implies 
-<br />
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; `<[I+A](t.o), [I+A](rdf:Proposition)> ∈ IEXT([I+A](rdf:type))`
-<br />
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `t.o` is a _triple term_
-</span> ⏪️
-
-⏩ <span style="color:blue;">
-`[I+A](t) = TRUE` &nbsp; implies 
-<br />
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; `<[I+A](t.o), [I+A](rdf:Proposition)> ∈ IEXT([I+A](rdf:type))`
-<br />
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `t.p` is `rdf:reifies`
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `x ∈ dom(RE)` or <br/>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ y . <y,x> ∈ IEXT([I+A](rdf:reifies))`
 </span> ⏪️
 
 A _RDF interpretation_ `I` is a _RDF model_ of a graph `g` &nbsp; if and only if &nbsp; `∃ A . [I+A](g) = TRUE`.
@@ -92,7 +75,7 @@ The set of all RDF models of a graph `g` is called `rdf-models(g)`.
 
 RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-models(g')`.
 
-#### ⏩ <span style="color:blue;">Additional metamodelling sound and complete entailment patterns:</span> ⏪
+#### ⏩ <span style="color:blue;">Additional metamodelling sound but <u>incomplete</u> entailment patterns:</span> ⏪
 
 | | if S contains | then S RDF entails |
 | --- | --- | --- |
