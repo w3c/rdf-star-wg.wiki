@@ -76,7 +76,7 @@ RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-m
 
 #### ⏩ <span style="color:blue;">Additional metamodelling sound and complete entailment patterns:</span> ⏪
 
-| | if S contains the triple structure | then S RDF entails |
+| | if the triple structure appears in S | then S RDF entails |
 | --- | --- | --- |
 | ***reif1*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdf:Proposition</span> . |
 | ***reif2*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdf:Proposition</span> . |
