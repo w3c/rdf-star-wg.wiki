@@ -74,13 +74,13 @@ The set of all RDF models of a graph `g` is called `rdf-models(g)`.
 
 RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-models(g')`.
 
-#### ⏩ <span style="color:blue;">Additional metamodelling sound but <u>incomplete</u> entailment patterns:</span> ⏪
+#### ⏩ <span style="color:blue;">Additional metamodelling sound and complete entailment patterns:</span> ⏪
 
-| | if S contains | then S RDF entails |
+| | if S contains the triple structure | then S RDF entails |
 | --- | --- | --- |
-| ***reif1*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> . | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdf:Proposition</span> . |
-| ***reif2*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo . | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdf:Proposition</span> . |
-| ***reif3*** | sss <span style="color:red;">rdf:reifies</span> ooo . | ooo <span style="color:red;">rdf:type rdf:Proposition</span> . |
+| ***reif1*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdf:Proposition</span> . |
+| ***reif2*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdf:Proposition</span> . |
+| ***reif3*** | sss <span style="color:red;">rdf:reifies</span> ooo | ooo <span style="color:red;">rdf:type rdf:Proposition</span> . |
 
 OPEN: axiomatic triples about `rdf:Proposition`?
 
