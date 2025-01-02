@@ -60,7 +60,7 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 
 ⏩<span style="color:blue;"> RDF Interpretations add the following new IRIs with the namespace prefix rdf: `rdf:reifies`, `rdf:Proposition`. </span>⏪️
 
-RDF semantics restricts the function `[I+A](.)` only with the following additional _metamodelling_ condition:
+RDF semantics restricts the function `[I+A](.)` only with the two following additional _metamodelling_ conditions:
 
 * ⏩ <span style="color:blue;">
 `<x, [I+A](rdf:Proposition)> ∈ IEXT([I+A](rdf:type))` <br/>
