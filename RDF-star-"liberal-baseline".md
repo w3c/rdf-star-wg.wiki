@@ -74,7 +74,7 @@ The set of all RDF models of a graph `g` is called `rdf-models(g)`.
 
 RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-models(g')`.
 
-#### ⏩ <span style="color:blue;">Additional metamodelling sound and complete entailment patterns:</span> ⏪
+#### ⏩ <span style="color:blue;">Additional metamodelling sound and complete entailment patterns (informative):</span> ⏪
 
 | | if the triple structure appears in S | then S RDF entails |
 | --- | --- | --- |
