@@ -1,4 +1,4 @@
-# RDF-star liberal baseline (2025.01.02)
+# RDF-star liberal baseline (2025.01.08)
 
 ## ABSTRACT SYNTAX
 
