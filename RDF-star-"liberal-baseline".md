@@ -56,11 +56,11 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 * RDF 1.1 simple semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
 
 
-## RDF AND RDFS SEMANTICS
+## RDF(S) SEMANTICS
 
-⏩<span style="color:blue;"> RDF and RDFS Interpretations add the following new IRIs with the namespace prefix rdf: `rdf:reifies`, `rdfs:Proposition`. </span>⏪️
+⏩<span style="color:blue;"> RDF(S) Interpretations add the following new IRIs with the namespace prefix rdf: `rdf:reifies`, `rdfs:Proposition`. </span>⏪️
 
-RDF semantics restricts the function `[I+A](.)` only with the two following additional _metamodelling_ conditions:
+RDF(S) semantics restricts the function `[I+A](.)` only with the following additional _metamodelling_ conditions:
 
 <!-- 
 #### Option 1 (shallow metamodelling)
@@ -88,15 +88,15 @@ RDF semantics restricts the function `[I+A](.)` only with the two following addi
 </span> ⏪️
 
 
-A _RDF interpretation_ `I` is a _RDF model_ of a graph `g` &nbsp; if and only if &nbsp; `∃ A . [I+A](g) = TRUE`.
+A _RDF(S) interpretation_ `I` is a _RDF(S) model_ of a graph `g` &nbsp; if and only if &nbsp; `∃ A . [I+A](g) = TRUE`.
 
-The set of all RDF models of a graph `g` is called `rdf-models(g)`.
+The set of all RDF(S) models of a graph `g` is called `rdf-models(g)`.
 
-RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-models(g')`.
+RDF(S) entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-models(g')`.
 
 #### ⏩ <span style="color:blue;">Additional metamodelling sound and complete entailment patterns (informative):</span> ⏪
 
-| | if the triple structure appears in S | then S RDF entails |
+| | if the triple structure appears in S | then S RDF(S) entails |
 | --- | --- | --- |
 | ***reif1*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . <br/><span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Resource</span> . <br/> <span style="color:red;">sss rdf:type rdfs:Resource</span> . <br/> <span style="color:red;">aaa rdf:type rdfs:Property</span> . |
 | ***reif2*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> .<br/><span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Resource</span> . <br/> <span style="color:red;">ooo rdf:type rdfs:Resource</span> . <br/> <span style="color:red;">aaa rdf:type rdfs:Property</span> . |
