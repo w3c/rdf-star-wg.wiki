@@ -63,9 +63,9 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 RDF semantics restricts the function `[I+A](.)` only with the two following additional _metamodelling_ conditions:
 
 * ⏩ <span style="color:blue;">
-`<x, [I+A](rdf:Proposition)> ∈ IEXT([I+A](rdf:type))` <br/>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `x ∈ dom(RE)` or <br/>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ y . <y,x> ∈ IEXT([I+A](rdf:reifies))`
+`<[I+A](r), [I+A](rdf:Proposition)> ∈ IEXT([I+A](rdf:type))` <br/>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `r is a triple term and ∃ x,y . (<x,[I+A](r)> ∈ IEXT(y)) ⋁ (<[I+A](r),x> ∈ IEXT(y))` <br/>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; or if `∃ x . <x,[I+A](r)> ∈ IEXT([I+A](rdf:reifies))`
 </span> ⏪️
 
 A _RDF interpretation_ `I` is a _RDF model_ of a graph `g` &nbsp; if and only if &nbsp; `∃ A . [I+A](g) = TRUE`.
@@ -76,7 +76,7 @@ RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-m
 
 #### ⏩ <span style="color:blue;">Additional metamodelling sound and complete entailment patterns (informative):</span> ⏪
 
-| | if the triple structure appears in S | then S RDF entails |
+| | if S contains | then S RDF entails |
 | --- | --- | --- |
 | ***reif1*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdf:Proposition</span> . |
 | ***reif2*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdf:Proposition</span> . |
