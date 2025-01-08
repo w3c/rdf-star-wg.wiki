@@ -72,9 +72,8 @@ RDF(S) semantics restricts the function `[I+A](.)` only with the following addit
 
 #### Option 2 (true metamodelling) -->
 * ⏩ <span style="color:blue;">
-`<r, [I+A](rdfs:Proposition)> ∈ IEXT([I+A](rdf:type))` <br/>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `r ∈ range(RE)` or <br/>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y . RE(x,[I+A](rdf:reifies),r)=y`
+`<r, [I+A](rdf:Property)> ∈ IEXT([I+A](rdf:type))` <br/>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y,z . RE(x,r,z)=y`
 </span> ⏪️
 * ⏩ <span style="color:blue;">
 `<r, [I+A](rdfs:Resource)> ∈ IEXT([I+A](rdf:type))` <br/>
@@ -83,8 +82,9 @@ RDF(S) semantics restricts the function `[I+A](.)` only with the following addit
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y,z . RE(r,z,x)=y`
 </span> ⏪️
 * ⏩ <span style="color:blue;">
-`<r, [I+A](rdf:Property)> ∈ IEXT([I+A](rdf:type))` <br/>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y,z . RE(x,r,z)=y`
+`<r, [I+A](rdfs:Proposition)> ∈ IEXT([I+A](rdf:type))` <br/>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `r ∈ range(RE)` or <br/>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y . RE(x,[I+A](rdf:reifies),r)=y`
 </span> ⏪️
 
 
@@ -98,8 +98,9 @@ RDF(S) entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rd
 
 | | if the triple structure appears in S | then S RDF(S) entails |
 | --- | --- | --- |
-| ***reif1*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . <br/><span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Resource</span> . <br/> sss <span style="color:red;">rdf:type rdfs:Resource</span> . <br/> aaa <span style="color:red;">rdf:type rdf:Property</span> . |
-| ***reif2*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> .<br/><span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Resource</span> . <br/> ooo <span style="color:red;">rdf:type rdfs:Resource</span> . <br/> aaa <span style="color:red;">rdf:type rdf:Property</span> . |
+| ***reif0*** | sss aaa ooo</span> | sss <span style="color:red;">rdf:type rdfs:Resource</span> . <br/> ooo <span style="color:red;">rdf:type rdfs:Resource</span> . <br/> aaa <span style="color:red;">rdf:type rdf:Property</span> . |
+| ***reif1*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . |
+| ***reif2*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . |
 | ***reif3*** | sss <span style="color:red;">rdf:reifies</span> ooo | ooo <span style="color:red;">rdf:type rdfs:Proposition</span> . |
 
 #### Notes:
