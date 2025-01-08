@@ -1,9 +1,15 @@
 This list is manually curated, the auto-updated, always recent version can be found here. https://www.w3.org/services/meeting-minutes?channel=rdf-star&num=200. It includes previous meetings from the RDF-Star taskforce as well.
 
+# 2025
+
+## January
+
+
 # 2024
 
 ## December
-
+* https://www.w3.org/2024/12/19-rdf-star-minutes.html
+* https://www.w3.org/2024/12/12-rdf-star-minutes.html
 * https://www.w3.org/2024/12/05-rdf-star-minutes.html
 
 ## November
