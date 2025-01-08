@@ -56,17 +56,37 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 * RDF 1.1 simple semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
 
 
-## RDF SEMANTICS
+## RDF AND RDFS SEMANTICS
 
-⏩<span style="color:blue;"> RDF Interpretations add the following new IRIs with the namespace prefix rdf: `rdf:reifies`, `rdf:Proposition`. </span>⏪️
+⏩<span style="color:blue;"> RDF and RDFS Interpretations add the following new IRIs with the namespace prefix rdf: `rdf:reifies`, `rdfs:Proposition`. </span>⏪️
 
 RDF semantics restricts the function `[I+A](.)` only with the two following additional _metamodelling_ conditions:
 
+<!-- 
+#### Option 1 (shallow metamodelling)
 * ⏩ <span style="color:blue;">
-`<[I+A](r), [I+A](rdf:Proposition)> ∈ IEXT([I+A](rdf:type))` <br/>
+`<[I+A](r), [I+A](rdfs:Proposition)> ∈ IEXT([I+A](rdf:type))` <br/>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `r is a triple term and ∃ x,y . (<x,[I+A](r)> ∈ IEXT(y)) ⋁ (<[I+A](r),x> ∈ IEXT(y))` <br/>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; or if `∃ x . <x,[I+A](r)> ∈ IEXT([I+A](rdf:reifies))`
 </span> ⏪️
+
+#### Option 2 (true metamodelling) -->
+* ⏩ <span style="color:blue;">
+`<r, [I+A](rdfs:Proposition)> ∈ IEXT([I+A](rdf:type))` <br/>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `r ∈ range(RE)` or <br/>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y . RE(x,[I+A](rdf:reifies),r)=y`
+</span> ⏪️
+* ⏩ <span style="color:blue;">
+`<r, [I+A](rdfs:Resource)> ∈ IEXT([I+A](rdf:type))` <br/>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `r ∈ range(RE)` or <br/>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y,z . RE(x,z,r)=y` or <br/>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y,z . RE(r,z,x)=y`
+</span> ⏪️
+* ⏩ <span style="color:blue;">
+`<r, [I+A](rdfs:Property)> ∈ IEXT([I+A](rdf:type))` <br/>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y,z . RE(x,r,z)=y`
+</span> ⏪️
+
 
 A _RDF interpretation_ `I` is a _RDF model_ of a graph `g` &nbsp; if and only if &nbsp; `∃ A . [I+A](g) = TRUE`.
 
@@ -76,11 +96,11 @@ RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-m
 
 #### ⏩ <span style="color:blue;">Additional metamodelling sound and complete entailment patterns (informative):</span> ⏪
 
-| | if S contains | then S RDF entails |
+| | if the triple structure appears in S | then S RDF entails |
 | --- | --- | --- |
-| ***reif1*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdf:Proposition</span> . |
-| ***reif2*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdf:Proposition</span> . |
-| ***reif3*** | sss <span style="color:red;">rdf:reifies</span> ooo | ooo <span style="color:red;">rdf:type rdf:Proposition</span> . |
+| ***reif1*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . <br/><span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Resource</span> . <br/> <span style="color:red;">sss rdf:type rdfs:Resource</span> . <br/> <span style="color:red;">aaa rdf:type rdfs:Property</span> . |
+| ***reif2*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> .<br/><span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Resource</span> . <br/> <span style="color:red;">ooo rdf:type rdfs:Resource</span> . <br/> <span style="color:red;">aaa rdf:type rdfs:Property</span> . |
+| ***reif3*** | sss <span style="color:red;">rdf:reifies</span> ooo | ooo <span style="color:red;">rdf:type rdfs:Proposition</span> . |
 
 #### Notes:
 * RDF 1.1 RDF semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
