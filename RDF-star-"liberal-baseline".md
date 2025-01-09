@@ -60,63 +60,42 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 
 ⏩<span style="color:blue;"> RDF interpretations add the following new IRI with the namespace prefix rdf: `rdf:reifies`. </span>⏪️
 
-RDF semantics restricts the function `[I+A](.)` with the following additional _metamodelling_ condition:
 
-* ⏩ <span style="color:blue;">
-`<r, [I+A](rdf:Property)> ∈ IEXT([I+A](rdf:type))` <br/>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y,z . RE(x,r,z)=y`
-</span> ⏪️
-
-A _RDF interpretation_ `I` is a _RDF model_ of a graph `g` &nbsp; if and only if &nbsp; `∃ A . [I+A](g) = TRUE`.
-
-The set of all RDF models of a graph `g` is called `rdf-models(g)`.
-
-RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-models(g')`.
-
-#### ⏩ <span style="color:blue;">Additional metamodelling sound and complete RDF entailment patterns (informative):</span> ⏪
+⏩ <span style="color:blue;">The rdfD2 RDF entailment pattern is replaced by the following entailment pattern, so to have a sound and complete set of metamodelling RDF entailment patterns:</span> ⏪
 
 | | if the triple structure appears in S | then S RDF entails |
 | --- | --- | --- |
-| ***reif0a*** | sss aaa ooo</span> | aaa <span style="color:red;">rdf:type rdf:Property</span> . |
+| ***rdfD2-ts*** | sss aaa ooo</span> | aaa <span style="color:red;">rdf:type rdf:Property</span> . |
 
 #### Notes:
 * RDF 1.1 RDF semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
-* The above entailment pattern are valid only for generalised RDF; for RDF, we have to use a restricted set of sound and incomplete entailment patterns.
-
 
 ## RDFS SEMANTICS
 
 ⏩<span style="color:blue;"> RDFS Interpretations add the following new IRI with the namespace prefix rdfs: `rdfs:Proposition`. </span>⏪️
 
-RDFS semantics restricts the function `[I+A](.)` with the following additional _metamodelling_ conditions:
+RDFS semantics restricts the function `[I+A](.)` with the following additional _metamodelling_ condition:
 
-* ⏩ <span style="color:blue;">
-`<r, [I+A](rdfs:Resource)> ∈ IEXT([I+A](rdf:type))` <br/>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y,z . RE(x,z,y)=r` or <br/>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y,z . RE(x,z,r)=y` or <br/>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y,z . RE(r,z,x)=y`
-</span> ⏪️
-* ⏩ <span style="color:blue;">
+⏩ <span style="color:blue;">
 `<r, [I+A](rdfs:Proposition)> ∈ IEXT([I+A](rdf:type))` <br/>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y,z . RE(x,z,y)=r` or <br/>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y .   RE(x,[I+A](rdf:reifies),r)=y`
 </span> ⏪️
 
-
-A _RDFS interpretation_ `I` is a _RDFS model_ of a graph `g` &nbsp; if and only if &nbsp; `∃ A . [I+A](g) = TRUE`.
-
-The set of all RDFS models of a graph `g` is called `rdfs-models(g)`.
-
-RDFS entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdfs-models(g) ⊆ rdfs-models(g')`.
-
-#### ⏩ <span style="color:blue;">Additional metamodelling sound and complete RDFS entailment patterns (informative):</span> ⏪
+⏩ <span style="color:blue;">The rdfs4a and rdfs4b RDFS entailment patterns are replaced by the following entailment patterns:</span> ⏪
 
 | | if the triple structure appears in S | then S RDFS entails |
 | --- | --- | --- |
-| ***reif0b*** | sss aaa ooo</span> | sss <span style="color:red;">rdf:type rdfs:Resource</span> . <br/> ooo <span style="color:red;">rdf:type rdfs:Resource</span> . |
-| ***reif1*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . |
-| ***reif2*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . |
-| ***reif3*** | sss <span style="color:red;">rdf:reifies</span> ooo | ooo <span style="color:red;">rdf:type rdfs:Proposition</span> . |
+| ***rdfs4a-ts*** | sss aaa ooo</span> | sss <span style="color:red;">rdf:type rdfs:Resource</span> . |
+| ***rdfs4b-ts*** | sss aaa ooo</span> | ooo <span style="color:red;">rdf:type rdfs:Resource</span> . |
+
+⏩ <span style="color:blue;">Additional metamodelling RDFS entailment patterns, so to have a sound and complete set of metamodelling RDFS entailment patterns:</span> ⏪
+
+| | if the triple structure appears in S | then S RDFS entails |
+| --- | --- | --- |
+| ***rdfs14*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . |
+| ***rdfs15*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . |
+| ***rdfs16*** | sss <span style="color:red;">rdf:reifies</span> ooo | ooo <span style="color:red;">rdf:type rdfs:Proposition</span> . |
 
 #### Notes:
 * RDF 1.1 RDFS semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
