@@ -99,7 +99,7 @@ RDFS semantics restricts the function `[I+A](.)` with the following additional _
 * ⏩ <span style="color:blue;">
 `<r, [I+A](rdfs:Proposition)> ∈ IEXT([I+A](rdf:type))` <br/>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y,z . RE(x,z,y)=r` or <br/>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y . RE(x,[I+A](rdf:reifies),r)=y`
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y .   RE(x,[I+A](rdf:reifies),r)=y`
 </span> ⏪️
 
 
