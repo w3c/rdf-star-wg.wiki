@@ -114,10 +114,6 @@ RDFS entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdfs-models(g) ⊆ rdf
 | | if the triple structure appears in S | then S RDFS entails |
 | --- | --- | --- |
 | ***reif0b*** | sss aaa ooo</span> | sss <span style="color:red;">rdf:type rdfs:Resource</span> . <br/> ooo <span style="color:red;">rdf:type rdfs:Resource</span> . |
-
-
-| | if S contains | then S RDFS entails |
-| --- | --- | --- |
 | ***reif1*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . |
 | ***reif2*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . |
 | ***reif3*** | sss <span style="color:red;">rdf:reifies</span> ooo | ooo <span style="color:red;">rdf:type rdfs:Proposition</span> . |
