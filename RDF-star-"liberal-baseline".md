@@ -77,7 +77,7 @@ RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-m
 
 | | if the triple structure appears in S | then S RDF entails |
 | --- | --- | --- |
-| ***reif0*** | sss aaa ooo</span> | aaa <span style="color:red;">rdf:type rdf:Property</span> . |
+| ***reif0a*** | sss aaa ooo</span> | aaa <span style="color:red;">rdf:type rdf:Property</span> . |
 
 #### Notes:
 * RDF 1.1 RDF semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
@@ -113,7 +113,7 @@ RDFS entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdfs-models(g) ⊆ rdf
 
 | | if the triple structure appears in S | then S RDFS entails |
 | --- | --- | --- |
-| ***reif0*** | sss aaa ooo</span> | sss <span style="color:red;">rdf:type rdfs:Resource</span> . <br/> ooo <span style="color:red;">rdf:type rdfs:Resource</span> . |
+| ***reif0b*** | sss aaa ooo</span> | sss <span style="color:red;">rdf:type rdfs:Resource</span> . <br/> ooo <span style="color:red;">rdf:type rdfs:Resource</span> . |
 
 
 | | if S contains | then S RDFS entails |
