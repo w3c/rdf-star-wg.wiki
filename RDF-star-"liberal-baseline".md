@@ -56,56 +56,75 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 * RDF 1.1 simple semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
 
 
-## RDF(S) SEMANTICS
+## RDF SEMANTICS
 
-⏩<span style="color:blue;"> RDF(S) Interpretations add the following new IRIs with the namespace prefix rdf and rdfs: `rdf:reifies`, `rdfs:Proposition`. </span>⏪️
+⏩<span style="color:blue;"> RDF interpretations add the following new IRI with the namespace prefix rdf: `rdf:reifies`. </span>⏪️
 
-RDF(S) semantics restricts the function `[I+A](.)` only with the following additional _metamodelling_ conditions:
+RDF semantics restricts the function `[I+A](.)` with the following additional _metamodelling_ condition:
 
-<!-- 
-#### Option 1 (shallow metamodelling)
-* ⏩ <span style="color:blue;">
-`<[I+A](r), [I+A](rdfs:Proposition)> ∈ IEXT([I+A](rdf:type))` <br/>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `r is a triple term and ∃ x,y . (<x,[I+A](r)> ∈ IEXT(y)) ⋁ (<[I+A](r),x> ∈ IEXT(y))` <br/>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; or if `∃ x . <x,[I+A](r)> ∈ IEXT([I+A](rdf:reifies))`
-</span> ⏪️
-
-#### Option 2 (true metamodelling) -->
 * ⏩ <span style="color:blue;">
 `<r, [I+A](rdf:Property)> ∈ IEXT([I+A](rdf:type))` <br/>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y,z . RE(x,r,z)=y`
 </span> ⏪️
+
+A _RDF interpretation_ `I` is a _RDF model_ of a graph `g` &nbsp; if and only if &nbsp; `∃ A . [I+A](g) = TRUE`.
+
+The set of all RDF models of a graph `g` is called `rdf-models(g)`.
+
+RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-models(g')`.
+
+#### ⏩ <span style="color:blue;">Additional metamodelling sound and complete RDF entailment patterns (informative):</span> ⏪
+
+| | if the triple structure appears in S | then S RDF(S) entails |
+| --- | --- | --- |
+| ***reif0*** | sss aaa ooo</span> | aaa <span style="color:red;">rdf:type rdf:Property</span> . |
+
+#### Notes:
+* RDF 1.1 RDF semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
+* The above entailment pattern are valid only for generalised RDF; for RDF, we have to use a restricted set of sound and incomplete entailment patterns.
+
+
+## RDFS SEMANTICS
+
+⏩<span style="color:blue;"> RDFS Interpretations add the following new IRI with the namespace prefix rdfs: `rdfs:Proposition`. </span>⏪️
+
+RDFS semantics restricts the function `[I+A](.)` with the following additional _metamodelling_ conditions:
+
 * ⏩ <span style="color:blue;">
 `<r, [I+A](rdfs:Resource)> ∈ IEXT([I+A](rdf:type))` <br/>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `r ∈ range(RE)` or <br/>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y,z . RE(x,z,y)=r` or <br/>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y,z . RE(x,z,r)=y` or <br/>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y,z . RE(r,z,x)=y`
 </span> ⏪️
 * ⏩ <span style="color:blue;">
 `<r, [I+A](rdfs:Proposition)> ∈ IEXT([I+A](rdf:type))` <br/>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `r ∈ range(RE)` or <br/>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y,z . RE(x,z,y)=r` or <br/>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y . RE(x,[I+A](rdf:reifies),r)=y`
 </span> ⏪️
 
 
-A _RDF(S) interpretation_ `I` is a _RDF(S) model_ of a graph `g` &nbsp; if and only if &nbsp; `∃ A . [I+A](g) = TRUE`.
+A _RDFS interpretation_ `I` is a _RDFS model_ of a graph `g` &nbsp; if and only if &nbsp; `∃ A . [I+A](g) = TRUE`.
 
-The set of all RDF(S) models of a graph `g` is called `rdf-models(g)`.
+The set of all RDFS models of a graph `g` is called `rdfs-models(g)`.
 
-RDF(S) entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-models(g')`.
+RDFS entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdfs-models(g) ⊆ rdfs-models(g')`.
 
-#### ⏩ <span style="color:blue;">Additional metamodelling sound and complete entailment patterns (informative):</span> ⏪
+#### ⏩ <span style="color:blue;">Additional metamodelling sound and complete RDFS entailment patterns (informative):</span> ⏪
 
-| | if S contains | then S RDF(S) entails |
+| | if the triple structure appears in S | then S RDF(S) entails |
 | --- | --- | --- |
-| ***reif0*** | sss aaa ooo</span> | aaa <span style="color:red;">rdf:type rdf:Property</span> . <br/> sss <span style="color:red;">rdf:type rdfs:Resource</span> . <br/> ooo <span style="color:red;">rdf:type rdfs:Resource</span> . |
-| ***reif1*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . <br/> yyy <span style="color:red;">rdf:type rdf:Property</span> . <br/> xxx <span style="color:red;">rdf:type rdfs:Resource</span> . <br/> zzz <span style="color:red;">rdf:type rdfs:Resource</span> . |
-| ***reif2*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . <br/> yyy <span style="color:red;">rdf:type rdf:Property</span> . <br/> xxx <span style="color:red;">rdf:type rdfs:Resource</span> . <br/> zzz <span style="color:red;">rdf:type rdfs:Resource</span> . |
+| ***reif0*** | sss aaa ooo</span> | sss <span style="color:red;">rdf:type rdfs:Resource</span> . <br/> ooo <span style="color:red;">rdf:type rdfs:Resource</span> . |
+
+
+| | if S contains | then S RDFS entails |
+| --- | --- | --- |
+| ***reif1*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . |
+| ***reif2*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . |
 | ***reif3*** | sss <span style="color:red;">rdf:reifies</span> ooo | ooo <span style="color:red;">rdf:type rdfs:Proposition</span> . |
 
 #### Notes:
-* RDF 1.1 RDF semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
-* The above entailment pattern are valid only for generalised RDF; for RDF, we have to use a restricted set of sound and incomplete entailment patterns.
+* RDF 1.1 RDFS semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
+* The above entailment pattern are valid only for generalised RDFS; for RDFS, we have to use a restricted set of sound and incomplete entailment patterns.
 
 
 ## BEST PRACTICE (informative)
