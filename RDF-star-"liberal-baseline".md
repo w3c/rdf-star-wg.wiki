@@ -1,4 +1,4 @@
-# RDF-star liberal baseline (2025.01.08)
+# RDF-star liberal baseline (2025.01.09)
 
 ## ABSTRACT SYNTAX
 
@@ -75,7 +75,7 @@ RDF entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdf-models(g) ⊆ rdf-m
 
 #### ⏩ <span style="color:blue;">Additional metamodelling sound and complete RDF entailment patterns (informative):</span> ⏪
 
-| | if the triple structure appears in S | then S RDF(S) entails |
+| | if the triple structure appears in S | then S RDF entails |
 | --- | --- | --- |
 | ***reif0*** | sss aaa ooo</span> | aaa <span style="color:red;">rdf:type rdf:Property</span> . |
 
@@ -111,7 +111,7 @@ RDFS entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `rdfs-models(g) ⊆ rdf
 
 #### ⏩ <span style="color:blue;">Additional metamodelling sound and complete RDFS entailment patterns (informative):</span> ⏪
 
-| | if the triple structure appears in S | then S RDF(S) entails |
+| | if the triple structure appears in S | then S RDFS entails |
 | --- | --- | --- |
 | ***reif0*** | sss aaa ooo</span> | sss <span style="color:red;">rdf:type rdfs:Resource</span> . <br/> ooo <span style="color:red;">rdf:type rdfs:Resource</span> . |
 
