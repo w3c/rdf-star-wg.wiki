@@ -1,6 +1,6 @@
-# RDF-star liberal baseline (2025.01.09)
+# RDF-star liberal baseline (10)
 
-## ABSTRACT SYNTAX
+## ABSTRACT GRAMMAR
 
     graph                 ::= triple*
     triple                ::= tripleStructure
