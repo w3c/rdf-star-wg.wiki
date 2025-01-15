@@ -1,4 +1,4 @@
-# RDF-star liberal baseline (2025-01-10)
+# RDF-star liberal baseline (2025-01-15)
 
 ## ABSTRACT GRAMMAR
 
@@ -79,7 +79,7 @@ RDFS semantics restricts the function `[I+A](.)` with the following additional _
 ⏩ <span style="color:blue;">
 `<r, [I+A](rdfs:Proposition)> ∈ IEXT([I+A](rdf:type))` <br/>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y,z . RE(x,z,y)=r` or <br/>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y .   RE(x,[I+A](rdf:reifies),r)=y`
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x . <x,r> ∈ IEXT([I+A](rdf:reifies)) `
 </span> ⏪️
 
 ⏩ <span style="color:blue;">The rdfs4a and rdfs4b RDFS entailment patterns are replaced by the following entailment patterns:</span> ⏪
@@ -95,7 +95,9 @@ RDFS semantics restricts the function `[I+A](.)` with the following additional _
 | --- | --- | --- |
 | ***rdfs14*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . |
 | ***rdfs15*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . |
-| ***rdfs16*** | sss <span style="color:red;">rdf:reifies</span> ooo | ooo <span style="color:red;">rdf:type rdfs:Proposition</span> . |
+
+⏩ <span style="color:blue;">Additional RDFS axiomatic triple:</span> ⏪</br/>
+<span style="color:blue;">`rdfs:reifies rdf:range rdfs:Proposition .`</span>
 
 #### Notes:
 * RDF 1.1 RDFS semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
@@ -106,14 +108,6 @@ RDFS semantics restricts the function `[I+A](.)` with the following additional _
 
 The RDF-concepts and RDF-primer documents should be conveying the right message 😊, namely reification is sanctioned only if it makes use of the property `rdf:reifies` or any of its subproperties; the subject of `rdf:reifies` is called a reifier and the object is called a proposition.
 
-
-<!-- 
-The [RDF 1.2 Concepts and Abstract Syntax](https://w3c.github.io/rdf-concepts/spec/) document should be weakened or expanded, to reflect that we can use alternative reification properties:
-
-|RDF 1.2 Concepts and Abstract Syntax|
-| :-----------------------------------|
-| _In order to capture reification, every [triple](https://w3c.github.io/rdf-concepts/spec/#dfn-rdf-triple) with a [triple term](https://w3c.github.io/rdf-concepts/spec/#dfn-triple-term) as its object MUST use http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies (rdf:reifies) or any subproperties of it as its [predicate](https://w3c.github.io/rdf-concepts/spec/#dfn-predicate). In order to capture reification, every [triple](https://w3c.github.io/rdf-concepts/spec/#dfn-rdf-triple) whose [object](https://w3c.github.io/rdf-concepts/spec/#dfn-object) is not a [triple term](https://w3c.github.io/rdf-concepts/spec/#dfn-triple-term) SHOULD NOT use http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies (rdf:reifies) as its [predicate](https://w3c.github.io/rdf-concepts/spec/#dfn-predicate)._ |
- -->
 
 ## TURTLE SYNTAX (informative)
 
