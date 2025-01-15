@@ -96,7 +96,7 @@ RDFS semantics restricts the function `[I+A](.)` with the following additional _
 | ***rdfs14*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . |
 | ***rdfs15*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . |
 
-⏩ <span style="color:blue;">Additional RDFS axiomatic triple:</span> ⏪</br/>
+⏩ <span style="color:blue;">Additional RDFS axiomatic triple:</span> ⏪<br/>
 <span style="color:blue;">`rdfs:reifies rdf:range rdfs:Proposition .`</span>
 
 #### Notes:
