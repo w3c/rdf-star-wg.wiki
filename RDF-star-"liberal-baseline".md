@@ -13,6 +13,23 @@
     tripleTerm            ::= tripleStructure
     term                  ::= NoLiteralTerm | literal
 
+---
+
+Suggestion for simplification of the grammar (same language):
+
+```
+graph                 ::= triple*
+triple                ::= tripleStructure
+tripleStructure       ::= subject predicate object
+subject               ::= iri | blankNode | tripleTerm
+predicate             ::= iri 
+object                ::= term
+tripleTerm            ::= tripleStructure
+term                  ::= iri | blankNode | literal | tripleTerm
+```
+
+---
+
 #### Notes:
 * RDF 1.1 syntax is the above without the _tripleTerm_ category and its dependents.
 * A _term_ is denoted by `r`, a _triple_ by `t`, and a _graph_ by `g`.
