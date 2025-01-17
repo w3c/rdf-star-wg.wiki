@@ -1,4 +1,4 @@
-# RDF-star liberal baseline (2025-01-15)
+# RDF-star liberal baseline (2025-01-17)
 
 ## ABSTRACT GRAMMAR
 
