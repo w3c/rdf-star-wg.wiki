@@ -1,21 +1,6 @@
-# RDF-star liberal baseline (2025-01-22)
+# RDF-star liberal baseline (2025-01-23)
 
 ## ABSTRACT GRAMMAR
-
-    graph                 ::= triple*
-    triple                ::= tripleStructure
-    tripleStructure       ::= subject predicate object
-    subject               ::= NoLiteralTerm
-    predicate             ::= iri 
-    object                ::= term
-    NoLiteralTerm         ::= NoLiteralAtomicTerm | tripleTerm
-    NoLiteralAtomicTerm   ::= iri | BlankNode
-    tripleTerm            ::= tripleStructure
-    term                  ::= NoLiteralTerm | literal
-
----
-
-Suggestion for simplification of the grammar (same language):
 
 ```
 graph                 ::= triple*
