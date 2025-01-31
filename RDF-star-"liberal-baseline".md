@@ -1,4 +1,4 @@
-# RDF-star liberal baseline (2025-01-23)
+# RDF-star liberal baseline (2025-01-31)
 
 ## ABSTRACT GRAMMAR
 
@@ -69,6 +69,9 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 | --- | --- | --- |
 | ***rdfD2-ts*** | sss aaa ooo</span> | aaa <span style="color:red;">rdf:type rdf:Property</span> . |
 
+⏩ <span style="color:blue;">Additional RDF axiomatic triple:</span> ⏪<br/>
+<span style="color:blue;">`rdf:reifies rdf:type rdf:Property .`</span>
+
 #### Notes:
 * RDF 1.1 RDF semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
 
@@ -96,20 +99,6 @@ RDFS semantics restricts the function `[I+A](.)` with the following additional _
 | | if S contains | then S RDFS entails |
 | --- | --- | --- |
 | ***rdfs14*** | xxx <span style="color:red;">rdf:type rdfs:Resource</span><br/>yyy <span style="color:red;">rdf:type rdf:Property</span><br/>zzz <span style="color:red;">rdf:type rdfs:Resource</span><br/> | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . |
-
-⏩ <span style="color:blue;">Alternative incomplete simpler metamodelling RDFS entailment patterns:</span> ⏪
-
-| | if the triple structure appears in S | then S RDFS entails |
-| --- | --- | --- |
-| ***rdfs15*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . |
-| ***rdfs16*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . |
-
-⏩ <span style="color:blue;">Alternative incomplete even simpler metamodelling RDFS entailment patterns:</span> ⏪
-
-| | if S contains | then S RDFS entails |
-| --- | --- | --- |
-| ***rdfs17*** | sss aaa <span style="color:red;"><<(xxx yyy zzz)>></span> | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . |
-| ***rdfs18*** | <span style="color:red;"><<(xxx yyy zzz)>></span> aaa ooo | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . |
 
 ⏩ <span style="color:blue;">Additional RDFS axiomatic triple:</span> ⏪<br/>
 <span style="color:blue;">`rdf:reifies rdf:range rdfs:Proposition .`</span>
