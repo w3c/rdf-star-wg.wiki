@@ -1,4 +1,4 @@
-# RDF-star liberal baseline (2025-01-31)
+# RDF-star liberal baseline (2025-02-04)
 
 ## ABSTRACT GRAMMAR
 
@@ -79,13 +79,14 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 
 ⏩<span style="color:blue;"> RDFS Interpretations add the following new IRI with the namespace prefix rdfs: `rdfs:Proposition`. </span>⏪️
 
-RDFS semantics restricts the function `[I+A](.)` with the following additional _metamodelling_ condition:
+⏩<span style="color:blue;"> RDFS semantics restricts the function `[I+A](.)` with the following additional _metamodelling_ condition: </span>
+⏪️
 
-⏩ <span style="color:blue;">
-`<r, [I+A](rdfs:Proposition)> ∈ IEXT([I+A](rdf:type))` <br/>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x,y,z . RE(x,z,y)=r` or <br/>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if `∃ x . <x,r> ∈ IEXT([I+A](rdf:reifies)) `
-</span> ⏪️
+```
+<r, [I+A](rdfs:Proposition)> ∈ IEXT([I+A](rdf:type))
+  if ∃ x,y,z . RE(x,z,y)=r or 
+  if ∃ x . <x,r> ∈ IEXT([I+A](rdf:reifies))
+```
 
 ⏩ <span style="color:blue;">The rdfs4a and rdfs4b RDFS entailment patterns are replaced by the following entailment patterns:</span> ⏪
 
