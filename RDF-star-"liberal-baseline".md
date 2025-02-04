@@ -110,7 +110,7 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 
 | | if the triple structure appears in S | then S RDFS entails |
 | --- | --- | --- |
-| ***rdfs14*** | xxx yyy <span style="color:red;"><<(aaa bbb ccc)>></span><br/> | the graph graph S with the appearance replaced with <br/> xxx yyy _:nnn <br/><br/>_:nnn <span style="color:red;">rdf:type rdfs:Proposition</span> . |
+| ***rdfs14*** | xxx yyy <span style="color:red;"><<(aaa bbb ccc)>></span><br/> | the graph graph S with the appearance replaced with <br/> xxx yyy \_:nnn <br/><br/>_:nnn <span style="color:red;">rdf:type rdfs:Proposition</span> . |
 
 #### Notes:
 * RDF 1.1 RDFS semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
