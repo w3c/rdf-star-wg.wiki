@@ -1,4 +1,4 @@
-# RDF-star liberal baseline (2025-02-04)
+# RDF-star liberal baseline (2025-02-04) - aligned with the [RDF Semantics deliverable](https://w3c.github.io/rdf-semantics/spec/)
 
 ## ABSTRACT GRAMMAR
 
