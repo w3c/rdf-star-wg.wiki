@@ -97,19 +97,23 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 | ***rdfs4a-ts*** | sss aaa ooo</span> | sss <span style="color:red;">rdf:type rdfs:Resource</span> . |
 | ***rdfs4b-ts*** | sss aaa ooo</span> | ooo <span style="color:red;">rdf:type rdfs:Resource</span> . |
 
-⏩ <span style="color:blue;">Additional metamodelling RDFS entailment patterns:</span> ⏪
+⏩ <span style="color:blue;">Additional metamodelling RDFS entailment patterns, valid only for generalised RDFS:</span> ⏪
 
 | | if S contains | then S RDFS entails |
 | --- | --- | --- |
-| ***rdfs14*** | xxx <span style="color:red;">rdf:type rdfs:Resource</span><br/>yyy <span style="color:red;">rdf:type rdf:Property</span><br/>zzz <span style="color:red;">rdf:type rdfs:Resource</span><br/> | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . |
+| ***Grdfs14*** | xxx <span style="color:red;">rdf:type rdfs:Resource</span><br/>yyy <span style="color:red;">rdf:type rdf:Property</span><br/>zzz <span style="color:red;">rdf:type rdfs:Resource</span><br/> | <span style="color:red;"><<(xxx yyy zzz)>> rdf:type rdfs:Proposition</span> . |
 
 ⏩ <span style="color:blue;">Additional RDFS axiomatic triple:</span> ⏪<br/>
 <span style="color:blue;">`rdf:reifies rdf:range rdfs:Proposition .`</span>
 
+⏩ <span style="color:blue;">Incomplete metamodelling RDFS entailment pattern, valid for RDFS:</span> ⏪
+
+| | if the triple structure appears in S | then S RDFS entails |
+| --- | --- | --- |
+| ***rdfs14*** | xxx yyy <span style="color:red;"><<(aaa bbb ccc)>></span><br/> | the graph graph S with the appearance replaced with <br/>xxx yyy _:nnn<br/><br/>_:nnn <span style="color:red;">rdf:type rdfs:Proposition</span> . |
+
 #### Notes:
 * RDF 1.1 RDFS semantics is the above without the parts within ⏩<span style="color:blue;">...</span>⏪ marks.
-* The above entailment pattern are valid only for generalised RDFS; for RDFS, we have to use a restricted set of sound and incomplete entailment patterns.
-
 
 ## BEST PRACTICE (informative)
 
