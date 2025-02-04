@@ -19,6 +19,8 @@ term                  ::= iri | blankNode | literal | tripleTerm
 * RDF 1.1 syntax is the above without the _tripleTerm_ category and its dependents.
 * A _term_ is denoted by `r`, a _triple_ by `t`, and a _graph_ by `g`.
 * Given a _triple structure_ `s`, we denote the subject, predicate, object of `s` as `s.s`, `s.p`, `s.o`, respectively.
+* A term _appears in_ a graph `g` if it is in the set `TM(g)`, defined inductively as follows: (1) for each triple `t` in the graph `g`, `t.s`, `t.p`, and `t.o` are in `TM(g)`; (2) for each triple term `s` in `TM(g)`, `s.s`, `s.p`, and `s.o` are in `TM(g)`. <br/>
+A triple `t` _appears in_ a graph `g` if `t` is in `g` or if the triple term composed by `t.s`, `t.p`, and `t.o` appears in `g`.
 
 ## SIMPLE SEMANTICS
 
