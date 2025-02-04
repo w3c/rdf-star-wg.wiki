@@ -106,7 +106,7 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 ⏩ <span style="color:blue;">Additional RDFS axiomatic triple:</span> ⏪<br/>
 <span style="color:blue;">`rdf:reifies rdf:range rdfs:Proposition .`</span>
 
-⏩ <span style="color:blue;">Incomplete metamodelling RDFS entailment pattern, valid for RDFS:</span> ⏪
+⏩ <span style="color:blue;">Incomplete metamodelling RDFS entailment pattern, replacing Grdfs14, valid for RDFS:</span> ⏪
 
 | | if the triple structure appears in S | then S RDFS entails |
 | --- | --- | --- |
