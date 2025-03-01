@@ -1,4 +1,4 @@
-# RDF-star baseline examples (DRAFT 2024.08.06)
+# RDF-star baseline examples (DRAFT 2025.03.01)
 
 Refer to the [[RDF-star "working baseline"]] document to understand the syntax and the semantics of the examples below.
 
@@ -9,29 +9,29 @@ See the [[RDF-star and LPGs]] document.
 ```turtle
 PREFIX lvn: <https://lasvegasnevada.gov/resource/>
 
-<< lvn:w1 | :liz :married :richard >> 
+<< :liz :married :richard  ~  lvn:w1 >> 
    a :marriage ; 
    :hasInterval [:start 1964 ; :end 1974] .
    
-<< lvn:w2 | :liz :married :richard >> 
+<< :liz :married :richard  ~  lvn:w2 >> 
    a :marriage ; 
    :hasInterval [:start 1975 ; :end 1976] .
 
-<< lvn:w1 | :richard :married :liz >> a :Marriage .
-<< lvn:w2 | :richard :married :liz >> a :Marriage .
+<< :richard :married :liz  ~  lvn:w1 >> a :Marriage .
+<< :richard :married :liz  ~  lvn:w2 >> a :Marriage .
 ```
 
 ### 3. Example of provenance
 ```turtle
 PREFIX lvn: <https://lasvegasnevada.gov/resource/>
 
-<< lvn:t1 | :liz :married :richard >> a rdf:TripleToken ;
+<< :liz :married :richard  ~  lvn:t1 >> a rdf:TripleToken ;
     :in-graph <http://lasvegasnevada.gov/weddings> ;
     :stored-by :mary ;
     :on-date "1964-03-12Z"^^xsd:date ;
     rdfs:seeAlso lvn:w1 .
 
-<< lvn:t2 | :liz :married :richard >> a rdf:TripleToken ;
+<< :liz :married :richard  ~  lvn:t2 >> a rdf:TripleToken ;
     :in-graph <http://lasvegasnevada.gov/weddings> ;
     :stored-by :paul ;
     :on-date "1975-03-13Z"^^xsd:date ;
@@ -43,40 +43,40 @@ PREFIX lvn: <https://lasvegasnevada.gov/resource/>
 PREFIX lvn: <https://lasvegasnevada.gov/resource/>
 
 # graph 1
-<< lvn:w1 | :liz :married _:h >> a :Marriage ; :starts 1964.
-<< lvn:w2 | :liz :married _:h >> a :Marriage ; :starts 1975.
+<< :liz :married _:h  ~  lvn:w1 >> a :Marriage ; :starts 1964.
+<< :liz :married _:h  ~  lvn:w2 >> a :Marriage ; :starts 1975.
 _:h owl:sameAs :richard .
-<< lvn:w1 | :richard :married :liz >> a :Marriage ; :ends 1974 .
+<< :richard :married :liz  ~  lvn:w1 >> a :Marriage ; :ends 1974 .
 
 # graph 2
-<< lvn:w2 | :richard :married-in :las-vegas >> :best-man :jim-benton .
-<< lvn:w2 | :liz :married-on 1975 >> :location :las-vegas .
+<< :richard :married-in :las-vegas  ~  lvn:w2 >> :best-man :jim-benton .
+<< :liz :married-on 1975  ~  lvn:w2 >> :location :las-vegas .
 lvn:w2 :groom :richard .
 lvn:w2 :bride :liz .
 ```
 
 ### 5. Example of multiple support
 ```turtle
-<< _:w3 | :bill-clinton :related-to :hillary-rodham >> :starts 1975 .
-<< _:w3 | :42nd-potus :husband :1st-female-NY-senator >> :starts 1975 .
+<< :bill-clinton :related-to :hillary-rodham  ~  _:w3 >> :starts 1975 .
+<< :42nd-potus :husband :1st-female-NY-senator  ~  _:w3 >> :starts 1975 .
 ```
 
 ### 6. Example of distinct reifiers
 ```turtle
 PREFIX lvn: <https://lasvegasnevada.gov/resource/>
 
-<< lvn:t1 | :liz :married :richard >> a :TripleToken .
+<< :liz :married :richard  ~  lvn:t1 >> a :TripleToken .
 lvn:t1 :added-in lvn:rdf-registry ; :stored-by :john .
 lvn:t1 :on-date "2006-03-12Z"^^xsd:date .
 lvn:t1 :provenance lvn:database-1975-123973q2 .
 
-<< lvn:c1 | :liz :married :richard >> a lvn:WeddingCertificate .
+<< :liz :married :richard  ~  lvn:c1 >> a lvn:WeddingCertificate .
 lvn:c1 lvn:wedding-starts 1975 .
 
-<< lvn:c2 | :liz :married :richard >> a lvn:WeddingCertificate .
+<< :liz :married :richard  ~  lvn:c2 >> a lvn:WeddingCertificate .
 lvn:c2 lvn:wedding-starts 1964 .
 
-<< lvn:c3 | :liz :married :richard >> a lvn:WeddingCertificate .
+<< :liz :married :richard  ~  lvn:c3 >> a lvn:WeddingCertificate .
 lvn:c3 lvn:wedding-starts 1971 .
 
 lvn:c1 :printed-on "2020-10-11Z"^^xsd:date .
@@ -86,18 +86,18 @@ lvn:c3 :printed-on "2021-03-12Z"^^xsd:date .
 
 ### 7. Examples of statements about statements
 ```turtle
-<< _:s1 | :paul :loves :mary >> a :Fact ; :uttered-by :john .
-<< _:s2 | :paul :loves :mary >> a :Fact ; :confuted-by :paul .
+<< :paul :loves :mary  ~  _:s1 >> a :Fact ; :uttered-by :john .
+<< :paul :loves :mary  ~  _:s2 >> a :Fact ; :confuted-by :paul .
 
 :john :believes
   << _:s1 | 
-    << [] | :liz :spouse :richard >>
+    << :liz :spouse :richard  ~  [] >>
       :starts 1964 >> .
 :s1 :certified-by :us-census .
 
 :paul :believes
   << _:s2 | 
-    << [] | :liz :spouse :richard >>
+    << :liz :spouse :richard  ~  [] >>
       :starts 1955 >> .
 ```
 
