@@ -1,6 +1,6 @@
 # RDF-star baseline examples (DRAFT 2025.03.01)
 
-Refer to the [[RDF-star "working baseline"]] document to understand the syntax and the semantics of the examples below.
+Refer to the [[RDF star "liberal baseline"]] document to understand the syntax and the semantics of the examples below.
 
 ### 1. Labelled Property Graphs
 See the [[RDF-star and LPGs]] document.
