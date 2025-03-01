@@ -1,4 +1,4 @@
-# RDF-star and LPGs (DRAFT 2024.08.16)
+# RDF-star and LPGs (DRAFT 2025.03.01)
 
 We assume the [baseline](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22working-baseline%22) semantics for `rdf:reifies`.
 
@@ -24,17 +24,17 @@ is equivalent to the following RDF graph:
                          FinancialOperation ;
          :accountNumber  3 .
     
-    << :e1 | :a1 :TRANSACTION :a2 >>
+    << :a1 :TRANSACTION :a2  ~  :e1 >>
          :amount    1000 ;
          :currency  "gbp" ;
          :date      "2002-09-24Z"^^xsd:date .
 
-    << :e2 | :a1 :TRANSACTION :a2 >>
+    << :a1 :TRANSACTION :a2  ~  :e2 >>
          :amount    500 ;
          :currency  "eur" ;
          :date      "2003-10-24Z"^^xsd:date .
 
-    << :e3 | :a2 :TRANSACTION :a3 >>
+    << :a2 :TRANSACTION :a3  ~  :e3 >>
          :amount    900 ;
          :currency  "gbp" ;
          :date      "2002-10-03Z"^^xsd:date .
