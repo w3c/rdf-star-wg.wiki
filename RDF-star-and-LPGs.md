@@ -1,6 +1,6 @@
 # RDF-star and LPGs (DRAFT 2025.03.01)
 
-We assume the [baseline](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22working-baseline%22) semantics for `rdf:reifies`.
+We assume the [baseline](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22liberal-baseline%22) semantics for `rdf:reifies`.
 
 The following labelled property graph:
 
