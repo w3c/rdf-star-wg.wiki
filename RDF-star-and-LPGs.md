@@ -92,7 +92,7 @@ For example we can add any or all of the following:
     
 etc.
 
-### A PROFILE ENFORCING FUNCTIONALITY OF RDF:REIFIES:
+### A PROFILE ENFORCING FUNCTIONALITY OF RDF:REIFIES (deprecated):
 
 In a profile enforcing functionality of `rdf:reifies-fun` in the semantics, by accepting
 
