@@ -45,7 +45,7 @@ is equivalent to the following RDF graph:
 - Node identifiers, node labels, edge identifiers, and edge labels are denoted by IRIs.
 - Keys are denoted by IRIs, and values are denoted by literals.
 
-- Triple terms have semantics from the [baseline](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22working-baseline%22).
+- Triple terms have semantics from the [baseline](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22liberal-baseline%22).
 - Triple terms involve node identifiers as subject and object and an edge label as property.
 - Reifiers denote edge identifiers.
 
