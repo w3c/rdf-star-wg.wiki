@@ -15,6 +15,7 @@ Summary of the RDF-star WG wiki.
   * [[Extending the baseline with "asserted" stuff]]
 * [[systems and acronyms]]
 * [[Task forces]]
+  * [[SPARQL Task Force]]
 * [[Text Direction considerations]]
 * [[Text Direction Proposal]]
 * [[Triple‐Edge-subgroup-proposals]]
