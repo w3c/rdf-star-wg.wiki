@@ -29,3 +29,5 @@
 * Dörthe Arndt
 * Ted Thibodeau
 * Niklas Lindström
+
+## [SPARQL](https://www.w3.org/groups/tf/rdf-star-sparql/)
