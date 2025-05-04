@@ -9,5 +9,16 @@ Meetings:
 | 2025-05-02 | Olaf | [Meeting](https://www.w3.org/events/meetings/f06c6b04-08ad-44a5-9f20-9f7c92399e43/20250502T140000/) | [Minutes](https://www.w3.org/2025/05/02-rdf-star-minutes.html) |
 | 2025-04-23 | Gregg | [Meeting](https://www.w3.org/events/meetings/0807c371-e3e0-43d6-94db-55719ee0ebc4/) | [Minutes](https://www.w3.org/2025/04/23-rdf-star-minutes.html) |
 
-Top-level github issues
+
+## Identified Issues
+
+1. [Some uses of `EXISTS` are not defined during evaluation.](https://github.com/w3c/sparql-dev/blob/main/SEP/SEP-0007/sep-0007.md#issue-1-some-uses-of-exists-are-not-defined-during-evaluation)
+1. [Substitution happens where definitions are only for variables.](https://github.com/w3c/sparql-dev/blob/main/SEP/SEP-0007/sep-0007.md#issue-2-substitution-happens-where-definitions-are-only-for-variables)
+1. [Blank nodes substituted into BGPs act as variables.](https://github.com/w3c/sparql-dev/blob/main/SEP/SEP-0007/sep-0007.md#ssue-3-blank-nodes-substituted-into-bgps-act-as-variables)
+1. [Substitution can flip `MINUS` to its disjoint-domain case.](https://github.com/w3c/sparql-dev/blob/main/SEP/SEP-0007/sep-0007.md#issue-4-substitution-can-flip-minus-to-its-disjoint-domain-case)
+1. [Substitution affects disconnected variables.](https://github.com/w3c/sparql-dev/blob/main/SEP/SEP-0007/sep-0007.md#issue-5-substitution-affects-disconnected-variables)
+
+## On-going github issues
+
 * [Addressing SPARQL EXISTS errata](https://github.com/w3c/sparql-query/issues/156)
+
