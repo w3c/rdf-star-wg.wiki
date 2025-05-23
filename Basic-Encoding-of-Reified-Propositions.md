@@ -3,10 +3,10 @@
 
 ## Abstract
 
-This document describes a way of encoding RDF 1.2-reified propositions in RDF 1.2 Basic. (In RDF 1.2 Basic, like in RDF 1.1, triples are not allowed as terms of other triples.)
+This document describes a way of encoding RDF 1.2-reified propositions in RDF 1.2 Basic. (In RDF 1.2 Basic abstract syntax, like in RDF 1.1, triples are not available as terms of other triples.)
 
 Bonus inclusions:
-* An OWL model specifying the well-formedness requirement of triples-encoded-as-triples.
+* An OWL model specifying the well-formedness requirement of *encoded* propositions.
 * A semantic extension entailing the basic encoding.
 
 ## Example
@@ -27,9 +27,9 @@ is *basic-encoded* as:
 ```turtle
     :alice :thinks _:e .
 
-    _:e rdf:reifiesPropositionEncodedBy _:tt .
+    _:e rdf:reifiesEncoded _:tt .
 
-    _:tt a rdf:Triple ;
+    _:tt a rdf:EncodedProposition ;
         rdf:subject :bob ;
         rdf:predicate :likes ;
         rdf:object :bob .
@@ -37,17 +37,28 @@ is *basic-encoded* as:
 
 ## Basic Design
 
-The encoding uses a relationship from a reifier to a described *triple*, itself described with its constituent parts, and as a reification the abstract proposition. This avoids exposing the abstract proposition as a resource in the model. (It does, however, expose the *triple* in the model.)
+The encoding uses a relationship from a reifier to *some* described *encoded proposition*, existentially quantified (with a blank node), and described with relations to the resources denoted by the constituents of this proposition. This encoding is a "token", and a reification the abstract proposition. It *may* be the triple itself; that is undefined. The necessary restriction is that these encodings correspond one-to-one with the abstract proposition.
+
+This avoids exposing the abstract proposition as a resource in the model.
+
+> [!note]
+> Note that these encodings are specialized instances of the classic `rdf:Statement` "tokens", with the above one-to-one constraint. This clarifies that not all classic reifications are in themselves these one-to-one tokens, but *some* may be. This is also a "safety" in the encoded form, since if the token would be further described, such "stray facts" can be kept in RDF 1.2 Full.
+> ```turtle
+>   << :bob :likes :bob ~ _:tt >> :spurious "note" .
+> ```
+
+> [!warning]
+> It does, however, expose a *token* thereof in the model; which in very constrained universes may be "reading too much" into the interpretation? A counter-argument could be that these tokens only exist when the universe contains abstract propositions, and that  presupposes *something*. Only of the existing reifiers cannot have "proper parts" corresponding one-to-one with the abstract propositions would this be a problem.
 
 **Limitation by design:** Does not encode all uses of triple terms, only reified or annotated triples (the "syntactic sugar" forms in Turtle).
 
 ## Model
 ```turtle
-    rdf:Triple a rdfs:Class ;
+    rdf:EncodedProposition a rdfs:Class ;
       rdfs:subClassOf rdf:Statement .
 
-    rdf:reifiesPropositionEncodedBy a owl:ObjectProperty ;
-      rdfs:range rdf:Triple .
+    rdf:reifiesEncoded a owl:ObjectProperty ;
+      rdfs:range rdf:EncodedProposition .
 ```
 ## Well-formed Requirement
 
@@ -55,12 +66,12 @@ A triple is denoted by a blank node. It must have *exactly* one subject, predica
 
 ## Optional relaxation
 
-This would allow the encoding of all possible uses of triple terms.
+This would allow the (indirect) encoding of all possible references to propositions.
 
-Instead of the shorthand relationship from the reifier to the triple token:
+Instead of the shorthand relationship from the reifier to the encoded proposition:
 
 ```turtle
-    _:e rdf:reifiesPropositionEncodedBy _:tt .
+    _:e rdf:reifiesEncoded _:tt .
 ```
 both can be described as directly refiying the proposition, denoted by a blank node:
 ```turtle
@@ -68,7 +79,7 @@ both can be described as directly refiying the proposition, denoted by a blank n
     _:tt rdf:reifies _:pp .
 ```
 
-In this form, the proposition is exposed as a blank node. (No further properties thereof need to be described. Its type does not need to be encoded, it is entailed.)
+In this form, the proposition is "exposed" as a blank node co-denoting it. (No further properties thereof need to be described. Its type does not need to be encoded, as it is entailed.)
 
 But by exposing the proposition, it also enables misuse of the blank node to encode ill-formed propositions, such as self-referential propositions, propositions with multiple distinct predicates, or as subjects.
 
@@ -76,7 +87,7 @@ But by exposing the proposition, it also enables misuse of the blank node to enc
 
 The meaning of the well-formedness can be expressed in OWL as:
 ```turtle
-    rdf:Triple
+    rdf:EncodedProposition
       rdfs:subClassOf [ owl:onProperty rdf:reifies ; owl:cardinality 1 ] ;
       owl:hasKey (rdf:subject rdf:predicate rdf:object) .
 ```
@@ -88,21 +99,21 @@ should be implied by:
 ```turtle
     _:e rdf:reifies _:pp .
     _:tt rdf:reifies _:pp .
-    _:tt a rdf:Triple .
+    _:tt a rdf:EncodedProposition .
 ```
 Using OWL, this can be specified with:
 ```turtle
     rdf:reifiesPropositionEncodedBy
       owl:propertyChainAxiom (rdf:reifies [ owl:inverseOf rdf:reifies ] _:selfOfTypeTriple) .
 
-    rdf:Triple
+    rdf:EncodedProposition
       owl:equivalentClass [ owl:onProperty _:selfOfTypeTriple ;
                             owl:hasSelf true ] .
 ```
 
 ## Entailment Extension
 
-For every reified proposition, there exists a triple that encodes it.
+For every reified proposition, there exists some encoding thereof.
 
 Formally:
 ```turtle
@@ -112,7 +123,7 @@ entails:
 ```turtle
     aaa rdf:reifies _:pp .
     _:tt rdf:reifies _:pp .
-    _:tt rdf:type rdf:Triple .
+    _:tt rdf:type rdf:EncodedProposition .
     _:tt rdf:subject bbb .
     _:tt rdf:predicate ccc .
     _:tt rdf:object ddd .
