@@ -2,8 +2,11 @@ Meetings:
 
 | Date | Scribe | Meeting | Minutes |
 | -----|--------|---------|--------|
+| 2025-06-20 |      | [Meeting](https://www.w3.org/events/meetings/61c78314-cb94-4c95-8701-8b6311746c29/20250620T140000/) | |
+| 2025-06-13 |      | [Meeting](https://www.w3.org/events/meetings/61c78314-cb94-4c95-8701-8b6311746c29/20250613T140000/) | |
+| 2025-06-06 |      | [Meeting](https://www.w3.org/events/meetings/61c78314-cb94-4c95-8701-8b6311746c29/20250606T140000/) | |
 | 2025-05-30 |      | [Meeting](https://www.w3.org/events/meetings/f06c6b04-08ad-44a5-9f20-9f7c92399e43/20250530T140000/) | |
-| 2025-05-23 |      | [Meeting](https://www.w3.org/events/meetings/f06c6b04-08ad-44a5-9f20-9f7c92399e43/20250523T140000/) | |
+| 2025-05-23 | Olaf   | [Meeting](https://www.w3.org/events/meetings/f06c6b04-08ad-44a5-9f20-9f7c92399e43/20250523T140000/) | [Minutes](https://www.w3.org/2025/05/23-rdf-star-minutes.html) |
 | 2025-05-16 | Peter  | [Meeting](https://www.w3.org/events/meetings/f06c6b04-08ad-44a5-9f20-9f7c92399e43/20250516T140000/) | [Minutes](https://www.w3.org/2025/05/16-rdf-star-minutes.html) |
 | 2025-05-09 | ---- | [Meeting](https://www.w3.org/events/meetings/f06c6b04-08ad-44a5-9f20-9f7c92399e43/20250509T140000/) | [Minutes](https://www.w3.org/2025/05/09-rdf-star-minutes.html)|
 | 2025-05-02 | Olaf | [Meeting](https://www.w3.org/events/meetings/f06c6b04-08ad-44a5-9f20-9f7c92399e43/20250502T140000/) | [Minutes](https://www.w3.org/2025/05/02-rdf-star-minutes.html) |
