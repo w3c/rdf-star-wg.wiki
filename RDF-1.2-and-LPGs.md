@@ -1,6 +1,4 @@
-# RDF-star and LPGs (DRAFT 2025.03.01)
-
-We assume the [baseline](https://github.com/w3c/rdf-star-wg/wiki/RDF-star-%22liberal-baseline%22) semantics for `rdf:reifies`.
+# RDF 1.2 and LPGs (DRAFT 2025.05.30)
 
 The following labelled property graph:
 
@@ -92,7 +90,8 @@ For example we can add any or all of the following:
     
 etc.
 
-### A PROFILE ENFORCING FUNCTIONALITY OF RDF:REIFIES (deprecated):
+## NOTE
+### Why we don't want a profile enforcing functionality of rdf:reifies
 
 In a profile enforcing functionality of `rdf:reifies-fun` in the semantics, by accepting
 
