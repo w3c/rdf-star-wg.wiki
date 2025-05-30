@@ -1,4 +1,4 @@
-# RDF 1.2 reification examples (DRAFT 2025.05.3-)
+# RDF 1.2 reification examples (DRAFT 2025.05.30)
 
 ### 1. Labelled Property Graphs
 See the [[RDF-star and LPGs]] document.
