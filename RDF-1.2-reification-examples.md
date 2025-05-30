@@ -1,7 +1,7 @@
 # RDF 1.2 reification examples (DRAFT 2025.05.30)
 
 ### 1. Labelled Property Graphs
-See the [[RDF-star and LPGs]] document.
+See the [[RDF 1.2 and LPGs]] document.
 
 ### 2. Example of multi-edge
 ```turtle
