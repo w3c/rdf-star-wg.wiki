@@ -1,6 +1,4 @@
-# RDF-star baseline examples (DRAFT 2025.03.01)
-
-Refer to the [[RDF star "liberal baseline"]] document to understand the syntax and the semantics of the examples below.
+# RDF 1.2 reification examples (DRAFT 2025.05.3-)
 
 ### 1. Labelled Property Graphs
 See the [[RDF-star and LPGs]] document.
@@ -38,7 +36,14 @@ PREFIX lvn: <https://lasvegasnevada.gov/resource/>
     rdfs:seeAlso lvn:w2 .
 ```
 
-### 4. Example of data integration
+### 4. Example of provenance with nested triple terms
+```turtle
+_:b rdf:reifies <<( _:a rdf:reifies <<( :s :p :o )>> )>> .
+_:a prov:invalidatedAtTime "2024-09-02T01:31:00Z"^^xsd:dateTime .
+_:b prov:wasAttributedTo :lab-technician-FE-56 .
+```
+
+### 5. Example of data integration
 ```turtle
 PREFIX lvn: <https://lasvegasnevada.gov/resource/>
 
@@ -55,13 +60,13 @@ lvn:w2 :groom :richard .
 lvn:w2 :bride :liz .
 ```
 
-### 5. Example of multiple support
+### 6. Example of multiple support
 ```turtle
 << :bill-clinton :related-to :hillary-rodham  ~  _:w3 >> :starts 1975 .
 << :42nd-potus :husband :1st-female-NY-senator  ~  _:w3 >> :starts 1975 .
 ```
 
-### 6. Example of distinct reifiers
+### 7. Example of distinct reifiers
 ```turtle
 PREFIX lvn: <https://lasvegasnevada.gov/resource/>
 
@@ -84,7 +89,7 @@ lvn:c2 :printed-on "2021-03-12Z"^^xsd:date .
 lvn:c3 :printed-on "2021-03-12Z"^^xsd:date .
 ```
 
-### 7. Examples of statements about statements
+### 8. Examples of statements about statements
 ```turtle
 << :paul :loves :mary  ~  _:s1 >> a :Fact ; :uttered-by :john .
 << :paul :loves :mary  ~  _:s2 >> a :Fact ; :confuted-by :paul .
