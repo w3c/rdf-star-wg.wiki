@@ -6,7 +6,7 @@ Summary of the RDF-star WG wiki.
 * [[Scribes]]
 * [Use Cases collection](https://github.com/w3c/rdf-ucr/wiki/Summary)
 * [[RDF 1.2 reification examples]]
-* [[RDF-star and LPGs]]
+* [[RDF 1.2 and LPGs]]
 * RDF-star syntax and semantics:
   * [[RDF-star "liberal baseline"]] (current version - as in [RDF Semantics](https://w3c.github.io/rdf-semantics/spec/) deliverable)
     * [[RDF-star "alternative baseline"]] (VOTED 2024.11.14 - deprecated)
