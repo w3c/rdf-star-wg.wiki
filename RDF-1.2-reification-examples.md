@@ -5,7 +5,7 @@ See the [[RDF 1.2 and LPGs]] document.
 
 ### 2. Example of multi-edge
 ```turtle
-PREFIX lvn: <https://lasvegasnevada.gov/resource/>
+@PREFIX lvn: <https://lasvegasnevada.gov/resource/> .
 
 << :liz :married :richard  ~  lvn:w1 >> 
    a :marriage ; 
@@ -21,7 +21,7 @@ PREFIX lvn: <https://lasvegasnevada.gov/resource/>
 
 ### 3. Example of provenance
 ```turtle
-PREFIX lvn: <https://lasvegasnevada.gov/resource/>
+@PREFIX lvn: <https://lasvegasnevada.gov/resource/> .
 
 << :liz :married :richard  ~  lvn:t1 >> a rdf:TripleToken ;
     :in-graph <http://lasvegasnevada.gov/weddings> ;
@@ -38,6 +38,8 @@ PREFIX lvn: <https://lasvegasnevada.gov/resource/>
 
 ### 4. Example of provenance with nested triple terms
 ```turtle
+@PREFIX prov: <http://www.w3.org/ns/prov#> .
+
 _:b rdf:reifies <<( _:a rdf:reifies <<( :s :p :o )>> )>> .
 _:a prov:invalidatedAtTime "2024-09-02T01:31:00Z"^^xsd:dateTime .
 _:b prov:wasAttributedTo :lab-technician-FE-56 .
@@ -45,7 +47,7 @@ _:b prov:wasAttributedTo :lab-technician-FE-56 .
 
 ### 5. Example of data integration
 ```turtle
-PREFIX lvn: <https://lasvegasnevada.gov/resource/>
+@PREFIX lvn: <https://lasvegasnevada.gov/resource/> .
 
 # graph 1
 << :liz :married _:h  ~  lvn:w1 >> a :Marriage ; :starts 1964.
@@ -68,7 +70,7 @@ lvn:w2 :bride :liz .
 
 ### 7. Example of distinct reifiers
 ```turtle
-PREFIX lvn: <https://lasvegasnevada.gov/resource/>
+@PREFIX lvn: <https://lasvegasnevada.gov/resource/> .
 
 << :liz :married :richard  ~  lvn:t1 >> a :TripleToken .
 lvn:t1 :added-in lvn:rdf-registry ; :stored-by :john .
