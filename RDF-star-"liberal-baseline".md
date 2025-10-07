@@ -24,14 +24,14 @@ A triple `t` _appears in_ a graph `g` if `t` is in `g` or if the triple term com
 
 ## SIMPLE SEMANTICS
 
-An RDF simple interpretation `I` is a structure <`IR`, `IP`, `IS`, `IL`, `IEXT`<span style="color:blue;">, `RE`</span>> consisting of:
+An RDF simple interpretation `I` is a structure <`IR`, `IP`, `IS`, `IL`, `IEXT`<span style="color:blue;">, `IT`</span>> consisting of:
 
 1. A non-empty set `IR` of _resources_, called the domain or universe of `I`.
 2. A set `IP`, called the set of _properties_ of `I`.
 3. A mapping `IS` from IRIs into `IR ⋃ IP`, called the _interpretation_ of IRIs.
 4. A partial mapping `IL` from _literal_ into `IR`, called the _interpretation_ of literals.
 5. A mapping `IEXT` from `IP` into `2`<sup>`IR x IR`</sup>, called the _extension_ of properties.
-6. ⏩ <span style="color:blue;">An injective mapping `RE` from `IR x IP x IR` into `IR`, called the _interpretation_ of triple terms.</span> ⏪
+6. ⏩ <span style="color:blue;">An injective mapping `IT` from `IR x IP x IR` into `IR`, called the _interpretation_ of triple terms.</span> ⏪
 
 `A` is a mapping from _BlankNode_ to `IR`.
 
@@ -41,7 +41,7 @@ Given `I` and `A`, the function `[I+A](.)` is defined over _terms_, _triples_, a
 
 * `[I+A](r) = IS(r)`    &nbsp; if `r` is a _iri_
 * `[I+A](r) = IL(r)`    &nbsp; if `r` is a _literal_
-* ⏩ <span style="color:blue;">`[I+A](r) = RE([I+A](r.s), [I+A](r.p), [I+A](r.o))`    &nbsp; if `r` is a _tripleTerm_ </span> ⏪️
+* ⏩ <span style="color:blue;">`[I+A](r) = IT([I+A](r.s), [I+A](r.p), [I+A](r.o))`    &nbsp; if `r` is a _tripleTerm_ </span> ⏪️
 * `[I+A](r) = A(r)`     &nbsp; if `r` is a _BlankNode_
 
 <p/>
@@ -86,7 +86,7 @@ Simple entailment: `g ⊨ g'` &nbsp; if and only if &nbsp; `models(g) ⊆ models
 
 ```
 <r, [I+A](rdfs:Proposition)> ∈ IEXT([I+A](rdf:type))
-  if ∃ x,y,z . RE(x,z,y)=r or 
+  if ∃ x,y,z . IT(x,z,y)=r or 
   if ∃ x . <x,r> ∈ IEXT([I+A](rdf:reifies))
 ```
 
