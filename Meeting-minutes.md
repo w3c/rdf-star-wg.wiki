@@ -4,6 +4,7 @@ This list is manually curated, the auto-updated, always recent version can be fo
 
 ## November
 
+* https://www.w3.org/2025/11/20-rdf-star-minutes.html
 * https://www.w3.org/2025/11/13-rdf-star-minutes.html
 * https://www.w3.org/2025/11/11-rdf-star-minutes.html (TPAC 2025)
 * https://www.w3.org/2025/11/06-rdf-star-minutes.html
