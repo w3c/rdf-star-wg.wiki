@@ -3,6 +3,10 @@ This list is manually curated, the auto-updated, always recent version can be fo
 
 # 2026
 
+## November
+
+* https://www.w3.org/2026/11/05-rdf-star-minutes.html
+
 ## October
 * https://www.w3.org/2026/10/26-rdf-star-minutes.html (TPAC 2026)
 * https://www.w3.org/2026/10/15-rdf-star-minutes.html
